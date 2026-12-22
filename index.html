@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>CalmCloud Teen</title>
+<meta name="claude:search" content="One-page showcase site for CalmCloud Teen, a private, school-linked wellbeing app for 11 to 17s. Visitors read a short project summary, change the illustrated sky over a street of lit houses, and open the clickable app prototype, the UI journeys and the product study inside the page. Also a project landing page, case study or portfolio page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#0D0B1E);--ink:light-dark(#17142E,#F6F4FF);--ink2:light-dark(#59566F,#B7B3D0);
+  --line:light-dark(#DCDBE6,#35314F);--act:light-dark(#5538CF,#B8A9FF);--onact:light-dark(#fff,#17113D);
+  --lav:light-dark(#DAD2FF,#1F1950);--sheet:light-dark(#fff,#1B1833);--night:#130f38;--sun:#FFD84D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;font-weight:750;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}h3{font-size:clamp(24px,2.6vw,32px)}
+p{text-wrap:pretty;max-width:62ch}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--act)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.night :focus-visible,#hero :focus-visible{outline-color:#fff}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:26px;background:var(--act);color:var(--onact);font-weight:650;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.phone{border-radius:13.5% / 6.3%;border:clamp(4px,.55vw,7px) solid #0A0912;background:#0A0912;box-shadow:0 0 0 1px #46425F,0 18px 40px rgba(20,12,70,.26)}
+
+/* first screen */
+#hero{position:relative;color:#fff;background:#1C57D2;min-height:min(860px,100svh);padding:0 max(5vw,16px) clamp(330px,34vw,430px);isolation:isolate;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+nav{display:flex;align-items:center;gap:6px 26px;padding:18px 0;font-weight:600}
+nav b{display:flex;align-items:center;gap:12px;margin-right:auto;font-weight:750;letter-spacing:-.01em}
+nav b{font-size:20px}nav svg{height:38px;width:auto;flex:none}
+nav{white-space:nowrap}nav a{color:#fff;text-decoration:none;font-size:16px;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+h1{font-size:clamp(42px,5.4vw,68px);margin-top:clamp(16px,3.2vw,44px);max-width:13em;text-wrap:wrap}
+#hero p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:35em;margin:18px 0 26px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.acts .btn{background:rgba(18,12,58,.88);color:#fff}
+.acts .btn:first-child{background:var(--sun);color:#17142E}
+
+/* sky picker: the street's ground runs on into it */
+.night{background:var(--night);color:#fff}
+#pick{padding:26px max(5vw,16px) clamp(40px,5vw,64px)}
+#pick .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:20px}
+#pick .top p{font-size:18px}#pick .top b{font-weight:700}
+#still{background:none;border:0;padding:0 2px;min-height:44px;text-decoration:underline;text-underline-offset:5px;color:#DCD4FF}
+#skies{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
+#skies button{background:none;border:0;padding:0;text-align:center;font-size:15px;font-weight:600;border-radius:18px}
+#skies canvas{display:block;width:100%;aspect-ratio:1;border-radius:18px;margin-bottom:8px}
+#skies [aria-pressed=true] canvas{box-shadow:0 0 0 3px var(--night),0 0 0 6px var(--sun)}
+#skies button:hover canvas{filter:brightness(1.1)}
+
+/* the three pieces */
+#explore .in>p{margin:16px 0 clamp(32px,4vw,52px);font-size:19px;color:var(--ink2)}
+.pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.piece{border-radius:32px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.piece .say{padding:clamp(24px,3.2vw,44px)}
+.piece p{margin:12px 0 22px}
+.piece .btn::after{content:"";position:absolute;inset:0}
+.proto{grid-column:1/-1;background:var(--lav);display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.proto .pic{display:flex;justify-content:center;gap:clamp(12px,2vw,26px);height:clamp(320px,37vw,470px);padding:clamp(24px,3vw,44px) 24px 0}
+.proto .phone{width:min(46%,235px);align-self:flex-start}.proto .phone+.phone{margin-top:44px}
+.jour{background:#5538CF;color:#fff}.jour .btn{background:#fff;color:#3A22A6}
+.jour .pic{display:flex;gap:14px;height:clamp(230px,27vw,330px);padding:4px 0 0 clamp(24px,3.2vw,44px);margin-top:auto}
+.jour .phone{flex:none;width:clamp(120px,13vw,164px);align-self:flex-start}
+.stud{background:var(--sun);color:#17142E}.stud .btn{background:#17142E;color:#fff}
+.stud .pic{position:relative;height:clamp(230px,27vw,330px);margin-top:auto}
+.stud img{position:absolute;width:62%;border-radius:12px;box-shadow:0 10px 30px rgba(60,40,0,.28)}
+.stud img:nth-child(1){left:32%;top:0}.stud img:nth-child(2){left:19%;top:26px}.stud img:nth-child(3){left:6%;top:52px}
+
+/* summary */
+#about{padding-top:0}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(28px,5vw,72px);align-items:start}
+.why p+p{margin-top:16px}.why .src{color:var(--ink2);font-size:15px}
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2.2vw,30px);margin-top:clamp(36px,5vw,64px)}
+.loop b{display:block;margin:20px 0 4px;font-size:18px;line-height:1.25}
+.loop span{color:var(--ink2);font-size:16px;line-height:1.45;display:block}
+
+/* who sees what */
+#privacy .in{display:grid;grid-template-columns:5fr 7fr;gap:32px clamp(28px,5vw,72px);align-items:start}
+#privacy p{margin-top:16px;color:#DCD4FF}
+table{width:100%;border-collapse:collapse}
+th,td{padding:15px 8px;text-align:center;border-bottom:1px solid #3d3678}
+thead th{font-weight:650;padding-top:0}
+th:first-child{text-align:left;padding-left:0;font-weight:550}
+td{color:#B7B3D0}td.y{color:var(--sun);font-weight:700}
+
+/* where it stands */
+.state{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,48px)}
+.state h3{font-size:24px;margin-bottom:14px}
+.state li{padding:12px 0;border-top:1px solid var(--line)}
+
+footer{padding:clamp(48px,6vw,80px) max(5vw,16px) 40px}
+footer svg{display:block;width:210px;height:auto;margin-bottom:34px}footer .acts{margin:26px 0 44px}footer .acts .btn{background:#fff;color:#17142E}footer .acts .btn:first-child{background:var(--sun)}
+footer small{color:#B7B3D0;font-size:15px;display:block;max-width:70ch}
+
+/* viewer */
+#view{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column}
+#view[hidden]{display:none}
+#view header{display:flex;align-items:center;gap:8px;padding:6px max(12px,1.5vw);background:var(--night);color:#fff}
+#view header a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 15px;border-radius:22px;font-size:15px;font-weight:600;white-space:nowrap}
+#view header a:hover{background:#2b2566}
+#view .back{margin-right:auto}
+#view [aria-current]{background:#fff!important;color:#17142E!important}
+#view header :focus-visible{outline-color:var(--sun);outline-offset:-3px}
+#frame{flex:1;display:grid;min-height:0}
+iframe{border:0;width:100%;height:100%;grid-area:1/1;background:var(--bg)}
+iframe[hidden]{display:none}
+
+@media(max-width:860px){
+  .proto{grid-template-columns:1fr}.proto .pic{height:300px;padding-top:0}
+  #skies{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}#skies canvas{aspect-ratio:1.5}
+  .why,#privacy .in,.state{grid-template-columns:1fr}
+  .loop{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 20px;scroll-padding-inline:max(5vw,16px)}
+  .loop li{flex:0 0 200px;scroll-snap-align:start}
+}
+@media(max-width:640px){
+  nav a{display:none}.pieces{grid-template-columns:1fr}
+  #hero{padding-bottom:300px}.acts .btn{flex:1 1 100%}
+  .jour .pic,.stud .pic{height:270px}.jour .phone{width:136px}
+  th,td{padding-inline:4px;font-size:15px}
+  #view header{gap:2px;padding-inline:6px}#view header a{padding:0 10px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="page">
+<div id="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="in">
+    <nav aria-label="Main"><b><svg class="cc" viewBox="15 15 384 86" fill="currentColor" role="img" aria-label="CalmCloud"><path d="M388.398 31.7439H398.354V87.6799H388.854V83.1959H388.702C386.017 86.5906 382.217 88.2879 377.302 88.2879C372.134 88.2879 367.878 86.5399 364.534 83.0439C361.19 79.4972 359.518 74.8866 359.518 69.2119C359.518 63.6386 361.165 59.0532 364.458 55.4559C367.802 51.8079 371.982 49.9839 376.998 49.9839C381.71 49.9839 385.434 51.5799 388.17 54.7719H388.398V31.7439ZM372.286 76.5839C374.059 78.4586 376.339 79.3959 379.126 79.3959C381.913 79.3959 384.243 78.4586 386.118 76.5839C387.993 74.7092 388.93 72.2772 388.93 69.2879C388.93 66.2986 387.993 63.8159 386.118 61.8399C384.294 59.8639 381.963 58.8759 379.126 58.8759C376.39 58.8759 374.11 59.8386 372.286 61.7639C370.513 63.6386 369.626 66.1466 369.626 69.2879C369.626 72.2772 370.513 74.7092 372.286 76.5839ZM343.395 50.592H353.351V87.68H343.395V83.12H343.243C340.405 86.5654 336.732 88.288 332.223 88.288C323.153 88.288 318.619 83.1707 318.619 72.936V50.592H328.499V70.276C328.499 73.62 329.005 75.976 330.019 77.344C331.083 78.712 332.805 79.396 335.187 79.396C337.467 79.396 339.392 78.4587 340.963 76.584C342.584 74.6587 343.395 71.9987 343.395 68.604V50.592ZM293.033 88.2879C287.206 88.2879 282.469 86.4892 278.821 82.8919C275.173 79.2946 273.349 74.7092 273.349 69.1359C273.349 63.5626 275.173 58.9772 278.821 55.3799C282.469 51.7826 287.206 49.9839 293.033 49.9839C298.809 49.9839 303.546 51.7572 307.245 55.3039C310.944 58.8506 312.793 63.4612 312.793 69.1359C312.793 74.8106 310.944 79.4212 307.245 82.9679C303.546 86.5146 298.809 88.2879 293.033 88.2879ZM293.033 79.3959C295.769 79.3959 298.049 78.4332 299.873 76.5079C301.748 74.5826 302.685 72.1252 302.685 69.1359C302.685 66.0959 301.773 63.6386 299.949 61.7639C298.125 59.8386 295.82 58.8759 293.033 58.8759C290.196 58.8759 287.865 59.8639 286.041 61.8399C284.268 63.7652 283.381 66.1972 283.381 69.1359C283.381 72.0239 284.293 74.4559 286.117 76.4319C287.941 78.4079 290.246 79.3959 293.033 79.3959ZM256.371 87.6799V31.7439H266.327V87.6799H256.371ZM234.16 88.2879C228.587 88.2879 224.002 86.5146 220.404 82.9679C216.858 79.4212 215.084 74.8106 215.084 69.1359C215.084 63.4612 216.883 58.8506 220.48 55.3039C224.128 51.7572 228.84 49.9839 234.616 49.9839C237.707 49.9839 240.646 50.5919 243.432 51.8079C246.219 53.0239 248.524 54.7719 250.348 57.0519L243.66 62.8279C241.38 60.1932 238.492 58.8759 234.996 58.8759C232.058 58.8759 229.676 59.8386 227.852 61.7639C226.028 63.6386 225.116 66.0706 225.116 69.0599C225.116 72.0999 226.028 74.5826 227.852 76.5079C229.727 78.4332 232.134 79.3959 235.072 79.3959C238.619 79.3959 241.507 78.1292 243.736 75.5959L250.5 81.5999C248.778 83.5759 246.498 85.1972 243.66 86.4639C240.874 87.6799 237.707 88.2879 234.16 88.2879ZM195.78 50.364C204.09 50.364 208.244 55.608 208.244 66.096V87.756H204.216V67.388C204.216 62.6253 203.431 59.2307 201.86 57.204C200.29 55.1773 197.934 54.164 194.792 54.164C191.448 54.164 188.611 55.5827 186.28 58.42C183.95 61.2067 182.784 64.8547 182.784 69.364V87.756H178.756V67.084C178.756 58.4707 175.666 54.164 169.484 54.164C165.988 54.164 163.075 55.5573 160.744 58.344C158.414 61.1307 157.248 64.804 157.248 69.364V87.68H153.22V50.744H157.248V57.812H157.4C158.92 55.4813 160.82 53.6573 163.1 52.34C165.431 51.0227 167.888 50.364 170.472 50.364C176.198 50.364 179.947 53.0493 181.72 58.42H181.948C183.418 55.8867 185.343 53.9107 187.724 52.492C190.156 51.0733 192.842 50.364 195.78 50.364ZM137.978 87.6799V31.7439H142.006V87.6799H137.978ZM123.184 50.744H127.136V87.68H123.336V80.612H123.184C120.042 85.5773 115.381 88.06 109.2 88.06C104.082 88.06 99.7756 86.3627 96.2796 82.968C92.8342 79.5227 91.1116 75.0387 91.1116 69.516C91.1116 64.0947 92.7836 59.56 96.1276 55.912C99.5222 52.2133 103.829 50.364 109.048 50.364C111.936 50.364 114.596 51.048 117.028 52.416C119.51 53.7333 121.512 55.608 123.032 58.04H123.184V50.744ZM109.428 84.26C113.228 84.26 116.496 82.892 119.232 80.156C121.968 77.3693 123.336 73.848 123.336 69.592C123.336 65.2347 122.018 61.5867 119.384 58.648C116.8 55.7093 113.506 54.24 109.504 54.24C105.501 54.24 102.106 55.6587 99.3196 58.496C96.5836 61.3333 95.2156 65.032 95.2156 69.592C95.2156 73.7973 96.5329 77.2934 99.1676 80.08C101.853 82.8667 105.273 84.26 109.428 84.26ZM71.458 88.0599C66.138 88.0599 61.806 86.312 58.462 82.8159C55.118 79.32 53.446 74.8106 53.446 69.2879C53.446 63.7146 55.118 59.1799 58.462 55.6839C61.8567 52.1879 66.2394 50.4399 71.61 50.4399C74.346 50.4399 76.9807 50.9719 79.514 52.0359C82.098 53.0999 84.2514 54.6199 85.974 56.5959L83.086 59.1799C80.2994 55.8866 76.5247 54.2399 71.762 54.2399C67.5567 54.2399 64.1367 55.6333 61.502 58.4199C58.8674 61.2066 57.55 64.8039 57.55 69.2119C57.55 73.6706 58.8674 77.2933 61.502 80.0799C64.1367 82.8666 67.5567 84.2599 71.762 84.2599C76.626 84.2599 80.4767 82.6386 83.314 79.3959L86.126 82.0559C84.5047 83.8293 82.402 85.2733 79.818 86.3879C77.234 87.5026 74.4474 88.0599 71.458 88.0599ZM67.0287 32.5104C74.1933 19.6495 85.6015 15.0739 96.3832 16.152C107.402 17.2539 117.755 24.2703 122.025 34.0895C122.465 35.1023 122.001 36.2808 120.989 36.7213C119.976 37.1617 118.797 36.6979 118.357 35.6852C114.723 27.3266 105.713 21.1043 95.9857 20.1315C86.4229 19.1752 76.1512 23.3004 69.8119 35.7926C69.3583 36.6861 68.3133 37.1061 67.3676 36.775C63.8879 35.5571 58.8533 35.534 54.4437 37.2887C50.114 39.0118 46.5296 42.3757 45.4935 47.901C45.3162 48.8469 44.4901 49.5328 43.5277 49.5328C29.4832 49.5331 20.6748 60.1524 20.0375 71.2584C19.7202 76.7881 21.4384 82.3949 25.5492 86.8551C29.6577 91.3127 36.3009 94.7774 46.0922 95.7281C47.1916 95.8349 47.9968 96.8133 47.89 97.9127C47.7832 99.0119 46.8056 99.8161 45.7064 99.7096C35.1474 98.6844 27.5147 94.8887 22.6088 89.566C17.7052 84.2459 15.6692 77.5527 16.0433 71.0299C16.7647 58.4585 26.4751 46.3556 41.931 45.5729C43.628 39.3908 48.0236 35.5381 52.9642 33.5719C57.6024 31.7261 62.8272 31.4869 67.0287 32.5104Z"/></svg>Teen</b><a href="#explore">Explore</a><a href="#about">The idea</a><a href="#privacy">Who sees what</a><a href="#status">Where it stands</a></nav>
+    <h1>How you feel, <span style="white-space:nowrap">as a sky</span></h1>
+    <p>CalmCloud Teen is a private, school-linked wellbeing app for 11 to 17s. A pupil sets a sky that matches how they feel, tries a short skill that fits, and can always see who is there to help.</p>
+    <div class="acts"><a class="btn" href="#prototype">Try the prototype</a><a class="btn" href="#journeys">See the UI journeys</a><a class="btn" href="#study">Read the product study</a></div>
+  </div>
+</div>
+
+<section id="pick" class="night" aria-label="Try the nine skies"><div class="in">
+  <div class="top"><p role="status" id="now"><b>Clear.</b> Calm, relaxed, rested</p><button id="still" type="button" aria-pressed="false">Hold the sky still</button></div>
+  <div id="skies"></div>
+</div></section>
+
+<main>
+<section class="band" id="explore"><div class="in">
+  <h2>Explore the project</h2>
+  <p>Three pieces, one design. Start wherever you like. Each opens here, and you can switch between them.</p>
+  <div class="pieces">
+    <article class="piece proto">
+      <div class="say"><h3>Prototype</h3><p>Use the app yourself. Everything in the phone can be tapped, from the first open to a month of skies. You can switch between a Year 8 and a Year 12 pupil, turn on dark mode, or make the text bigger.</p><a class="btn" href="#prototype">Try the prototype</a></div>
+      <div class="pic"><img class="phone" src="img/home.webp" width="440" height="951" alt="The app's home screen by day, with a clear sky and one suggested skill"><img class="phone" src="img/home-dark.webp" width="440" height="951" alt="The home screen at night, in dark mode"></div>
+    </article>
+    <article class="piece jour">
+      <div class="say"><h3>UI journeys</h3><p>Follow it screen by screen: first open, exploring, and nine core journeys for pupils, parents and school staff. Each lists its states and what every screen has to do.</p><a class="btn" href="#journeys">See the UI journeys</a></div>
+      <div class="pic"><img class="phone" src="img/welcome.webp" width="440" height="951" alt="Welcome screen"><img class="phone" src="img/code.webp" width="440" height="951" alt="School code screen"><img class="phone" src="img/is-this-you.webp" width="440" height="951" alt="Screen confirming the pupil's name and year"><img class="phone" src="img/who-sees.webp" width="440" height="951" alt="Who sees what screen"></div>
+    </article>
+    <article class="piece stud">
+      <div class="say"><h3>Product study</h3><p>Read the thinking behind it: who it is for, the research, all 60 planned screens, 25 friction points, the design system, the test plan and the roadmap.</p><a class="btn" href="#study">Read the product study</a></div>
+      <div class="pic"><img src="img/study-3.webp" alt=""><img src="img/study-2.webp" alt=""><img src="img/study-1.webp" alt="Pages from the product study"></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="about"><div class="in">
+  <div class="why">
+    <h2>Help that doesn't feel like homework or surveillance</h2>
+    <div><p>Teenagers face stress, worry, low mood and poor sleep, but help is often slow or hard to ask for. School wellbeing tools can feel like one more task, or like being watched.</p>
+    <p>So the app is built around one gesture. There are no scores, no streaks and no AI therapist. Missed days are never mentioned.</p>
+    <p class="src">About one in five children aged 8 to 16 in England had a probable mental disorder in 2023 (<a href="https://england.nhs.uk/2023/11/one-in-five-children-and-young-people-had-a-probable-mental-disorder-in-2023">NHS England</a>).</p></div>
+  </div>
+  <ol class="loop" tabindex="0" aria-label="How a pupil uses the app">
+    <li><img class="phone" src="img/set-sky.webp" width="440" height="951" alt="Choosing a stormy sky by moving a circle"><b>Set your sky</b><span>One drag, about 20 seconds.</span></li>
+    <li><img class="phone" src="img/skill.webp" width="440" height="951" alt="Slow breathing with a countdown"><b>Try a skill</b><span>Most take 1 to 5 minutes.</span></li>
+    <li><img class="phone" src="img/after.webp" width="440" height="951" alt="Asking if the sky is lighter, the same or heavier"><b>See if it changed</b><span>Lighter, the same or heavier. Or skip it.</span></li>
+    <li><img class="phone" src="img/month.webp" width="440" height="951" alt="A month of small sky pictures"><b>Look back</b><span>A month of skies, with patterns in words.</span></li>
+    <li><img class="phone" src="img/help.webp" width="440" height="951" alt="Help page with 999, Childline and other help lines"><b>Reach someone</b><span>Help is on every page, even before sign-in.</span></li>
+  </ol>
+</div></section>
+
+<section class="band night" id="privacy"><div class="in">
+  <div><h2>Adults see that a pupil took part, not what they felt</h2>
+  <p>Pupils can check this for themselves by looking at the app through their school's or parent's eyes.</p>
+  <p>There is one exception. If a check-in raises a concern, the school's safeguarding lead gets the pupil's name and that fact, but not the answers. The pupil is told when it happens.</p></div>
+  <table><thead><tr><th scope="col">What</th><th scope="col">Pupil</th><th scope="col">Parent</th><th scope="col">Teacher</th></tr></thead><tbody>
+    <tr><th scope="row">Took part this week</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+    <tr><th scope="row">Themes, such as sleep</th><td class="y">Yes</td><td class="y">Summary</td><td class="y">Summary</td></tr>
+    <tr><th scope="row">Sky and feeling words</th><td class="y">Yes</td><td>No</td><td>No</td></tr>
+    <tr><th scope="row">Check-in answers</th><td class="y">Yes</td><td>No</td><td>No</td></tr>
+    <tr><th scope="row">Skills used</th><td class="y">Yes</td><td>No</td><td>No</td></tr>
+    <tr><th scope="row">Journal</th><td class="y">Yes</td><td>No</td><td>Only an entry the pupil shares</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="band" id="status"><div class="in">
+  <h2>Where it stands</h2>
+  <div class="state">
+    <div><h3>Built in the prototype</h3><ul><li>33 pupil screens, from first open to help</li><li>Six short skills and a private text journal</li><li>Light, dark, large text and reduced motion</li></ul></div>
+    <div><h3>Designed, not built</h3><ul><li>Parent summary and family view</li><li>Teacher follow-up and safeguarding pages</li><li>School admin, and the native iPhone and Android apps</li></ul></div>
+    <div><h3>Needed before a pilot</h3><ul><li>Testing with pupils. None have tried it yet</li><li>Clinical and safeguarding review. The check-in questions, the trigger for a concern and the alert wording are placeholders</li><li>A decision on whether parents are also told when a check-in raises a concern</li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="night"><div class="in">
+  <svg class="cc" viewBox="15 15 384 86" fill="currentColor" role="img" aria-label="CalmCloud"><path d="M388.398 31.7439H398.354V87.6799H388.854V83.1959H388.702C386.017 86.5906 382.217 88.2879 377.302 88.2879C372.134 88.2879 367.878 86.5399 364.534 83.0439C361.19 79.4972 359.518 74.8866 359.518 69.2119C359.518 63.6386 361.165 59.0532 364.458 55.4559C367.802 51.8079 371.982 49.9839 376.998 49.9839C381.71 49.9839 385.434 51.5799 388.17 54.7719H388.398V31.7439ZM372.286 76.5839C374.059 78.4586 376.339 79.3959 379.126 79.3959C381.913 79.3959 384.243 78.4586 386.118 76.5839C387.993 74.7092 388.93 72.2772 388.93 69.2879C388.93 66.2986 387.993 63.8159 386.118 61.8399C384.294 59.8639 381.963 58.8759 379.126 58.8759C376.39 58.8759 374.11 59.8386 372.286 61.7639C370.513 63.6386 369.626 66.1466 369.626 69.2879C369.626 72.2772 370.513 74.7092 372.286 76.5839ZM343.395 50.592H353.351V87.68H343.395V83.12H343.243C340.405 86.5654 336.732 88.288 332.223 88.288C323.153 88.288 318.619 83.1707 318.619 72.936V50.592H328.499V70.276C328.499 73.62 329.005 75.976 330.019 77.344C331.083 78.712 332.805 79.396 335.187 79.396C337.467 79.396 339.392 78.4587 340.963 76.584C342.584 74.6587 343.395 71.9987 343.395 68.604V50.592ZM293.033 88.2879C287.206 88.2879 282.469 86.4892 278.821 82.8919C275.173 79.2946 273.349 74.7092 273.349 69.1359C273.349 63.5626 275.173 58.9772 278.821 55.3799C282.469 51.7826 287.206 49.9839 293.033 49.9839C298.809 49.9839 303.546 51.7572 307.245 55.3039C310.944 58.8506 312.793 63.4612 312.793 69.1359C312.793 74.8106 310.944 79.4212 307.245 82.9679C303.546 86.5146 298.809 88.2879 293.033 88.2879ZM293.033 79.3959C295.769 79.3959 298.049 78.4332 299.873 76.5079C301.748 74.5826 302.685 72.1252 302.685 69.1359C302.685 66.0959 301.773 63.6386 299.949 61.7639C298.125 59.8386 295.82 58.8759 293.033 58.8759C290.196 58.8759 287.865 59.8639 286.041 61.8399C284.268 63.7652 283.381 66.1972 283.381 69.1359C283.381 72.0239 284.293 74.4559 286.117 76.4319C287.941 78.4079 290.246 79.3959 293.033 79.3959ZM256.371 87.6799V31.7439H266.327V87.6799H256.371ZM234.16 88.2879C228.587 88.2879 224.002 86.5146 220.404 82.9679C216.858 79.4212 215.084 74.8106 215.084 69.1359C215.084 63.4612 216.883 58.8506 220.48 55.3039C224.128 51.7572 228.84 49.9839 234.616 49.9839C237.707 49.9839 240.646 50.5919 243.432 51.8079C246.219 53.0239 248.524 54.7719 250.348 57.0519L243.66 62.8279C241.38 60.1932 238.492 58.8759 234.996 58.8759C232.058 58.8759 229.676 59.8386 227.852 61.7639C226.028 63.6386 225.116 66.0706 225.116 69.0599C225.116 72.0999 226.028 74.5826 227.852 76.5079C229.727 78.4332 232.134 79.3959 235.072 79.3959C238.619 79.3959 241.507 78.1292 243.736 75.5959L250.5 81.5999C248.778 83.5759 246.498 85.1972 243.66 86.4639C240.874 87.6799 237.707 88.2879 234.16 88.2879ZM195.78 50.364C204.09 50.364 208.244 55.608 208.244 66.096V87.756H204.216V67.388C204.216 62.6253 203.431 59.2307 201.86 57.204C200.29 55.1773 197.934 54.164 194.792 54.164C191.448 54.164 188.611 55.5827 186.28 58.42C183.95 61.2067 182.784 64.8547 182.784 69.364V87.756H178.756V67.084C178.756 58.4707 175.666 54.164 169.484 54.164C165.988 54.164 163.075 55.5573 160.744 58.344C158.414 61.1307 157.248 64.804 157.248 69.364V87.68H153.22V50.744H157.248V57.812H157.4C158.92 55.4813 160.82 53.6573 163.1 52.34C165.431 51.0227 167.888 50.364 170.472 50.364C176.198 50.364 179.947 53.0493 181.72 58.42H181.948C183.418 55.8867 185.343 53.9107 187.724 52.492C190.156 51.0733 192.842 50.364 195.78 50.364ZM137.978 87.6799V31.7439H142.006V87.6799H137.978ZM123.184 50.744H127.136V87.68H123.336V80.612H123.184C120.042 85.5773 115.381 88.06 109.2 88.06C104.082 88.06 99.7756 86.3627 96.2796 82.968C92.8342 79.5227 91.1116 75.0387 91.1116 69.516C91.1116 64.0947 92.7836 59.56 96.1276 55.912C99.5222 52.2133 103.829 50.364 109.048 50.364C111.936 50.364 114.596 51.048 117.028 52.416C119.51 53.7333 121.512 55.608 123.032 58.04H123.184V50.744ZM109.428 84.26C113.228 84.26 116.496 82.892 119.232 80.156C121.968 77.3693 123.336 73.848 123.336 69.592C123.336 65.2347 122.018 61.5867 119.384 58.648C116.8 55.7093 113.506 54.24 109.504 54.24C105.501 54.24 102.106 55.6587 99.3196 58.496C96.5836 61.3333 95.2156 65.032 95.2156 69.592C95.2156 73.7973 96.5329 77.2934 99.1676 80.08C101.853 82.8667 105.273 84.26 109.428 84.26ZM71.458 88.0599C66.138 88.0599 61.806 86.312 58.462 82.8159C55.118 79.32 53.446 74.8106 53.446 69.2879C53.446 63.7146 55.118 59.1799 58.462 55.6839C61.8567 52.1879 66.2394 50.4399 71.61 50.4399C74.346 50.4399 76.9807 50.9719 79.514 52.0359C82.098 53.0999 84.2514 54.6199 85.974 56.5959L83.086 59.1799C80.2994 55.8866 76.5247 54.2399 71.762 54.2399C67.5567 54.2399 64.1367 55.6333 61.502 58.4199C58.8674 61.2066 57.55 64.8039 57.55 69.2119C57.55 73.6706 58.8674 77.2933 61.502 80.0799C64.1367 82.8666 67.5567 84.2599 71.762 84.2599C76.626 84.2599 80.4767 82.6386 83.314 79.3959L86.126 82.0559C84.5047 83.8293 82.402 85.2733 79.818 86.3879C77.234 87.5026 74.4474 88.0599 71.458 88.0599ZM67.0287 32.5104C74.1933 19.6495 85.6015 15.0739 96.3832 16.152C107.402 17.2539 117.755 24.2703 122.025 34.0895C122.465 35.1023 122.001 36.2808 120.989 36.7213C119.976 37.1617 118.797 36.6979 118.357 35.6852C114.723 27.3266 105.713 21.1043 95.9857 20.1315C86.4229 19.1752 76.1512 23.3004 69.8119 35.7926C69.3583 36.6861 68.3133 37.1061 67.3676 36.775C63.8879 35.5571 58.8533 35.534 54.4437 37.2887C50.114 39.0118 46.5296 42.3757 45.4935 47.901C45.3162 48.8469 44.4901 49.5328 43.5277 49.5328C29.4832 49.5331 20.6748 60.1524 20.0375 71.2584C19.7202 76.7881 21.4384 82.3949 25.5492 86.8551C29.6577 91.3127 36.3009 94.7774 46.0922 95.7281C47.1916 95.8349 47.9968 96.8133 47.89 97.9127C47.7832 99.0119 46.8056 99.8161 45.7064 99.7096C35.1474 98.6844 27.5147 94.8887 22.6088 89.566C17.7052 84.2459 15.6692 77.5527 16.0433 71.0299C16.7647 58.4585 26.4751 46.3556 41.931 45.5729C43.628 39.3908 48.0236 35.5381 52.9642 33.5719C57.6024 31.7261 62.8272 31.4869 67.0287 32.5104Z"/></svg>
+  <h2>There's always a light on</h2>
+  <div class="acts"><a class="btn" href="#prototype">Try the prototype</a><a class="btn" href="#journeys">See the UI journeys</a><a class="btn" href="#study">Read the product study</a></div>
+  <small>Version 3, 22 December 2026. This is a design project, not a live service, and the people and schools in its screens are examples. If you're in the UK and need to talk now, call Childline free on 0800 1111, or 999 in an emergency.</small>
+</div></footer>
+</div>
+
+<div id="view" role="dialog" aria-modal="true" aria-label="Project viewer" hidden>
+  <header><a class="back" href="#explore">Back<span class="wide">&nbsp;to overview</span></a><a href="#prototype">Prototype</a><a href="#journeys">Journeys</a><a href="#study">Study</a></header>
+  <div id="frame"></div>
+</div>
+<style>@media(max-width:640px){.wide{display:none}}</style>
+
+<script>
+{
+/* The sky drawing comes from the CalmCloud Teen prototype, so the page and the app match. */
+const DAY={lc:['#2563CC','#63A2F2','#E3F1FF'],lh:['#1C57D2','#4796FB','#FFE29A'],hc:['#4A5273','#7E87AA','#C3C8DA'],hh:['#1E184E','#41358C','#8C78CC']};
+const NIGHT={lc:['#0E1745','#26398A','#6F84D6'],lh:['#181357','#4536AC','#D6A45C'],hc:['#171A2E','#333857','#62678A'],hh:['#0C0828','#251B5C','#4E3E98']};
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+const rgb=(c,a=1)=>`rgba(${c.map(Math.round).join()},${a})`;
+const rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const near=(x,c,r)=>clamp(1.6*(1-Math.abs(x-c)/r)); // 1 around c, fading out by r
+const WHITE=[255,255,255],GOLD=[255,216,77];
+const pal=(p,v,e,i)=>mix(mix(hex(p.hc[i]),hex(p.hh[i]),e),mix(hex(p.lc[i]),hex(p.lh[i]),e),v);
+const skyColours=(v,e,n)=>[0,1,2].map(i=>mix(pal(DAY,v,e,i),pal(NIGHT,v,e,i),+n));
+const glow=(g,x,y,r,c,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,rgb(c,a));q.addColorStop(.45,rgb(c,a*.38));q.addColorStop(1,rgb(c,0));g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)};
+
+/* Three cloud silhouettes, each a union of puffs on a flat base */
+const PUFFS=[[[-.66,-.06,.25],[-.3,-.26,.4],[.2,-.17,.35],[.6,-.04,.27]],[[-.7,-.02,.2],[-.36,-.16,.31],[.1,-.32,.45],[.62,-.08,.29]],[[-.62,-.04,.23],[-.16,-.14,.3],[.3,-.24,.36],[.72,-.02,.2]]];
+function cloud(g,x,y,s,k,hi,lo,a=1){const P=PUFFS[k%3];g.save();g.globalAlpha=a;g.translate(x,y);
+  g.beginPath();for(const [dx,dy,r] of P){g.moveTo((dx+r)*s,dy*s);g.arc(dx*s,dy*s,r*s,0,7)}g.roundRect(-.92*s,-.14*s,1.84*s,.36*s,.18*s);
+  const f=g.createLinearGradient(0,-.72*s,0,.24*s);f.addColorStop(0,rgb(hi));f.addColorStop(.5,rgb(mix(hi,lo,.28)));f.addColorStop(1,rgb(lo));g.fillStyle=f;g.fill();
+  for(const [dx,dy,r] of P){const cx=(dx-.16*r)*s,cy=(dy-.2*r)*s,q=g.createRadialGradient(cx,cy,0,cx,cy,r*s*.74);q.addColorStop(0,rgb(hi,.62));q.addColorStop(.5,rgb(hi,.34));q.addColorStop(1,rgb(hi,0));g.fillStyle=q;g.beginPath();g.arc(cx,cy,r*s*.74,0,7);g.fill()}
+  g.restore()}
+function disc(g,x,y,r,v,n,top){ // sun turning into moon as night comes
+  const sun=mix(mix(top,WHITE,.5),GOLD,clamp(v*1.6)),veil=.4+.6*clamp(v*2.4),day=(1-n)*veil;n*=veil;
+  if(day>0){glow(g,x,y,r*3.4,mix([255,240,200],sun,.35),(.1+.42*v)*day);g.globalAlpha=day;const q=g.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);q.addColorStop(0,rgb(mix(sun,WHITE,.5)));q.addColorStop(1,rgb(sun));g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.globalAlpha=1}
+  if(n>0){const R=r*.84;glow(g,x,y,r*3,[255,241,191],(.1+.2*v)*n);g.globalAlpha=n;g.fillStyle='#FFF1BF';g.beginPath();g.arc(x,y,R,0,7);g.fill();g.fillStyle='rgba(196,170,110,.3)';for(const [a,b,c] of [[-.3,-.2,.2],[.28,.3,.26],[.34,-.36,.12],[-.24,.44,.13]]){g.beginPath();g.arc(x+a*R,y+b*R,c*R,0,7);g.fill()}g.globalAlpha=1}}
+function bolt(g,x,y,s,a=1){g.save();g.globalAlpha=a;glow(g,x+s*.3,y+s*.5,s*1.5,GOLD,.42);g.translate(x,y);const q=g.createLinearGradient(0,0,0,s*1.15);q.addColorStop(0,'#FFF0A8');q.addColorStop(1,'#FFC52E');g.fillStyle=q;g.strokeStyle=q;g.lineJoin='round';g.lineWidth=s*.07;g.beginPath();[[.16,0],[.5,0],[.34,.4],[.6,.4],[.06,1.14],[.2,.6],[-.04,.6]].forEach(([a,b],i)=>g[i?'lineTo':'moveTo'](a*s,b*s));g.closePath();g.fill();g.stroke();g.restore()}
+function gust(g,x,y,L,r,a,lw){const q=g.createLinearGradient(x,0,x+L,0);q.addColorStop(0,'rgba(255,255,255,0)');q.addColorStop(.35,`rgba(255,255,255,${a})`);q.addColorStop(1,`rgba(255,255,255,${a})`);g.strokeStyle=q;g.lineWidth=lw;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x+L,y);g.arc(x+L,y-r,r,Math.PI/2,-Math.PI*.95,true);g.stroke()}
+
+/* Calendar tile: one clear symbol per sky, so it reads by shape as well as colour */
+function paintMini(g,w,h,v,e){const [top,mid,bot]=skyColours(v,e,0),c=cell(v),r=cell(e),m=Math.min(w,h),q=g.createLinearGradient(0,0,0,h);
+  q.addColorStop(0,rgb(mix(top,mid,.35)));q.addColorStop(1,rgb(mix(mid,bot,.5)));g.fillStyle=q;g.fillRect(0,0,w,h);
+  const hi=mix(mix(top,WHITE,.72),WHITE,clamp(v*1.4)),lo=mix(hi,mid,.42),X=w*.54,Y=h*.62;
+  const L=(ys,al=.92)=>{g.strokeStyle=`rgba(255,255,255,${al})`;g.lineCap='round';g.lineWidth=m*.065;for(const [a,b,y] of ys){g.beginPath();g.moveTo(w*a,h*y);g.lineTo(w*b,h*y);g.stroke()}};
+  if(c==0){if(r==0){disc(g,w*.62,h*.4,m*.17,.1,0,top);L([[.16,.78,.56],[.3,.9,.7],[.14,.66,.84]])}
+    else{cloud(g,X,h*.56,m*.42,1,hi,lo);if(r==2)bolt(g,w*.42,h*.56,m*.34);else{g.strokeStyle='#fff';g.lineCap='round';g.lineWidth=m*.06;g.beginPath();for(const [a,b] of [[.36,.74],[.54,.8],[.72,.74]]){g.moveTo(w*a,h*b);g.lineTo(w*(a-.04),h*(b+.11))}g.stroke()}}}
+  else if(c==1){if(r==2){cloud(g,X,h*.5,m*.4,0,hi,lo);gust(g,w*.1,h*.74,w*.56,m*.06,.95,m*.06);gust(g,w*.26,h*.88,w*.5,m*.05,.95,m*.06)}
+    else if(r==1){disc(g,w*.68,h*.4,m*.18,.8,0,top);cloud(g,w*.48,h*.68,m*.4,2,hi,lo)}
+    else{disc(g,w*.6,h*.44,m*.2,.55,0,top);L([[.2,.72,.72],[.36,.88,.85]],.85)}}
+  else if(r==2){disc(g,w*.66,h*.4,m*.19,1,0,top);gust(g,w*.1,h*.7,w*.58,m*.06,.95,m*.06);gust(g,w*.3,h*.86,w*.46,m*.05,.95,m*.06)}
+  else if(r==1){disc(g,w*.64,h*.42,m*.21,1,0,top);cloud(g,w*.36,h*.78,m*.27,0,hi,lo)}
+  else disc(g,w*.58,h*.56,m*.24,1,0,top)}
+
+/* The street. Types: g gable, t terrace pair, f flats, s school, y tree, p poplar */
+const STREET=[['g',.9,.62],['y',.5,.5],['t',1.25,.52],['f',.72,1.12],['g',.86,.55],['p',.28,.86],['s',1.5,.7],['y',.46,.46],['g',.8,.7],['t',1.2,.5],['p',.26,.74],['g',.95,.6]];
+function street(g,w,base,u,ink,body,o){let x=-u*.34,id=0;const wins=[];
+  for(let i=0;x<w+u;i++){const [k,W0,H0]=STREET[i%STREET.length],W=W0*u,HH=H0*u,y=base+Math.sin(i*1.7)*u*.05;
+    const F=g.createLinearGradient(0,y-HH*1.5,0,y+u*.5);F.addColorStop(0,rgb(mix(ink,body,.36)));F.addColorStop(1,rgb(ink));g.fillStyle=F;
+    const win=(cx,cy,s=1)=>wins.push([cx,cy,s,id++]);
+    g.beginPath();
+    if(k=='y'||k=='p'){const r=W*.62;if(k=='y'){g.arc(x+W*.5,y-HH*.62,r,0,7);g.moveTo(x+W*.1+r*.6,y-HH*.3);g.arc(x+W*.1,y-HH*.3,r*.66,0,7);g.moveTo(x+W*.9+r*.6,y-HH*.28);g.arc(x+W*.9,y-HH*.28,r*.62,0,7)}else g.ellipse(x+W*.5,y-HH*.5,W*.55,HH*.62,0,0,7);g.rect(x+W*.42,y-HH*.4,W*.16,HH*.4+u*.2);g.fill();x+=W*.9;continue}
+    if(k=='g'||k=='t'){const n=k=='t'?2:1,cw=W/n;g.rect(x,y-HH*.42,W,HH+u);for(let j=0;j<n;j++){g.moveTo(x+j*cw-u*.05,y-HH*.4);g.lineTo(x+(j+.5)*cw,y-HH-(n<2?u*.1:0));g.lineTo(x+(j+1)*cw+u*.05,y-HH*.4)}g.rect(x+W*.7,y-HH*1.06,u*.13,HH*.6);g.fill();
+      g.beginPath();g.roundRect(x+W*.7-u*.025,y-HH*1.1,u*.18,u*.07,u*.02);g.fill();for(let j=0;j<n;j++){win(x+(j+.3)*cw,y-HH*.1);win(x+(j+.7)*cw,y-HH*.1)}}
+    if(k=='f'){g.roundRect(x,y-HH,W,HH+u*1.2,[u*.05,u*.05,0,0]);g.rect(x+W*.2,y-HH-u*.13,W*.24,u*.2);g.fill();for(let a=0;a<3;a++)for(let b=0;b<2;b++)win(x+W*(.3+.4*b),y-HH*.8+a*u*.33,.8)}
+    if(k=='s'){g.rect(x,y-HH*.5,W,HH+u);g.moveTo(x-u*.05,y-HH*.48);g.lineTo(x+W*.16,y-HH*.86);g.lineTo(x+W*.84,y-HH*.86);g.lineTo(x+W+u*.05,y-HH*.48);g.rect(x+W*.41,y-HH*1.18,W*.18,HH*.5);g.moveTo(x+W*.38,y-HH*1.14);g.lineTo(x+W*.5,y-HH*1.5);g.lineTo(x+W*.62,y-HH*1.14);g.fill();
+      g.fillStyle=`rgba(255,226,130,${.35+.6*clamp(o.lit*3)})`;g.beginPath();g.arc(x+W*.5,y-HH*.98,u*.075,0,7);g.fill();for(const a of [.14,.32,.68,.86])win(x+W*a,y-HH*.16)}
+    x+=W+u*.02}
+  const N=wins.length;for(const [cx,cy,s,i] of wins){const on=clamp((o.lit*1.15-rnd(i+511)*.9)*7),ww=u*.15*s,hh=u*.2*s;if(rnd(i+77)<.2){g.fillStyle=rgb(mix(ink,body,.5),.8);g.beginPath();g.roundRect(cx-ww/2,cy-hh/2,ww,hh,ww*.16);g.fill();continue}
+    if(on>0)glow(g,cx,cy,u*.42*s,GOLD,.5*on);g.fillStyle=rgb(mix(mix(ink,body,.5),[255,222,110],on));g.beginPath();g.roundRect(cx-ww/2,cy-hh/2,ww,hh,ww*.16);g.fill();
+    g.fillStyle=rgb(ink,.55);g.fillRect(cx-ww*.05,cy-hh/2,ww*.1,hh);g.fillRect(cx-ww/2,cy-hh*.06,ww,hh*.1)}}
+
+function paintSky(g,w,h,{v,e},t=0,o={}){
+  if(o.mini)return paintMini(g,w,h,v,e);
+  const n=+(o.night||0),lit=o.lit??1,H=h,[top,mid,bot]=skyColours(v,e,n),m=Math.min(w,h*1.1),wide=Math.min(w,h*1.4);h-=(o.up||0)*h;
+  const bg=g.createLinearGradient(0,0,0,h*.9);bg.addColorStop(0,rgb(top));bg.addColorStop(.36,rgb(mix(top,mid,.06)));bg.addColorStop(.58,rgb(mix(top,mid,.6)));bg.addColorStop(.8,rgb(mix(mid,bot,.38)));bg.addColorStop(1,rgb(mix(mid,bot,.92)));
+  g.fillStyle=bg;g.fillRect(0,0,w,H);
+  if(n>.05)for(let i=0;i<54;i++){const a=(.22+.6*rnd(i+3))*clamp(v+.28)*n*(.8+.2*Math.sin(t*.7+i));g.fillStyle=`rgba(255,255,255,${a})`;g.beginPath();g.arc(rnd(i)*w,rnd(i+90)*h*.6,.6+rnd(i+40)*1.1,0,7);g.fill()}
+  const low=+(o.low||0),cy=.4+.2*low,sx=w*.77,sy=h*(.33+.08*(1-v)+(.21-.08*(1-v))*low),sr=m*.105;
+  glow(g,sx,h*.86,wide*.75,mix(bot,[255,226,150],.5*v),(.18+.4*v)*(1-n*.5));
+  // rainbow for the in-between sky, where sun and rain meet
+  const bow=near(v,.5,.2)*near(e,.5,.2)*(1-n*.6);
+  if(bow>.03){const R=wide*.62,cx=w*.34,y0=h*.93;g.lineWidth=R*.032;['255,120,120','255,184,92','255,232,120','134,220,160','122,180,255','186,150,255'].forEach((c,i)=>{const r=R-i*R*.031,q=g.createLinearGradient(0,y0-R,0,y0-R*.25);q.addColorStop(0,`rgba(${c},${.42*bow})`);q.addColorStop(1,`rgba(${c},0)`);g.strokeStyle=q;g.beginPath();g.arc(cx,y0,r,Math.PI,0);g.stroke()})}
+  disc(g,sx,sy,sr,v,n,top);
+  // clouds in two depths
+  const hi=mix(mix(mix(top,WHITE,.48),WHITE,clamp(v*1.5-.12)),top,n*.5),lo=mix(hi,mix(mid,top,.35),.5-.12*v),drift=.4+e*2.4;
+  const far=3+Math.round((1-v)*3),nr=2+Math.round((1-v)*5);
+  for(let i=0;i<far;i++){const s=m*(.09+.045*rnd(i+207)),L=w+s*2.4,x=(((i*.618+.3)*L+t*1.6*drift)%L)-s*1.2;cloud(g,x,h*(cy+.03+.16*rnd(i+205)),s,i,mix(hi,mid,.42),mix(lo,mid,.6),.75)}
+  for(let i=0;i<nr;i++){const s=m*(.2+.09*rnd(i+7))*(1.16-.3*v),L=w+s*2.4,x=(((i*.618+.12+.1*rnd(i+1))*L+t*(3+rnd(i+20)*5)*drift)%L)-s*1.2;cloud(g,x,h*(cy+.02+.06*low+(.22-.13*low)*rnd(i+5)),s,i+1,hi,lo,.97)}
+  // lightning is drawn, it never flashes
+  const bo=clamp((.34-v)/.2)*clamp((e-.66)/.15);if(bo>0)bolt(g,w*.27,h*(cy+.1-.09*low),m*.15,bo);
+  const rain=clamp((.5-v)/.35)*clamp((e-.18)/.2);
+  if(rain>.05){g.lineCap='round';for(let d=0;d<3;d++){g.strokeStyle=`rgba(214,226,255,${(.26+.17*d)*rain})`;g.lineWidth=1+.55*d;const L=9+6*d;g.beginPath();for(let i=0;i<26*rain;i++){const j=i+d*60,y=h*(cy+.04)+((rnd(j+60)*h*.6+t*(120+60*d+90*e))%(h*.58)),x=rnd(j+130)*w*1.15;g.moveTo(x,y);g.lineTo(x-L*(.12+.5*e),y+L)}g.stroke()}}
+  const wind=clamp((e-.6)/.25)*(1-bo*.45);
+  if(wind>.05){for(let i=0;i<4;i++){const y=h*(cy-.03+.085*i),L=wide*(.22+.16*rnd(i+2)),x=((rnd(i+31)*w*1.5+t*46*(1+rnd(i)))%(w*1.5))-w*.25;gust(g,x,y,L,m*(.018+.01*rnd(i+8)),.62*wind,2.4)}
+    for(let i=0;i<6;i++){const x=((rnd(i+61)*w*1.3+t*60*(1+rnd(i+4)))%(w*1.3))-w*.15,y=h*(cy+.05+.3*rnd(i+66))+Math.sin(t*1.6+i)*10,s=m*.013;g.save();g.translate(x,y);g.rotate(t*1.2+i*2);g.fillStyle=`rgba(${v>.45?'255,214,110':'176,164,214'},${.85*wind})`;g.beginPath();g.moveTo(-s,0);g.quadraticCurveTo(0,-s,s*1.2,0);g.quadraticCurveTo(0,s,-s,0);g.fill();g.restore()}}
+  // birds for a bright sky, a kite for a breezy one
+  const bird=near(e,.5,.2)*clamp((v-.62)/.12)*(1-n);
+  if(bird>.05){g.strokeStyle=`rgba(23,20,60,${.62*bird})`;g.lineWidth=1.8;g.lineCap='round';for(const [a,b,s] of [[.2,.02,1],[.29,-.015,.8],[.34,.045,.7]]){const x=((a*w+t*7)%(w*1.1)),y=h*(cy+b)+Math.sin(t+a*20)*3,q=m*.022*s,f=.6+.3*Math.sin(t*3+a*9);g.beginPath();g.moveTo(x-q,y-q*f);g.quadraticCurveTo(x-q*.3,y-q*.5,x,y);g.quadraticCurveTo(x+q*.3,y-q*.5,x+q,y-q*f);g.stroke()}}
+  const kite=clamp((v-.62)/.12)*clamp((e-.64)/.1);
+  if(kite>.05){const x=w*.26+Math.sin(t*.8)*w*.025,y=h*(cy+.03)+Math.cos(t*1.1)*h*.012,s=m*.062;g.globalAlpha=kite;g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.2;g.beginPath();g.moveTo(x,y+s*.3);g.quadraticCurveTo(w*.24,h*.72,w*.42,h*.84);g.stroke();
+    g.save();g.translate(x,y);g.rotate(.32+Math.sin(t*1.3)*.08);const P=(c,...p)=>{g.fillStyle=c;g.beginPath();p.forEach(([a,b],i)=>g[i?'lineTo':'moveTo'](a*s,b*s));g.fill()};P('#FF6B7A',[0,-1],[.72,-.1],[0,-.1]);P('#FFD84D',[0,-1],[-.72,-.1],[0,-.1]);P('#8A6BFF',[0,1.2],[.72,-.1],[0,-.1]);P('#fff',[0,1.2],[-.72,-.1],[0,-.1]);
+    g.strokeStyle='#fff';g.lineWidth=1.6;g.beginPath();g.moveTo(0,s*1.2);for(let i=1;i<9;i++)g.lineTo(Math.sin(i*1.1+t*2)*s*.18,s*(1.2+i*.2));g.stroke();g.restore();g.globalAlpha=1}
+  // hills and street
+  const ink=mix(top,mix([26,20,72],[7,5,24],n),.62),u=Math.min(w/6.4,h*.115),base=h*.895;
+  const hill=(c,y,a,f)=>{const q=g.createLinearGradient(0,h*(y-.08),0,h*(y+.14));q.addColorStop(0,rgb(mix(c,bot,.18)));q.addColorStop(1,rgb(mix(c,ink,.32)));g.fillStyle=q;g.beginPath();g.moveTo(0,H);for(let i=0;i<=24;i++)g.lineTo(w*i/24,h*(y+a*Math.sin(i/24*f+y*31)));g.lineTo(w,H);g.fill()};
+  hill(mix(mid,bot,.12),.795,.022,5.2);hill(mix(mid,ink,.3),.838,.016,6.6);
+  for(let i=0;i<15;i++){const x=rnd(i+410)*w,y=h*(.838+.016*Math.sin(x/w*6.6+.838*31)),r=u*(.07+.06*rnd(i+420));g.fillStyle=rgb(mix(mix(mid,ink,.52),bot,.04));g.beginPath();g.ellipse(x,y-r*.6,r,r*1.4,0,0,7);g.fill()}
+  street(g,w,base,u,ink,mid,{lit});
+  const gy=base+u*.27,gr=g.createLinearGradient(0,gy,0,Math.max(H,gy+u*2));gr.addColorStop(0,rgb(mix(ink,mid,.1)));gr.addColorStop(.3,rgb(ink));gr.addColorStop(1,rgb(mix(ink,[8,6,28],.35)));g.fillStyle=gr;g.beginPath();g.moveTo(0,H);g.lineTo(0,gy);g.bezierCurveTo(w*.3,gy-u*.1,w*.6,gy+u*.1,w,gy-u*.04);g.lineTo(w,H);g.fill();
+  // fog and haze settle over everything
+  const fog=clamp((.66-v)/.4)*clamp((.44-e)/.3);
+  if(fog>.04)for(let i=0;i<6;i++){const y=h*(cy+.12+.07*i),x=w*(.1+.8*rnd(i+70))+Math.sin(t*.12+i)*w*.06,W=w*(.62+.3*rnd(i+80)),c=n>.5?'150,158,196':'236,239,248',a=(n>.5?.36:.66)*fog,q=g.createRadialGradient(0,0,0,0,0,W);q.addColorStop(0,`rgba(${c},${a})`);q.addColorStop(.55,`rgba(${c},${a*.62})`);q.addColorStop(1,`rgba(${c},0)`);g.save();g.translate(x,y);g.scale(1,h*.055/W);g.fillStyle=q;g.beginPath();g.arc(0,0,W,0,7);g.fill();g.restore()}
+}
+const SKIES=[ // rows: wound up, in between, still. columns: heavy, mixed, light
+ [['Stormy',['angry','stressed','overwhelmed','panicky']],['Gusty',['nervous','restless','distracted','wound up']],['Breezy',['excited','proud','confident','energetic']]],
+ [['Rainy',['sad','hurt','lonely','let down']],['Changeable',['okay','up and down','unsure','mixed']],['Bright',['happy','hopeful','grateful','connected']]],
+ [['Foggy',['numb','tired','flat','switched off']],['Hazy',['bored','quiet','drained','meh']],['Clear',['calm','relaxed','rested','safe']]]];
+const cell=x=>x<.36?0:x<.64?1:2;
+const skyAt=(v,e)=>{const s=SKIES[2-cell(e)][cell(v)];return{name:s[0],words:s[1]}};
+
+
+const $=s=>document.querySelector(s),sky=$('#sky'),view=$('#view'),page=$('#page');
+const media=matchMedia('(prefers-color-scheme: dark)'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':media.matches};
+let v=.86,e=.14,tv=v,te=e,T=4,last=0,seen=true,still=calm.matches;
+
+function draw(){
+  const w=sky.clientWidth,h=sky.clientHeight,r=Math.min(1.5,devicePixelRatio||1);if(!w)return;
+  const W=Math.round(w*r),H=Math.round(h*r);if(sky.width!==W||sky.height!==H){sky.width=W;sky.height=H}
+  const g=sky.getContext('2d');g.setTransform(r,0,0,r,0,0);
+  paintSky(g,w,h,{v,e},T,{night:dark()?1:0,low:1});
+  /* a shade behind the words keeps them readable over any sky */
+  const y=$('#hero .acts').offsetTop+20,q=g.createLinearGradient(0,0,0,y);q.addColorStop(0,'rgba(16,12,60,.36)');q.addColorStop(.75,'rgba(16,12,60,.28)');q.addColorStop(1,'rgba(16,12,60,0)');g.fillStyle=q;g.fillRect(0,0,w,y);
+  const f=g.createLinearGradient(0,h*.93,0,h);f.addColorStop(0,'rgba(19,15,56,0)');f.addColorStop(1,'#130f38');g.fillStyle=f;g.fillRect(0,h*.93,w,h*.07+1);
+}
+function loop(n){
+  requestAnimationFrame(loop);if(n-last<33||document.hidden||!seen||still||!view.hidden)return;
+  const dt=Math.min(.1,(n-last)/1000);last=n;T+=dt;const k=1-Math.exp(-dt*4);v+=(tv-v)*k;e+=(te-e)*k;draw();
+}
+
+const spots=[.14,.5,.86],tiles=[2,1,0].flatMap(r=>[0,1,2].map(c=>[spots[c],spots[r]]));
+const words=k=>k.words.slice(0,3).join(', ').replace(/^./,c=>c.toUpperCase());
+$('#skies').innerHTML=tiles.map(([a,b],i)=>`<button type="button" data-i="${i}" aria-pressed="${i===8}"><canvas aria-hidden="true"></canvas>${skyAt(a,b).name}</button>`).join('');
+function minis(){document.querySelectorAll('#skies canvas').forEach((c,i)=>{const w=c.clientWidth,h=c.clientHeight;if(!w)return;c.width=w*2;c.height=h*2;const g=c.getContext('2d');g.scale(2,2);paintSky(g,w,h,{v:tiles[i][0],e:tiles[i][1]},0,{mini:1})})}
+$('#skies').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;[tv,te]=tiles[b.dataset.i];const k=skyAt(tv,te);
+  document.querySelectorAll('#skies button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#now').innerHTML=`<b>${k.name}.</b> ${words(k)}`;if(still){v=tv;e=te;draw()}};
+const setStill=s=>{still=s;$('#still').setAttribute('aria-pressed',s);$('#still').textContent=s?'Let the sky move':'Hold the sky still'};
+$('#still').onclick=()=>{setStill(!still);if(still){v=tv;e=te;draw()}};
+setStill(still);
+
+/* Viewer: each piece is a file beside this page, shown full screen and named in the address. */
+const PIECES={prototype:['prototype.html','Prototype'],journeys:['ui-journeys.html','UI journeys'],study:['product-study.html','Product study']};
+let from=null;
+function show(){
+  const id=location.hash.slice(1),p=PIECES[id],was=!view.hidden;
+  view.hidden=!p;page.inert=!!p;document.body.style.overflow=p?'hidden':'';
+  document.title=p?`${p[1]} · CalmCloud Teen`:'CalmCloud Teen';
+  if(!p){if(was){from?.focus({preventScroll:true});from=null;$('#explore').scrollIntoView({behavior:'instant'})}return}
+  let f=$('#f-'+id);
+  if(!f){f=document.createElement('iframe');f.id='f-'+id;f.title=p[1];f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');f.src=p[0];$('#frame').append(f)}
+  document.querySelectorAll('#frame iframe').forEach(x=>x.hidden=x!==f);
+  document.querySelectorAll('#view header a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(!was)$('.back').focus({preventScroll:true});
+}
+page.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(a&&PIECES[a.hash.slice(1)])from=a});
+addEventListener('hashchange',show);
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!view.hidden)location.hash='explore'});
+addEventListener('message',ev=>{if([...document.querySelectorAll('#frame iframe')].some(f=>f.contentWindow===ev.source)&&Object.hasOwn(PIECES,ev.data?.piece))location.hash=ev.data.piece});
+
+const sized=new ResizeObserver(()=>{draw();minis()});sized.observe(sky);
+const vis=new IntersectionObserver(x=>{seen=x[0].isIntersecting});vis.observe(sky);
+const themed=new MutationObserver(draw);themed.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+media.addEventListener('change',draw);
+requestAnimationFrame(loop);show();
+}
+</script>
+</body>
+</html>
