@@ -170,11 +170,11 @@ iframe[hidden]{display:none}
   <div class="why">
     <h2>Help that doesn't feel like homework or surveillance</h2>
     <div><p>Teenagers face stress, worry, low mood and poor sleep, but help is often slow or hard to ask for. School wellbeing tools can feel like one more task, or like being watched.</p>
-    <p>So the app is built around one gesture. There are no scores, no streaks and no AI therapist. Missed days are never mentioned.</p>
+    <p>So the app is built around one tap. There are no scores, no streaks and no AI therapist. Missed days are never mentioned.</p>
     <p class="src">About one in five children aged 8 to 16 in England had a probable mental disorder in 2023 (<a href="https://england.nhs.uk/2023/11/one-in-five-children-and-young-people-had-a-probable-mental-disorder-in-2023">NHS England</a>).</p></div>
   </div>
   <ol class="loop" tabindex="0" aria-label="How a pupil uses the app">
-    <li><img class="phone" src="img/set-sky.webp" width="440" height="951" alt="Choosing a stormy sky by moving a circle"><b>Set your sky</b><span>One drag, about 20 seconds.</span></li>
+    <li><img class="phone" src="img/set-sky.webp" width="440" height="951" alt="Choosing a stormy sky from a row of mood cards"><b>Set your sky</b><span>One tap, about 20 seconds.</span></li>
     <li><img class="phone" src="img/skill.webp" width="440" height="951" alt="Slow breathing with a countdown"><b>Try a skill</b><span>Most take 1 to 5 minutes.</span></li>
     <li><img class="phone" src="img/after.webp" width="440" height="951" alt="Asking if the sky is lighter, the same or heavier"><b>See if it changed</b><span>Lighter, the same or heavier. Or skip it.</span></li>
     <li><img class="phone" src="img/month.webp" width="440" height="951" alt="A month of small sky pictures"><b>Look back</b><span>A month of skies, with patterns in words.</span></li>
@@ -251,8 +251,9 @@ function bolt(g,x,y,s,a=1){g.save();g.globalAlpha=a;glow(g,x+s*.3,y+s*.5,s*1.5,G
 function gust(g,x,y,L,r,a,lw){const q=g.createLinearGradient(x,0,x+L,0);q.addColorStop(0,'rgba(255,255,255,0)');q.addColorStop(.35,`rgba(255,255,255,${a})`);q.addColorStop(1,`rgba(255,255,255,${a})`);g.strokeStyle=q;g.lineWidth=lw;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x+L,y);g.arc(x+L,y-r,r,Math.PI/2,-Math.PI*.95,true);g.stroke()}
 
 /* Calendar tile: one clear symbol per sky, so it reads by shape as well as colour */
-function paintMini(g,w,h,v,e){const [top,mid,bot]=skyColours(v,e,0),c=cell(v),r=cell(e),m=Math.min(w,h),q=g.createLinearGradient(0,0,0,h);
-  q.addColorStop(0,rgb(mix(top,mid,.35)));q.addColorStop(1,rgb(mix(mid,bot,.5)));g.fillStyle=q;g.fillRect(0,0,w,h);
+// up: the share of a mood card kept clear at the bottom for its words
+function paintMini(g,w,h,v,e,up=0){let m=Math.min(w,h);const [top,mid,bot]=skyColours(v,e,0),c=cell(v),r=cell(e),q=g.createLinearGradient(0,0,0,h);
+  q.addColorStop(0,rgb(mix(top,mid,.35)));q.addColorStop(1,rgb(mix(mid,bot,.5)));g.fillStyle=q;g.fillRect(0,0,w,h);if(up){g.translate(-w*.05,h*.06);h*=1-up;m=Math.min(w,h)}
   const hi=mix(mix(top,WHITE,.72),WHITE,clamp(v*1.4)),lo=mix(hi,mid,.42),X=w*.54,Y=h*.62;
   const L=(ys,al=.92)=>{g.strokeStyle=`rgba(255,255,255,${al})`;g.lineCap='round';g.lineWidth=m*.065;for(const [a,b,y] of ys){g.beginPath();g.moveTo(w*a,h*y);g.lineTo(w*b,h*y);g.stroke()}};
   if(c==0){if(r==0){disc(g,w*.62,h*.4,m*.17,.1,0,top);L([[.16,.78,.56],[.3,.9,.7],[.14,.66,.84]])}
@@ -283,7 +284,7 @@ function street(g,w,base,u,ink,body,o){let x=-u*.34,id=0;const wins=[];
     g.fillStyle=rgb(ink,.55);g.fillRect(cx-ww*.05,cy-hh/2,ww*.1,hh);g.fillRect(cx-ww/2,cy-hh*.06,ww,hh*.1)}}
 
 function paintSky(g,w,h,{v,e},t=0,o={}){
-  if(o.mini)return paintMini(g,w,h,v,e);
+  if(o.mini)return paintMini(g,w,h,v,e,o.up);
   const n=+(o.night||0),lit=o.lit??1,H=h,[top,mid,bot]=skyColours(v,e,n),m=Math.min(w,h*1.1),wide=Math.min(w,h*1.4);h-=(o.up||0)*h;
   const bg=g.createLinearGradient(0,0,0,h*.9);bg.addColorStop(0,rgb(top));bg.addColorStop(.36,rgb(mix(top,mid,.06)));bg.addColorStop(.58,rgb(mix(top,mid,.6)));bg.addColorStop(.8,rgb(mix(mid,bot,.38)));bg.addColorStop(1,rgb(mix(mid,bot,.92)));
   g.fillStyle=bg;g.fillRect(0,0,w,H);
@@ -297,8 +298,8 @@ function paintSky(g,w,h,{v,e},t=0,o={}){
   // clouds in two depths
   const hi=mix(mix(mix(top,WHITE,.48),WHITE,clamp(v*1.5-.12)),top,n*.5),lo=mix(hi,mix(mid,top,.35),.5-.12*v),drift=.4+e*2.4;
   const far=3+Math.round((1-v)*3),nr=2+Math.round((1-v)*5);
-  for(let i=0;i<far;i++){const s=m*(.09+.045*rnd(i+207)),L=w+s*2.4,x=(((i*.618+.3)*L+t*1.6*drift)%L)-s*1.2;cloud(g,x,h*(cy+.03+.16*rnd(i+205)),s,i,mix(hi,mid,.42),mix(lo,mid,.6),.75)}
-  for(let i=0;i<nr;i++){const s=m*(.2+.09*rnd(i+7))*(1.16-.3*v),L=w+s*2.4,x=(((i*.618+.12+.1*rnd(i+1))*L+t*(3+rnd(i+20)*5)*drift)%L)-s*1.2;cloud(g,x,h*(cy+.02+.06*low+(.22-.13*low)*rnd(i+5)),s,i+1,hi,lo,.97)}
+  if(!o.bare)for(let i=0;i<far;i++){const s=m*(.09+.045*rnd(i+207)),L=w+s*2.4,x=(((i*.618+.3)*L+t*1.6*drift)%L)-s*1.2;cloud(g,x,h*(cy+.03+.16*rnd(i+205)),s,i,mix(hi,mid,.42),mix(lo,mid,.6),.75)}
+  if(!o.bare)for(let i=0;i<nr;i++){const s=m*(.2+.09*rnd(i+7))*(1.16-.3*v),L=w+s*2.4,x=(((i*.618+.12+.1*rnd(i+1))*L+t*(3+rnd(i+20)*5)*drift)%L)-s*1.2;cloud(g,x,h*(cy+.02+.06*low+(.22-.13*low)*rnd(i+5)),s,i+1,hi,lo,.97)}
   // lightning is drawn, it never flashes
   const bo=clamp((.34-v)/.2)*clamp((e-.66)/.15);if(bo>0)bolt(g,w*.27,h*(cy+.1-.09*low),m*.15,bo);
   const rain=clamp((.5-v)/.35)*clamp((e-.18)/.2);

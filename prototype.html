@@ -19,7 +19,7 @@ button,input,textarea{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
 button:active{opacity:.7}
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}
-.onsky .bar :focus-visible,.dock :focus-visible,.over :focus-visible,.pad :focus-visible,.hero :focus-visible,.ctl :focus-visible,.houses :focus-visible,.cover:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 7px #17113D}
+.onsky .bar :focus-visible,.dock :focus-visible,.over :focus-visible,.skies :focus-visible,.hero :focus-visible,.ctl :focus-visible,.houses :focus-visible,.cover:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 7px #17113D}
 .cover:focus-visible{outline-offset:-8px;box-shadow:none;border-radius:50px}
 h1,h2,h3,p{margin:0}
 h1:focus{outline:none!important;box-shadow:none!important}
@@ -138,13 +138,23 @@ label.lb{display:block;font-size:calc(15px*var(--k));font-weight:600;margin-bott
 /* welcome, sky picker, hero */
 .over{position:relative;z-index:2;color:#fff;text-shadow:0 1px 12px rgba(18,12,58,.45)}.over button,.over .card,.over .orb{text-shadow:none}
 .stage{position:absolute;inset:0;overflow:hidden;background:#2A66CF}
-.puck{position:absolute;z-index:3;width:76px;height:76px;margin:-38px;border-radius:50%;background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 4px #fff,0 6px 20px rgba(20,12,70,.35);cursor:grab;touch-action:none}
-.puck::after{content:"";position:absolute;inset:25px;border-radius:50%;background:#fff}
-.puck:active{cursor:grabbing;opacity:1}
 .pick3{position:absolute;z-index:2;inset:calc(var(--top) + 62px) 0 calc(var(--bot) + 8px);display:flex;flex-direction:column;gap:clamp(18px,4%,44px);overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain}.pick3>*{flex-shrink:0}.pick3 .over{padding:0 20px}.pick3 .dock{position:sticky;left:0;right:0;bottom:0;margin-inline:20px;margin-top:clamp(0px,4%,40px)}
-.pad{position:relative;flex:1 0 170px;touch-action:none;cursor:pointer}
-.huge canvas.sky{filter:brightness(.5)}.huge #skywords{display:none}
-.ax{position:absolute;z-index:2;padding:5px 11px;border-radius:14px;background:rgba(18,12,58,.58);color:#fff;font-size:calc(13px*min(var(--k),1.3));font-weight:600;pointer-events:none}
+.skies{display:flex;gap:10px;overflow:auto hidden;scroll-snap-type:x proximity;scroll-padding-inline:20px;padding:6px 20px 8px;margin:-6px 0 -14px;scrollbar-width:none;overscroll-behavior-x:contain}
+.skies.grab{scroll-snap-type:none;cursor:grabbing}
+.skies button{position:relative;flex:none;scroll-snap-align:start;width:calc(146px*min(var(--k),1.6));min-height:172px;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;padding:90px 12px 13px;border-radius:24px;overflow:hidden;text-align:left;color:#fff;box-shadow:0 8px 22px rgba(10,6,40,.35)}
+.skies canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.skies button::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(rgba(14,9,48,0) 40%,rgba(14,9,48,.74) 63%,rgba(14,9,48,.94))}
+.skies b,.skies .fw{position:relative;z-index:1}.skies b{font-size:calc(17px*var(--k));font-weight:700;line-height:1.25}.skies .fw{font-size:calc(13px*var(--k));line-height:1.32;min-height:2.64em;font-weight:500}
+.dot{position:absolute;z-index:1;top:11px;right:11px;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff;background:rgba(18,12,58,.5)}
+.skies [aria-pressed=true]{box-shadow:0 0 0 3.500px var(--sun),0 8px 22px rgba(10,6,40,.35)}
+[aria-pressed=true]>.dot{background:var(--sun);box-shadow:none;display:grid;place-items:center}[aria-pressed=true]>.dot::after{content:"";width:10px;height:6px;border:solid #17142E;border-width:0 0 2.500px 2.500px;transform:translateY(-1px) rotate(-45deg)}
+.huge .skies .fw{min-height:0}.huge .skies button::before{background:linear-gradient(rgba(14,9,48,0) 22%,rgba(14,9,48,.86) 50%,rgba(14,9,48,.95))}
+#say.in{animation:fade .6s ease}
+.btn.sunny[aria-disabled=true]{background:#4A4474;color:#E4E0F7;box-shadow:none}
+.hold{flex:1 0 120px;width:100%;touch-action:manipulation}.hold:active{opacity:1}.hold:focus-visible{outline:3px solid #fff;outline-offset:-10px;border-radius:30px}
+#mood{margin-top:6px;font-weight:500}#mood b{font-weight:700}#mood.in{animation:fade .7s ease}
+.dock .lnk{justify-self:center;padding:0 16px;color:#fff;font-size:calc(17px*var(--k))}
+.huge canvas.sky{filter:brightness(.5)}
 .dock{position:absolute;z-index:4;left:20px;right:20px;bottom:calc(var(--bot) + 8px);display:grid;gap:10px}
 .hero{position:relative;margin:0 -20px;min-height:446px;padding:calc(var(--top) + 60px) 20px 122px;color:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .hero .btn{position:relative;margin-top:auto}
@@ -162,15 +172,27 @@ label.lb{display:block;font-size:calc(15px*var(--k));font-weight:600;margin-bott
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 .cover{position:absolute;z-index:3;inset:0;width:100%}
 .swap0{animation:fade0 .5s ease}.swap1{animation:fade1 .5s ease}@keyframes fade0{from{opacity:0}}@keyframes fade1{from{opacity:0}}
-.intro .orb{width:clamp(180px,25vh,216px);height:clamp(180px,25vh,216px)}
+.bloomer{display:grid;place-items:center;min-height:200px}
+.bloom{position:relative;width:min(256px,30vh);aspect-ratio:1;display:grid;place-items:center}
+.bloom svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}.bloom circle{fill:none;stroke:rgba(255,255,255,.2);stroke-width:6.500}
+.bloom .run{stroke:#fff;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:calc(1 - var(--p));filter:drop-shadow(0 0 5px rgba(255,255,255,.45))}
+.glass{width:78%;aspect-ratio:1;border-radius:50%;transform:scale(calc(.56 + var(--b)*.44));background:radial-gradient(circle at 34% 28%,#fff,#CFE2FF 38%,#7F9BF5 70%,#6A5BE6);box-shadow:0 0 46px rgba(226,236,255,.5)}.glass canvas{display:block;width:100%;height:100%}.glass:has(canvas){background:none}.huge .bloom{width:200px}
+.cue{text-align:center;color:#fff;padding:0 20px;text-shadow:0 1px 12px rgba(18,12,58,.7)}.cue.in{animation:cue .6s ease}@keyframes cue{from{opacity:0;transform:translateY(8px)}}
+.huge .intro:has(.bloomer)>.over,.huge .cue{order:-1}
+@media(max-height:700px){.intro:has(.bloomer) .over .bd{max-width:11em}}
+@media(max-height:640px){.intro:has(.bloomer)>.over,.cue{order:-1}.bloomer{min-height:150px}.bloom{width:140px}}
+@media(max-height:500px){.bloomer{flex-basis:92px;min-height:92px}.bloom{width:88px}.intro:has(.bloomer){gap:6px}.intro .over .bd{max-width:none!important}}
 .play{overflow:hidden auto;scrollbar-width:none}
 .huge .pick3 .dock::before{content:"";position:absolute;z-index:-1;inset:-14px -20px -60px;background:rgba(13,9,44,.93)}
-.houses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 16px}
-.houses button{display:grid;gap:8px;justify-items:center;align-content:end;text-align:center;border-radius:20px;color:#fff;font-weight:600}
-.houses svg{width:100%;max-width:112px}
-.houses .sh{padding:4px 8px;border-radius:14px;background:rgba(18,12,58,.72);font-size:calc(15px*min(var(--k),1.25))}
-.houses [aria-pressed=true] .sh{background:var(--sun);color:#17142E}
-.intro>.scrim{margin:0 20px;min-height:calc(2.76em + 28px);background:rgba(18,12,58,.72)}
+.ask{color:#fff;padding:0 20px;text-shadow:0 1px 12px rgba(18,12,58,.7);margin-bottom:-6px}
+.houses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 20px}
+.houses button{position:relative;min-height:148px;display:flex;flex-direction:column;justify-content:flex-end;padding:96px 10px 13px;border-radius:24px;overflow:hidden;text-align:left;color:#fff;font-weight:700;line-height:1.2;background:#2B2F86;box-shadow:0 8px 22px rgba(10,6,40,.35)}
+.houses svg{position:absolute;inset:0;width:100%;height:100%}
+.houses button::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(rgba(14,9,48,0) 48%,rgba(14,9,48,.78) 76%,rgba(14,9,48,.94))}
+.houses .sh{position:relative;z-index:1;font-size:calc(15px*min(var(--k),1.25))}
+.houses [aria-pressed=true]{box-shadow:0 0 0 3.500px var(--sun),0 8px 22px rgba(10,6,40,.35)}
+.answer{position:relative;margin:-2px 20px 0;padding:14px 18px;border-radius:22px;background:#fff;color:#17142E;min-height:calc(2.76em + 28px);box-shadow:0 8px 22px rgba(10,6,40,.35)}
+.answer{scroll-margin-bottom:calc(110px*var(--k))}.answer::before{content:"";position:absolute;top:-7px;left:calc((100% + 10px)*(var(--n) + .5)/3 - 5px);width:18px;height:18px;margin-left:-9px;border-radius:4px 0 0;background:#fff;transform:rotate(45deg);transition:left .25s ease}
 .cam{border-radius:26px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#5A5672,#1E1A33)}.cam svg{display:block;width:100%}
 
 .hero::before{content:"";position:absolute;z-index:1;inset:0;background:radial-gradient(105% 78% at 0 12%,rgba(18,12,58,.52),rgba(18,12,58,.36) 45%,transparent 78%);pointer-events:none}.hero>.btn{z-index:2}
@@ -178,7 +200,7 @@ label.lb{display:block;font-size:calc(15px*var(--k));font-weight:600;margin-bott
 @media(max-height:640px){.huge .view:not(.tabbed):not(.onsky){display:block;overflow-y:auto;scrollbar-width:none}.huge .view:not(.tabbed):not(.onsky)>.scroll{overflow:visible}.huge .view:not(.tabbed) .bar{position:sticky;top:0;margin-bottom:calc(-54px - var(--top))}.huge .over .logo{width:200px}.huge .over .t2{font-size:calc(17px*var(--k))}.huge .pick3 .dock{position:relative}.huge .pick3 .dock::before{display:none}.huge .btn{padding-block:8px}}
 @media(max-height:640px) and (max-width:820px){.huge .view:has(>.dock){display:block;overflow-y:auto;scrollbar-width:none}.huge .view:has(>.dock)>.stage{position:fixed}.huge .view>.dock{position:relative;inset:auto;margin:24px 20px}}
 .huge .seg{flex-wrap:wrap}.huge .seg button{flex:1 1 auto}
-.huge .houses{grid-template-columns:1fr;gap:6px}.huge .houses svg{display:none}.huge .houses button{min-height:44px;align-content:center}.huge .houses .sh{font-size:calc(15px*var(--k))}
+.huge .houses{grid-template-columns:1fr;gap:8px}.huge .houses svg,.huge .answer::before{display:none}.huge .houses button{min-height:52px;justify-content:center;padding:10px 52px 10px 18px}.huge .houses button::before{display:none}.huge .houses .dot{top:calc(50% - 12px);right:16px}.huge .houses .sh{font-size:calc(15px*var(--k))}
 
 .deep .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(18,12,58,.76) 58%,transparent 88%)}.deep .hero::before{background:linear-gradient(rgba(18,12,58,.76) 55%,transparent 85%)}
 .deep.soft .stage::after{background:linear-gradient(rgba(16,18,84,.62) calc(var(--y) - 6%),transparent calc(var(--y) + 8%))}
@@ -222,7 +244,6 @@ label.lb{display:block;font-size:calc(15px*var(--k));font-weight:600;margin-bott
 .orb{position:relative;width:clamp(160px,30vh,250px);height:clamp(160px,30vh,250px);margin:auto;display:grid;place-items:center}
 .orb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.34) 40%,rgba(255,255,255,.13));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);transform:scale(var(--s,.55))}
 .orb i:nth-child(2){inset:10.4%;background:rgba(255,255,255,.3)}.orb i:nth-child(3){inset:21%;background:radial-gradient(circle at 36% 28%,#fff 30%,#E3E9FF);box-shadow:0 6px 26px rgba(20,12,70,.28)}
-.orb .start{position:relative;width:96px;height:96px;border-radius:50%;color:#2A1D7A;font-size:22px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
 .orb b{position:relative;color:#2A1D7A;font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
 .dots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .dots button{width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 3px #fff;display:grid;place-items:center;color:#17142E}
@@ -250,7 +271,7 @@ label.lb{display:block;font-size:calc(15px*var(--k));font-weight:600;margin-bott
 .alert>.btn{min-height:48px}
 #toast{position:absolute;z-index:70;left:24px;right:24px;bottom:calc(var(--bot) + 14px);display:grid;justify-items:center;pointer-events:none}
 #toast div{padding:12px 20px;border-radius:24px;background:#17142E;color:#fff;font-size:calc(15px*var(--k));font-weight:550;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:fade .2s}
-#toast.up{bottom:100px}
+#toast.up{bottom:100px}#toast.high{bottom:180px}#toast.over{bottom:calc(var(--bot) + 268px)}
 .dark #toast div{background:#F6F4FF;color:#17142E}
 
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
@@ -259,8 +280,7 @@ label.lb{display:block;font-size:calc(15px*var(--k));font-weight:600;margin-bott
 /* iPhone settings: Increase Contrast and Reduce Transparency */
 .solid{--glass:var(--card)}
 .solid .gl,.solid #tabs,.solid .bar::before{backdrop-filter:none;-webkit-backdrop-filter:none}.solid .bar::before{background:var(--bg)}
-.solid .scrim,.solid .btn.dusk,.solid .ax,.solid .houses .sh{background:#17113D}
-.solid .houses [aria-pressed=true] .sh{background:var(--sun)}
+.solid .scrim,.solid .btn.dusk{background:#17113D}
 .more{--ink2:#3B3850;--line:#77738F;--act:#3F25AE}
 .dark .more{--ink2:#DEDBF0;--line:#908BAE;--act:#D3C9FF}
 .more canvas.sky{filter:brightness(.62)}
@@ -270,7 +290,9 @@ label.lb{display:block;font-size:calc(15px*var(--k));font-weight:600;margin-bott
 /* on a real phone the app fills the screen */
 @media(max-width:820px),(max-height:500px){#desk{display:block;padding:0;height:100%}#panel,#island,#status,#homebar{display:none}#phone{width:100%;height:100%;padding:0;border-radius:0;box-shadow:none;background:none;zoom:1!important}#app{border-radius:0;--top:max(12px,env(safe-area-inset-top,0px));--bot:max(14px,env(safe-area-inset-bottom,0px))}#tabs{max-width:430px;margin:auto}}
 /* turned sideways, or a very short window: everything scrolls instead of squashing */
-@media(max-height:500px){.splash{padding-top:20px}.pick3 .dock{grid-template-columns:repeat(2,minmax(0,1fr))}.pick3 .pad{flex-basis:220px;margin-block:14px}
+@media(max-width:380px){.houses{gap:7px;padding:0 16px}.houses button{padding-inline:8px}.houses .sh{font-size:calc(13.500px*min(var(--k),1.25));letter-spacing:-.01em}}
+@media(max-height:640px){.ask{font-size:calc(18px*var(--kt))}.houses button{min-height:104px;padding-block:62px 9px}.answer{padding:10px 16px}}
+@media(max-height:500px){.houses svg,.houses button::before{display:none}.houses button{min-height:44px;justify-content:center;padding:8px 38px 8px 12px}.houses .dot{top:calc(50% - 12px);right:8px}.answer{min-height:0;width:calc(100% - 40px);max-width:440px;margin-inline:auto}.pick3:has(.houses){gap:10px}.houses~.dock{margin-top:0}.splash{padding-top:20px}.pick3 .dock{grid-template-columns:repeat(2,minmax(0,1fr))}.pick3:has(.skies){gap:8px}.skies button::before{background:linear-gradient(rgba(14,9,48,0) 16%,rgba(14,9,48,.84) 48%,rgba(14,9,48,.95))}.skies button{width:172px;min-height:104px;padding:36px 12px 10px}.skies .dot{top:8px;right:8px}.pick3:has(.skies) .hold{flex-basis:8px}
  .stage~.dock{position:absolute;grid-template-columns:repeat(3,minmax(0,1fr))}.logo{width:168px;margin-bottom:0}.houses{max-width:480px;margin-inline:auto}.hero{min-height:300px}}
 
 </style>
@@ -315,8 +337,9 @@ function bolt(g,x,y,s,a=1){g.save();g.globalAlpha=a;glow(g,x+s*.3,y+s*.5,s*1.5,G
 function gust(g,x,y,L,r,a,lw){const q=g.createLinearGradient(x,0,x+L,0);q.addColorStop(0,'rgba(255,255,255,0)');q.addColorStop(.35,`rgba(255,255,255,${a})`);q.addColorStop(1,`rgba(255,255,255,${a})`);g.strokeStyle=q;g.lineWidth=lw;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x+L,y);g.arc(x+L,y-r,r,Math.PI/2,-Math.PI*.95,true);g.stroke()}
 
 /* Calendar tile: one clear symbol per sky, so it reads by shape as well as colour */
-function paintMini(g,w,h,v,e){const [top,mid,bot]=skyColours(v,e,0),c=cell(v),r=cell(e),m=Math.min(w,h),q=g.createLinearGradient(0,0,0,h);
-  q.addColorStop(0,rgb(mix(top,mid,.35)));q.addColorStop(1,rgb(mix(mid,bot,.5)));g.fillStyle=q;g.fillRect(0,0,w,h);
+// up: the share of a mood card kept clear at the bottom for its words
+function paintMini(g,w,h,v,e,up=0){let m=Math.min(w,h);const [top,mid,bot]=skyColours(v,e,0),c=cell(v),r=cell(e),q=g.createLinearGradient(0,0,0,h);
+  q.addColorStop(0,rgb(mix(top,mid,.35)));q.addColorStop(1,rgb(mix(mid,bot,.5)));g.fillStyle=q;g.fillRect(0,0,w,h);if(up){g.translate(-w*.05,h*.06);h*=1-up;m=Math.min(w,h)}
   const hi=mix(mix(top,WHITE,.72),WHITE,clamp(v*1.4)),lo=mix(hi,mid,.42),X=w*.54,Y=h*.62;
   const L=(ys,al=.92)=>{g.strokeStyle=`rgba(255,255,255,${al})`;g.lineCap='round';g.lineWidth=m*.065;for(const [a,b,y] of ys){g.beginPath();g.moveTo(w*a,h*y);g.lineTo(w*b,h*y);g.stroke()}};
   if(c==0){if(r==0){disc(g,w*.62,h*.4,m*.17,.1,0,top);L([[.16,.78,.56],[.3,.9,.7],[.14,.66,.84]])}
@@ -347,7 +370,7 @@ function street(g,w,base,u,ink,body,o){let x=-u*.34,id=0;const wins=[];
     g.fillStyle=rgb(ink,.55);g.fillRect(cx-ww*.05,cy-hh/2,ww*.1,hh);g.fillRect(cx-ww/2,cy-hh*.06,ww,hh*.1)}}
 
 function paintSky(g,w,h,{v,e},t=0,o={}){
-  if(o.mini)return paintMini(g,w,h,v,e);
+  if(o.mini)return paintMini(g,w,h,v,e,o.up);
   const n=+(o.night||0),lit=o.lit??1,H=h,[top,mid,bot]=skyColours(v,e,n),m=Math.min(w,h*1.1),wide=Math.min(w,h*1.4);h-=(o.up||0)*h;
   const bg=g.createLinearGradient(0,0,0,h*.9);bg.addColorStop(0,rgb(top));bg.addColorStop(.36,rgb(mix(top,mid,.06)));bg.addColorStop(.58,rgb(mix(top,mid,.6)));bg.addColorStop(.8,rgb(mix(mid,bot,.38)));bg.addColorStop(1,rgb(mix(mid,bot,.92)));
   g.fillStyle=bg;g.fillRect(0,0,w,H);
@@ -361,8 +384,8 @@ function paintSky(g,w,h,{v,e},t=0,o={}){
   // clouds in two depths
   const hi=mix(mix(mix(top,WHITE,.48),WHITE,clamp(v*1.5-.12)),top,n*.5),lo=mix(hi,mix(mid,top,.35),.5-.12*v),drift=.4+e*2.4;
   const far=3+Math.round((1-v)*3),nr=2+Math.round((1-v)*5);
-  for(let i=0;i<far;i++){const s=m*(.09+.045*rnd(i+207)),L=w+s*2.4,x=(((i*.618+.3)*L+t*1.6*drift)%L)-s*1.2;cloud(g,x,h*(cy+.03+.16*rnd(i+205)),s,i,mix(hi,mid,.42),mix(lo,mid,.6),.75)}
-  for(let i=0;i<nr;i++){const s=m*(.2+.09*rnd(i+7))*(1.16-.3*v),L=w+s*2.4,x=(((i*.618+.12+.1*rnd(i+1))*L+t*(3+rnd(i+20)*5)*drift)%L)-s*1.2;cloud(g,x,h*(cy+.02+.06*low+(.22-.13*low)*rnd(i+5)),s,i+1,hi,lo,.97)}
+  if(!o.bare)for(let i=0;i<far;i++){const s=m*(.09+.045*rnd(i+207)),L=w+s*2.4,x=(((i*.618+.3)*L+t*1.6*drift)%L)-s*1.2;cloud(g,x,h*(cy+.03+.16*rnd(i+205)),s,i,mix(hi,mid,.42),mix(lo,mid,.6),.75)}
+  if(!o.bare)for(let i=0;i<nr;i++){const s=m*(.2+.09*rnd(i+7))*(1.16-.3*v),L=w+s*2.4,x=(((i*.618+.12+.1*rnd(i+1))*L+t*(3+rnd(i+20)*5)*drift)%L)-s*1.2;cloud(g,x,h*(cy+.02+.06*low+(.22-.13*low)*rnd(i+5)),s,i+1,hi,lo,.97)}
   // lightning is drawn, it never flashes
   const bo=clamp((.34-v)/.2)*clamp((e-.66)/.15);if(bo>0)bolt(g,w*.27,h*(cy+.1-.09*low),m*.15,bo);
   const rain=clamp((.5-v)/.35)*clamp((e-.18)/.2);
@@ -479,7 +502,7 @@ const cap=s=>s?s[0].toUpperCase()+s.slice(1):'',low=s=>s[0].toLowerCase()+s.slic
 /* ---------- state ---------- */
 const settings={theme:'auto',size:1,calm:false,easy:false,caps:true,sound:false,contrast:false,solid:false};
 let S,sheet=null,alertBox=null,route='open',stack=[],lastFocus=null,offline=false;
-const blank=who=>({who,days:{},journal:[],log:[],fav:[],draft:null,ci:null,sum:null,rem:'off',sent:null,lens:'me',quiz:null,month:0,seg:'month',need:'all',q:'',skill:null,min:null,pl:null,help:{v:'home',msg:''},jr:null,alerted:false,code:'',codeErr:'',first:true,guest:false,tour:null,tips:{skills:1,mysky:1},open:{i:-1,v:.72,e:.3,br:null,who:null}});
+const blank=who=>({who,days:{},journal:[],log:[],fav:[],draft:null,ci:null,sum:null,rem:'off',sent:null,lens:'me',quiz:null,month:0,seg:'month',need:'all',q:'',skill:null,min:null,pl:null,help:{v:'home',msg:''},jr:null,alerted:false,code:'',codeErr:'',first:true,guest:false,tour:null,tips:{skills:1,mysky:1},open:{i:-1,v:.72,e:.3,who:'school'}});
 function returning(who){const s=blank(who);s.first=false;s.tips={};
   const v=[.2,.3,.5,.22,.7,.8,.45,.15,.28,.6,.85,.55,.3,.75,.66,.2,.4,.9,.5,.35,.7,.25],e=[.8,.5,.6,.3,.5,.3,.2,.85,.5,.7,.8,.1,.2,.5,.15,.6,.5,.3,.9,.45,.6,.15];
   let n=1;v.forEach((x,i)=>{if(i%5==3)n++;if(i%7==6)n+=2;const T=TOPICS[who],h=x<.45;s.days[key(ago(n))]={v:x,e:e[i],words:skyAt(x,e[i]).words.slice(i%2,i%2+2),topics:h?[[T[4],T[0],T[4],T[2],T[4]][i%5]]:[T[2]]};n++});
@@ -540,7 +563,7 @@ function summary(a){const lv=q=>a[q.id]==null?null:q.neg?a[q.id]:3-a[q.id];
 
 /* ---------- screens ---------- */
 const V={
-open:()=>{const o=S.open,s=o.i<0;return{cls:'onsky',h:`<div class="stage">${sky(o.v,o.e,'sky',`data-live data-up=".2" id="live" ${s?`data-night="1" data-low="1" data-lit="${still()?1:0}"`:`data-night="${dark()?1:OSKY[o.i][2]}"`}`)}</div><div id="obody">${opening()}</div>`}},
+open:()=>{const o=S.open,s=o.i<0;return{cls:'onsky',h:`<div class="stage">${sky(o.v,o.e,'sky',`data-live data-up=".2" id="live" ${o.i>0?'data-bare ':''}${s?`data-night="1" data-low="1" data-lit="${still()?1:0}"`:`data-night="${dark()?1:OSKY[o.i][2]}"`}`)}</div><div id="obody">${opening()}</div>`}},
 
 welcome:()=>({cls:'onsky',h:`<div class="stage">${sky(.72,.3,'sky','data-live data-up=".2" data-low')}</div>${bar('',mid(''))}
   <div class="over" style="padding:calc(var(--top) + 62px) 24px 0"><h1 class="wm" tabindex="-1">${logo('logo')}</h1><p class="t2" style="margin-top:6px;max-width:15em;font-weight:600">A private place to notice how you feel, and do something about it.</p></div>
@@ -612,10 +635,11 @@ data:()=>({h:bar(ico('back','back','Back'),mid('My data'))+`<div class="scroll">
   ${note('If you share something with a member of staff, the school may need to keep its own copy. We can’t delete that one.','info')}</div>`}),
 
 ci:()=>{const c=S.ci;
-  if(c.step==0){const k=skyAt(c.v,c.e);return{cls:'onsky',h:`<div class="stage">${sky(c.v,c.e,'sky','data-live data-up=".13" id="live"')}</div>${bar(ico('cix','x','Close'),step(1))}
-   <div class="pick3"><div class="over"><p class="bd" style="font-weight:600">Drag to match how you feel</p><h1 class="lt" tabindex="-1" id="skyname" style="margin-top:2px">${k.name}</h1><p class="bd" id="skywords" style="font-weight:500">${cap(k.words.slice(0,3).join(', '))}</p></div>
-   ${pad(c)}
-   <div class="dock"><button class="btn sunny" data-a="cinext">This is my sky</button><button class="btn dusk" data-a="skylist">Choose from a list</button></div></div>`}}
+  if(c.step==0)return{cls:'onsky',h:`<div class="stage">${sky(c.v,c.e,'sky','data-live data-up=".3" id="live"')}</div>${bar(ico('cix','x','Close'),step(1))}
+   <div class="pick3"><div class="over" id="say" aria-live="polite">${saySky()}</div>
+   ${c.pick||still()?'<div class="hold"></div>':`<button class="hold" data-a="cihold" id="hold" aria-label="${c.hold?'Let the sky change':'Pause the sky'}"></button>`}
+   <div class="skies" id="skies" role="group" aria-label="Skies to choose from">${CARDS.map(([n,v,e])=>`<button data-a="picksky:${n}" aria-pressed="${c.pick==n}">${sky(v,e,'','data-mini data-up=".45"')}<span class="dot"></span><b>${n}</b><span class="fw">${cap(skyAt(v,e).words.slice(0,3).join(', '))}</span></button>`).join('')}</div>
+   <div class="dock"><button class="btn sunny" id="mysky" data-a="cinext" aria-disabled="${!c.pick}">This is my sky</button></div></div>`};
   const k=skyAt(c.v,c.e);
   if(c.step==1)return{h:bar(ico('ciback','back','Back'),step(2))+`<div class="scroll">${H('Which words fit?')}<p class="bd dim">Pick as many as you like, or none.</p><div class="chips">${[...new Set([...k.words,...c.words])].map(w=>chip('word:'+w,cap(w),c.words.includes(w))).join('')}</div>
    ${c.more?`<h2 class="cap">Other words</h2><div class="chips">${SKIES.flat().flatMap(s=>s[1]).filter(w=>!k.words.includes(w)&&!c.words.includes(w)).filter((w,i,a)=>a.indexOf(w)==i).map(w=>chip('word:'+w,cap(w),false)).join('')}</div>`:`<button class="btn plain" data-a="morewords" style="width:auto;padding:0">Show other words</button>`}</div>
@@ -692,25 +716,70 @@ function journal(){return S.journal.length?`<div class="list">${S.journal.map(j=
 
 /* ---------- opening: splash, then three things to try ---------- */
 const HOUSES=[['school','At school','A pastoral lead you can message. They reply on school days.'],['line','Childline','Free to call on 0800 1111, day or night.'],['people','Your people','A friend, a parent, anyone you trust. We can help you find the first words.']];
-const house=(i,on)=>{const R=['M6 40L50 12l44 28','M12 34L50 6l38 28','M4 44L50 20l46 24'][i],c=['#5B4FD6','#3B5BC9','#7A4FC4'][i],w=on?'#FFD84D':'#20194F';
-  return`<svg viewBox="0 0 100 104" aria-hidden="true">${on?'<ellipse cx="50" cy="66" rx="50" ry="40" fill="url(#moonglow)"/>':''}<path d="M14 38h72v66H14z" fill="${c}"/><path d="${R} v4H4z" fill="#17113D"/><path d="${R}" fill="none" stroke="#17113D" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><g fill="${w}"><rect x="24" y="52" width="20" height="20" rx="4"/><rect x="56" y="52" width="20" height="20" rx="4"/></g><rect x="40" y="80" width="20" height="24" rx="4" fill="${on?'#FFE58A':'#17113D'}"/><path d="M34 52v20M24 62h20M66 52v20M56 62h20" stroke="${c}" stroke-width="2.600"/></svg>`};
+const house=(i,on)=>{const R=['M6 40L50 12l44 28','M12 34L50 6l38 28','M4 44L50 20l46 24'][i],c=['#6A5EE8','#4A72E0','#9460DA'][i],[a,b]=[['#232C86','#5E62BC'],['#1D3A92','#5480C8'],['#3A2888','#8062BC']][i],w=on?'#FFD84D':'#20194F';
+  return`<svg viewBox="0 0 112 148" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hs${i}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".8" stop-color="${b}"/></linearGradient></defs><path d="M-60 0h232v148H-60z" fill="url(#hs${i})"/><g fill="#fff" opacity=".7"><circle cx="16" cy="20" r="1.200"/><circle cx="38" cy="12" r=".9"/><circle cx="64" cy="22" r="1"/><circle cx="12" cy="48" r=".9"/><circle cx="101" cy="56" r="1.100"/></g><path d="M-60 92c50-14 90-12 126-4s70 4 106-4v64H-60z" fill="#1E1A5C"/>
+   <g transform="translate(18 30) scale(.76)">${on?'<ellipse cx="50" cy="66" rx="72" ry="58" fill="url(#moonglow)"/>':''}<path d="M14 38h72v66H14z" fill="${c}"/><path d="${R} v4H4z" fill="#130E38"/><path d="${R}" fill="none" stroke="#130E38" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><g fill="${w}"><rect x="24" y="52" width="20" height="20" rx="4"/><rect x="56" y="52" width="20" height="20" rx="4"/></g><rect x="40" y="80" width="20" height="24" rx="4" fill="${on?'#FFE58A':'#130E38'}"/><path d="M34 52v20M24 62h20M66 52v20M56 62h20" stroke="${c}" stroke-width="2.600"/></g></svg>`};
+const moodLine=k=>`<b>${k.name}:</b> ${k.words.slice(0,3).join(', ')}`;
+const holdLabel=()=>S.open.i==1?(S.open.hold?'Carry on breathing':'Pause the breathing'):still()?'Show the next sky':S.open.hold?'Let the sky change':'Pause the sky';
 function opening(){const o=S.open,k=skyAt(o.v,o.e);
   if(o.i<0)return`<div class="splash over"><h1 class="wm" tabindex="-1">${logo('logo')}</h1></div><button class="cover" data-a="onext" aria-label="Skip the opening"></button>`;
-  const top=bar(o.i?ico('oback','back','Back'):'',prog(o.i+1,3)),dock=`<div class="dock"><button class="btn sunny" data-a="onext">${o.i==2?'Get started':'Next'}</button>${o.i<2?`<button class="btn dusk" data-a="oskip">${S.replay?'Close the intro':'Skip the intro'}</button>`:''}</div>`;
-  if(o.i==0)return top+`<div class="pick3 intro"><div class="over">${H('Your day, as a sky')}<p class="bd" style="font-weight:500;margin-top:4px">Drag the circle, or tap anywhere on the sky.</p><p class="t2" id="skyname" style="margin-top:12px">${k.name}</p><p class="bd" id="skywords" style="font-weight:500">${cap(k.words.slice(0,3).join(', '))}</p></div>${pad(o)}${dock}</div>`;
-  if(o.i==1)return top+`<div class="pick3 intro"><div class="over">${H('Small things that help')}<p class="bd" style="font-weight:500;margin-top:4px">Skills take a few minutes and work anywhere. Try one breath.</p></div>
-    <div class="over" style="flex:1;display:grid;grid-template-rows:1fr auto;gap:10px;min-height:0;flex:1 0 auto"><div class="orb" id="orb" style="--s:.72"><i></i><i></i><i></i><button class="start" data-a="obreath" id="ob">${o.br=='done'?'Again':'Start'}</button></div><p class="t2 c scrim" id="cue" role="status" style="justify-self:center;padding:9px 22px">${o.br=='done'?'That’s one slow breath':'In for 4, out for 6'}</p></div>${dock}</div>`;
-  return top+`<div class="pick3 intro"><div class="over">${H('There’s always a light on')}<p class="bd" style="font-weight:500;margin-top:4px">Tap a house to see who’s there.</p></div><div style="flex:1"></div>
-    <div class="houses" role="group" aria-label="People you can reach">${HOUSES.map(([k,n],i)=>`<button data-a="ohouse:${k}" aria-pressed="${o.who==k}">${house(i,o.who==k)}<span class="sh">${n}</span></button>`).join('')}</div><p class="scrim bd" role="status">${o.who?HOUSES.find(x=>x[0]==o.who)[2]:'The Help button is at the top of every page.'}</p>${dock}</div>`}
-const pad=c=>`<div class="pad" id="pad"><span class="ax" style="left:12px;top:44%">Heavy</span><span class="ax" style="right:12px;top:44%">Light</span><span class="ax" style="left:50%;top:-14px;transform:translateX(-50%)">Wound up</span><span class="ax" style="left:50%;bottom:-14px;transform:translateX(-50%)">Still</span>
-   <div class="puck" id="puck" role="slider" tabindex="0" aria-label="Your sky. Left and right for heavy to light, up and down for still to wound up" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(c.v*100)}" aria-valuetext="${skyAt(c.v,c.e).name}" style="left:${8+c.v*84}%;top:${92-c.e*84}%"></div></div>`;
-let otimer=null,oclock=null;
+  const top=bar(o.i?ico('oback','back','Back'):'',prog(o.i+1,3)),dock=`<div class="dock"><button class="btn sunny" data-a="onext">${o.i==2?'Get started':'Next'}</button>${o.i<2?`<button class="lnk" data-a="oskip">${S.replay?'Close the intro':'Skip the intro'}</button>`:''}</div>`;
+  if(o.i==0)return top+`<div class="pick3 intro"><div class="over">${H('Your day, as a sky')}<p class="bd" id="mood">${moodLine(k)}</p></div><button class="hold" data-a="ohold" id="hold" aria-label="${holdLabel()}"></button>${dock}</div>`;
+  if(o.i==1)return top+`<div class="pick3 intro"><div class="over">${H('Small things that help')}<p class="bd" style="font-weight:500;margin-top:4px">Breathe along. This works anywhere.</p></div>
+    <button class="hold bloomer" data-a="ohold" id="hold" aria-label="${holdLabel()}" aria-describedby="how"><span class="bloom" id="bloom" style="--b:${still()?.7:0};--p:${still()?1:0}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="run" cx="50" cy="50" r="46" pathLength="1"/></svg><span class="glass" id="glass"></span></span></button><span id="how" hidden>In for 4 seconds, out for 6. It repeats until you move on.</span><h2 class="t1 cue" id="cue" aria-hidden="true">Breathe in</h2>${dock}</div>`;
+  return top+`<div class="pick3 intro"><div class="over">${H('There’s always a light on')}<p class="bd" style="font-weight:500;margin-top:4px">Help is on every page.</p></div><div style="flex:1"></div>
+    <h2 class="t2 ask" id="ask">Tap a house to see who’s there</h2><div class="houses" role="group" aria-labelledby="ask">${HOUSES.map(([k,n],i)=>`<button data-a="ohouse:${k}" aria-pressed="${o.who==k}"><span class="dot"></span>${house(i,o.who==k)}<span class="sh">${n}</span></button>`).join('')}</div><p class="answer bd" role="status" style="--n:${HOUSES.findIndex(x=>x[0]==o.who)}">${HOUSES.find(x=>x[0]==o.who)[2]}</p>${dock}</div>`}
+let otimer=null;
+// the second step breathes by itself, in for 4 and out for 6, until the pupil moves on
+let bt=0,bn=0,braf=0,glass;
+// a glass ball with folds of sky blue, violet and sun yellow turning slowly inside it. Without WebGL the CSS ball shows instead
+const GLASS=`precision highp float;varying vec2 p;uniform float t,b;
+float fold(float w){float x=fract(w);return x*x*smoothstep(1.,.9,x);}
+void main(){float d=length(p);if(d>1.)discard;float z=sqrt(1.-d*d);vec2 q=p*(1.16-.34*z);float a=t*.16;q=mat2(cos(a),-sin(a),sin(a),cos(a))*q;
+ float bend=.62*sin(q.x*2.2+t*.42)+.34*sin(q.y*2.9-t*.31+q.x*1.4);
+ float f1=fold(q.y*.62+bend*.55+t*.05),f2=fold(q.x*.5-q.y*.3+bend*.72-t*.045+.35),f3=fold(q.x*.42+q.y*.52-bend*.5+t*.035+.62);
+ float silk=.5+.5*sin((q.y+bend*.9)*13.+q.x*4.+t*.3);
+ vec3 c=mix(vec3(.97,.985,1.),vec3(.80,.89,1.),.5-.5*p.y);
+ c=mix(c,vec3(1.,.83,.30),f3*(.5+.3*b));
+ c=mix(c,vec3(.20,.52,1.),f1*(1.-f3*.7)*.95);
+ c=mix(c,vec3(.45,.30,.95),f2*(1.-f3*.85)*.85);
+ c+=(silk-.5)*.035*(f1+f2+f3);
+ float rim=pow(1.-z,2.4);c=mix(c,vec3(1.),rim*.72);
+ c-=.10*smoothstep(.35,1.,d)*smoothstep(.1,-.9,p.y+p.x*-.3);
+ c+=.38*smoothstep(.46,0.,length((p-vec2(-.38,.52))*vec2(1.,1.5)));
+ float e=smoothstep(1.,.975,d);gl_FragColor=vec4(clamp(c,0.,1.)*e,e);}`;
+function glassUp(){const el=$('#glass');if(!el)return;if(glass===undefined){glass=null;const c=document.createElement('canvas');c.width=c.height=460;const g=c.getContext('webgl',{premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true});
+  if(g){const P=g.createProgram();for(const [k,src] of [[g.VERTEX_SHADER,'attribute vec2 a;varying vec2 p;void main(){p=a;gl_Position=vec4(a,0.,1.);}'],[g.FRAGMENT_SHADER,GLASS]]){const h=g.createShader(k);g.shaderSource(h,src);g.compileShader(h);g.attachShader(P,h)}g.linkProgram(P);
+   if(g.getProgramParameter(P,g.LINK_STATUS)){g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(P,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);glass={c,g,t:g.getUniformLocation(P,'t'),b:g.getUniformLocation(P,'b'),s:3}}}}
+ if(glass&&glass.g.isContextLost())glass=null;if(glass&&glass.c.parentNode!=el)el.append(glass.c)}
+function glassDraw(b){if(!glass)return;const {g}=glass;g.uniform1f(glass.t,glass.s);g.uniform1f(glass.b,b);g.drawArrays(g.TRIANGLES,0,3)}
+function breath(n){const o=S.open;if(route!='open'||o.i!=1)return;braf=requestAnimationFrame(breath);const dt=Math.min(.1,(n-bn)/1000);bn=n;if(o.hold||sheet||alertBox)return;bt=(bt+dt)%10;const q=$('#cue'),b=$('#bloom');if(!q||!b)return;
+  const w=bt<4?'Breathe in':'Breathe out';if(!$('#glass').firstChild){glassUp();glassDraw(.7)}
+  if(!still()){const k=bt<4?ease(bt/4):1-ease((bt-4)/6);b.style.setProperty('--b',k.toFixed(4));b.style.setProperty('--p',(bt<4?bt/4:1-(bt-4)/6).toFixed(4));if(glass)glass.s+=dt*1.5;glassDraw(k)}
+  if(q.textContent!=w){q.textContent=w;q.classList.remove('in');void q.offsetWidth;q.classList.add('in')}}
+
 // the sky stays put between steps, only the words change. night: 0 day, 1 night
-const OSKY=[[.72,.3,0],[.4,.45,0],[.74,.16,.86]];
-function openTo(i){const o=S.open;clearTimeout(otimer);clearInterval(oclock);o.i=i;o.br=null;const [v,e,n]=OSKY[i],c=$('#live');o.v=v;o.e=e;$('#obody').innerHTML=opening();$('#obody').className=still()?'':'swap'+(o.n=1-(o.n||0));
-  Object.assign(c.dataset,{tv:v,te:e,tn:dark()?1:n,tl:0,lit:1});if(still()){Object.assign(c.dataset,{v,e,low:0,night:c.dataset.tn});draw(c)}$('#obody h1').focus({preventScroll:true});deep()}
-function startOpen(){const o=S.open=blank(S.who).open;clearTimeout(otimer);clearInterval(oclock);o.t0=performance.now();otimer=setTimeout(()=>route=='open'&&o==S.open&&o.i<0&&openTo(0),still()?1800:2900)}
-function openFrame(c,dt){const o=S.open;if(route=='open'&&o.i<0){const x=(performance.now()-o.t0)/1000;c.dataset.lit=clamp((x-.25)/1.5);c.dataset.night=dark()?1:1-ease((x-.7)/1.9);return}
+const OSKY=[[.72,.3,0],[.78,.2,0],[.74,.16,.86]];
+// the first step shows all nine skies in turn, starting from Clear
+const MOODS=[[.72,.3],[.86,.86],[.5,.5],[.14,.5],[.14,.86],[.5,.86],[.14,.14],[.5,.14],[.86,.5]];
+let mtimer=null;
+// changes the sky by fading from a copy of the old one, so clouds never race across the screen
+function fadeSky(v,e){S.open.v=v;S.open.e=e;fadeTo(v,e)}
+function fadeTo(v,e){const c=$('#live'),d=c.dataset;if(!still()){const p=document.createElement('canvas');p.width=c.width;p.height=c.height;if(c.width)p.getContext('2d').drawImage(c,0,0);c.old=p;c.fade=1}
+  delete d.tv;delete d.te;d.v=v;d.e=e;if(still())draw(c)}
+function nextMood(){const o=S.open;o.m=((o.m||0)+1)%MOODS.length;fadeSky(...MOODS[o.m]);const p=$('#mood');p.innerHTML=moodLine(skyAt(o.v,o.e));p.classList.remove('in');void p.offsetWidth;p.classList.add('in');deep()}
+// "Set your sky": the cards mix heavy and light, so a hard day is in view as soon as a good one
+const CARDS=[['Clear',.86,.14],['Rainy',.16,.5],['Breezy',.86,.86],['Stormy',.16,.86],['Changeable',.5,.5],['Foggy',.16,.14],['Bright',.86,.5],['Gusty',.5,.86],['Hazy',.5,.14]];
+const saySky=()=>{const n=S.ci.pick,k=n&&skyAt(S.ci.v,S.ci.e);return H(n||'How do you feel?')+`<p class="bd" style="font-weight:500;margin-top:4px">${n?cap(k.words.slice(0,3).join(', ')):'Scroll and tap the sky that fits.'}</p>`};
+const showCard=now=>{const b=$('#skies [aria-pressed=true]'),k=$('#skies');if(b)k.scrollTo({left:b.offsetLeft-(k.clientWidth-b.offsetWidth)/2,behavior:now||still()?'instant':'smooth'})};
+// until a card is chosen the background shows every sky in turn, as in the intro
+let ctimer=null;
+function cycle(){clearInterval(ctimer);if(S.ci.pick)return;ctimer=setInterval(()=>{const c=S.ci;if(route!='ci'||c.step||c.pick)return clearInterval(ctimer);if(!c.hold&&!sheet&&!alertBox&&!document.hidden&&!still()){c.m=(c.m+1)%MOODS.length;[c.v,c.e]=MOODS[c.m];fadeTo(c.v,c.e);deep()}},3000)}
+function moods(){clearInterval(mtimer);mtimer=setInterval(()=>{const o=S.open;if(route!='open'||o.i!=0)return clearInterval(mtimer);if(!o.hold&&!sheet&&!alertBox&&!document.hidden&&!still())nextMood()},3000)}
+function openTo(i){const o=S.open;clearTimeout(otimer);cancelAnimationFrame(braf);const from=o.i;o.i=i;o.m=0;o.hold=false;const [v,e,n]=OSKY[i],c=$('#live');if(from>=0)fadeSky(v,e);c.toggleAttribute('data-bare',i>0);o.v=v;o.e=e;$('#obody').innerHTML=opening();$('#obody').className=still()?'':'swap'+(o.n=1-(o.n||0));
+  Object.assign(c.dataset,{tv:v,te:e,tn:dark()?1:n,tl:0,lit:1});if(still()){Object.assign(c.dataset,{v,e,low:0,night:c.dataset.tn});draw(c)}$('#obody h1').focus({preventScroll:true});deep();if(i==0)moods();if(i==1){bt=0;bn=performance.now();braf=requestAnimationFrame(breath)}}
+function startOpen(){const o=S.open=blank(S.who).open;clearTimeout(otimer);cancelAnimationFrame(braf);o.t0=performance.now();otimer=setTimeout(()=>route=='open'&&o==S.open&&o.i<0&&openTo(0),still()?1800:2900)}
+function openFrame(c,dt){if(c.fade>0)c.fade=Math.max(0,c.fade-dt/.9);const o=S.open;if(route=='open'&&o.i<0){const x=(performance.now()-o.t0)/1000;c.dataset.lit=clamp((x-.25)/1.5);c.dataset.night=dark()?1:1-ease((x-.7)/1.9);return}
   const k=1-Math.exp(-dt*3.2);for(const [t,p] of [['tv','v'],['te','e'],['tn','night'],['tl','low']])if(c.dataset[t]!=null){const a=+(c.dataset[p]??(p=='night'&&dark()?1:0));c.dataset[p]=a+(c.dataset[t]-a)*k}}
 
 /* ---------- skill player ---------- */
@@ -754,7 +823,7 @@ nocode:()=>head('No code?')+`<div class="in"><div class="list"><div class="row">
 scan:()=>head('Scan your card')+`<div class="in"><div class="cam" role="img" aria-label="Camera view with a school card in the frame"><svg viewBox="0 0 300 190" aria-hidden="true"><g transform="rotate(-5 150 95)"><rect x="52" y="34" width="196" height="122" rx="14" fill="#fff"/><g transform="translate(66 52) scale(.225)" fill="#201C50">${WORD}</g><path d="M70 104h72M70 118h52M70 132h60" stroke="#C9C6DA" stroke-width="7" stroke-linecap="round"/><g fill="#17142E">${[...Array(49)].map((_,i)=>{const x=i%7,y=i/7|0,f=(x<3&&y<3)||(x>3&&y<3)||(x<3&&y>3);return(f?!((x%4==1)&&(y%4==1)):(i*7%5<2))?`<rect x="${168+x*9}" y="${66+y*9}" width="8.600" height="8.600"/>`:''}).join('')}</g></g><path d="M22 52V34a14 14 0 0 1 14-14h18M246 20h18a14 14 0 0 1 14 14v18M278 138v18a14 14 0 0 1-14 14h-18M54 170H36a14 14 0 0 1-14-14v-18" fill="none" stroke="#FFD84D" stroke-width="5" stroke-linecap="round"/></svg></div>
   <p class="bd">Point your camera at the square on your card. The picture isn’t kept.</p><button class="btn" data-a="scanned">Use the sample card</button><button class="btn plain" data-a="close">Type the code instead</button></div>`,
 signin:()=>head('Sign in')+`<div class="in"><p class="bd">Use Face ID on this phone. There’s no password to remember.</p><button class="btn" data-a="unlock">${IC.face}Sign in with Face ID</button><button class="btn two" data-a="usecode">Use my school code</button></div>`,
-skylist:()=>head('Choose your sky')+`<div class="in"><div class="list">${SKIES.flatMap((r,i)=>r.map((s,j)=>{const v=[.16,.5,.86][j],e=[.86,.5,.14][i];return`<button class="row" aria-current="${skyAt(S.ci.v,S.ci.e).name==s[0]}" data-a="picksky:${v}:${e}">${sky(v,e,'mini','data-mini')}<span class="g"><span class="bd">${cap(s[1].slice(0,3).join(', '))}</span><span class="sh dim">${s[0]}</span></span><span class="tick">${IC.tick}</span></button>`})).join('')}</div></div>`,
+
 skill:()=>{const id=S.skill,k=SKILLS[id],f=S.fav.includes(id);return head('',ico('close','x','Close'),S.guest?'<span class="sp"></span>':`<button class="gl" data-a="fav:${id}" aria-pressed="${f}" aria-label="${f?'Remove from Saved':'Save this skill'}" ${f?'style="color:var(--act)"':''}>${IC[f?'heartf':'heart']}</button>`)+`<div class="in"><div style="height:176px;border-radius:24px;overflow:hidden;background:${k.bg}"><svg viewBox="0 0 200 92" width="100%" height="100%" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${ART[id]}</svg></div>
   <h2 class="t1" id="sht">${k.n}</h2><p class="bd">${k.why}</p><p class="bd dim">${k.with}</p>${k.m.length>1?seg('min',k.m.map(m=>[m,m+' min']),S.min||k.m[0],'How long'):`<p class="sh dim">About ${k.m[0]} minutes</p>`}<button class="btn" data-a="startskill">Start</button></div>`},
 day:()=>{const d=S.days[S.dayk],k=skyAt(d.v,d.e);return head(dayName(S.dayk))+`<div class="in"><div style="position:relative;height:180px;border-radius:24px;overflow:hidden">${sky(d.v,d.e,'sky')}</div><h3 class="t1">${k.name}</h3>${d.words.length?`<p class="bd">${esc(cap(d.words.join(', ')))}</p>`:''}${d.topics.length?`<p class="bd dim">About ${esc(list(d.topics.map(low)))}</p>`:''}<button class="btn red" data-a="delday">Delete this day</button></div>`},
@@ -783,7 +852,7 @@ function render(anim,focus){apply();const v=V[route](),old=$('.view',app),sc=old
   const s=$('.scroll',el),edge=()=>{const on=s&&s.scrollTop>(['home','explore'].includes(route)?230:24);el.classList.toggle('scrolled',!!on);app.classList.toggle('onsky',(v.cls||'').includes('onsky')||(['home','explore'].includes(route)&&!on))};
   if(s){if(!anim&&sc)s.scrollTop=sc;s.addEventListener('scroll',edge,{passive:true})}edge();
   if(!sheet&&!alertBox){if(anim||focus)$('h1',el)?.focus({preventScroll:true});else refocus(el,fa,fid)}
-  if(route=='player'&&clock)tick(0);rove(el);deep();paint(true);side()}
+  if(route=='player'&&clock)tick(0);rove(el);deep();paint(true);side();if(route=='ci'&&S.ci.step==0){showCard(true);cycle()}}
 // if larger or wider-spaced text reaches down to the clouds, shade the sky behind it
 function deep(){const v=$('.view',app),box=v&&$('.stage,.hero',v),t=box&&$$('.over',v).find(o=>$('h1',o)&&!o.matches('.play,.splash'));if(!t)return;
   const b=box.getBoundingClientRect(),l=Math.max(...$$('h1,p',t).map(e=>e.getBoundingClientRect().bottom)),max=box.matches('.short')?.3:box.matches('.hero')?.42:$('canvas',box).dataset.low>.5||$('canvas',box).dataset.low===''?.36:.25;const y=(l-b.top)/b.height;v.classList.toggle('deep',y>max);
@@ -807,28 +876,27 @@ function shut(){sheet=null;alertBox=null;layer()}
 function go(r,anim='push',replace){hush();if(r!='player')stop();if(r=='who')tick1('who');if(!replace)stack.push(route);route=r;if(sheet||alertBox){sheet=alertBox=null;lastFocus=null;layer()}render(anim,true)}
 function tab(t){hush();stop();stack=[];if(S.guest){t='explore';stack=['welcome']}route=t;if(sheet||alertBox){sheet=alertBox=null;lastFocus=null;layer()}render('fade',true)}
 const hush=()=>{clearTimeout(tt);$('#toast').innerHTML=''};
-let tt;function toast(m){clearTimeout(tt);$('#toast').className=route=='home'||V[route]().tab?'up':'';$('#toast').innerHTML=`<div>${esc(m)}</div>`;tt=setTimeout(()=>$('#toast').innerHTML='',6000)}
+let tt;function toast(m){clearTimeout(tt);$('#toast').className=route=='open'?'high':route=='ci'&&S.ci.step==0?'over':route=='home'||V[route]().tab?'up':'';$('#toast').innerHTML=`<div>${esc(m)}</div>`;tt=setTimeout(()=>$('#toast').innerHTML='',6000)}
 
 /* ---------- painting ---------- */
 let T=0,lastP=0,Q=2,cost=8; // Q drops on slower phones so the sky stays smooth
 
-function draw(c){const w=c.clientWidth,h=c.clientHeight;if(!w)return;const r=Math.min('live'in c.dataset?Q:2,devicePixelRatio||1),W=Math.round(w*r),HH=Math.round(h*r);if(c.width!=W||c.height!=HH){c.width=W;c.height=HH}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);paintSky(g,w,h,{v:+c.dataset.v,e:+c.dataset.e},'live'in c.dataset?T:4,{night:c.dataset.night??(dark()?1:0),lit:c.dataset.lit,mini:'mini'in c.dataset,up:+c.dataset.up||0,low:'low'in c.dataset?+(c.dataset.low||1):0})}
+function draw(c){const w=c.clientWidth,h=c.clientHeight;if(!w)return;const r=Math.min('live'in c.dataset?Q:2,devicePixelRatio||1),W=Math.round(w*r),HH=Math.round(h*r);if(c.width!=W||c.height!=HH){c.width=W;c.height=HH}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);paintSky(g,w,h,{v:+c.dataset.v,e:+c.dataset.e},'live'in c.dataset?T:4,{night:c.dataset.night??(dark()?1:0),lit:c.dataset.lit,mini:'mini'in c.dataset,bare:'bare'in c.dataset,up:+c.dataset.up||0,low:'low'in c.dataset?+(c.dataset.low||1):0});
+  if(c.fade>0){g.globalAlpha=ease(c.fade);g.drawImage(c.old,0,0,w,h);g.globalAlpha=1}}
 function paint(all){$$('canvas',app).forEach(c=>(all||'live'in c.dataset)&&draw(c))}
-(function loop(n){requestAnimationFrame(loop);if(n-lastP<33||document.hidden)return;const dt=Math.min(.1,(n-lastP)/1000);lastP=n;if(still())return;T+=dt;const c=$('canvas[data-live]',$('#main'));if(c)openFrame(c,dt);if(c&&!(route=='home'&&($('.scroll')?.scrollTop||0)>400)){const t0=performance.now();draw(c);cost+=(performance.now()-t0-cost)*.1;if(cost>16&&Q>1){Q-=.5;cost=8}}})(0);
+(function loop(n){requestAnimationFrame(loop);if(n-lastP<33||document.hidden)return;const dt=Math.min(.1,(n-lastP)/1000);lastP=n;if(still()||(route=='open'&&S.open.hold)||(route=='ci'&&S.ci.hold))return;T+=dt;const c=$('canvas[data-live]',$('#main'));if(c)openFrame(c,dt);if(c&&!(route=='home'&&($('.scroll')?.scrollTop||0)>400)){const t0=performance.now();draw(c);cost+=(performance.now()-t0-cost)*.1;if(cost>16&&Q>1){Q-=.5;cost=8}}})(0);
 
 /* ---------- actions ---------- */
 const need=()=>S.ci;
 const saveDay=()=>{const c=S.ci;S.days[today()]={v:c.v,e:c.e,words:[...c.words],topics:[...c.topics]}};
-const setPuck=(v,e)=>{const c=route=='open'?S.open:S.ci;c.v=clamp(v);c.e=clamp(e);const k=skyAt(c.v,c.e),p=$('#puck'),l=$('#live');p.style.left=8+c.v*84+'%';p.style.top=92-c.e*84+'%';delete l.dataset.tv;delete l.dataset.te;l.dataset.v=c.v;l.dataset.e=c.e;if($('#skyname').textContent!=k.name){$('#skyname').textContent=k.name;$('#skywords').textContent=cap(k.words.slice(0,3).join(', '))}p.setAttribute('aria-valuenow',Math.round(c.v*100));p.setAttribute('aria-valuetext',`${k.name}: ${k.words.slice(0,3).join(', ')}`);if(still())draw(l)};
+
 const nextQ=()=>{const D=S.draft;if(D.edit||D.i==QS.length-1){D.edit=false;go('review','push',true)}else{D.i++;render('push',true)}};
 const writeSave=()=>{const p=S.pl,f=p.txt.map(x=>(x||'').trim());let t;if(p.id=='worry')t=f[0]+(p.can=='yes'?(f[2]?`\n\nOne small step: ${f[2]}`:''):p.when?`\n\nComing back to it: ${p.when.toLowerCase()}`:'');else t=f[0]+(f[1]?`\n\nWhat else could be true: ${f[1]}`:'')+(f[2]?`\n\nWhat I’d tell a friend: ${f[2]}`:'');S.journal.unshift({id:Date.now(),d:today(),p:SKILLS[p.id].n,t,to:'me'})};
 const A={
- onext:()=>{const i=S.open.i;i<2?openTo(i+1):A.oskip()},oback:()=>openTo(S.open.i-1),oskip:()=>{clearInterval(oclock);if(S.replay){S.replay=false;return tab('me')}stack=[];route='welcome';render('fade',true)},
+ ohold:()=>{const o=S.open;if(o.i==0&&still())return nextMood();o.hold=!o.hold;$('#hold').setAttribute('aria-label',holdLabel());o.i?toast(o.hold?'Paused. Tap to carry on.':'Carrying on.'):toast(o.hold?'Paused. Tap the sky to carry on.':'The sky is changing again.')},
+ onext:()=>{hush();const i=S.open.i;i<2?openTo(i+1):A.oskip()},oback:()=>openTo(S.open.i-1),oskip:()=>{if(S.replay){S.replay=false;return tab('me')}stack=[];route='welcome';render('fade',true)},
  replay:()=>{S.replay=true;stack=[];route='open';startOpen();render('fade',true)},
- ohouse:k=>{S.open.who=k;$$('.houses button').forEach((b,i)=>{const on=HOUSES[i][0]==k;b.setAttribute('aria-pressed',on);b.querySelector('svg').outerHTML=house(i,on)});$('.pick3 [role=status]').textContent=HOUSES.find(x=>x[0]==k)[2]},
- obreath:()=>{const o=S.open,b=$('#ob'),c=$('#live');clearInterval(oclock);const t0=performance.now();o.br='on';b.setAttribute('aria-label','Start again');Object.assign(c.dataset,{tv:.78,te:.2});
-   const f=()=>{const x=(performance.now()-t0)/1000,[w,n,s]=x<4?['Breathe in',4-x,.55+.45*ease(x/4)]:['Breathe out',10-x,1-.45*ease((x-4)/6)];if(x>=10||route!='open'){clearInterval(oclock);o.br='done';if($('#cue')&&route=='open'){$('#cue').textContent='That’s one slow breath';b.textContent='Again';b.removeAttribute('aria-label')}return}
-     $('#orb').style.setProperty('--s',still()?.8:s);b.textContent=Math.ceil(n);if($('#cue').textContent!=w)$('#cue').textContent=w};oclock=setInterval(f,50);f()},
+ ohouse:k=>{S.open.who=k;$$('.houses button').forEach((b,i)=>{const on=HOUSES[i][0]==k;b.setAttribute('aria-pressed',on);b.querySelector('svg').outerHTML=house(i,on)});const p=$('.answer'),n=HOUSES.findIndex(x=>x[0]==k);p.style.setProperty('--n',n);p.textContent=HOUSES[n][2];p.scrollIntoView({block:'nearest'})},
  explore:()=>{S.guest=true;go('explore')},exback:()=>{S.guest=false;stack=[];route='welcome';render('pop',true)},
  tourx:()=>{S.tour=null;render('',true)},tipx:k=>{delete S.tips[k];render('',true)},
  scan:()=>open('scan'),scanned:()=>{shut();S.code=P().code;render();A.checkcode()},
@@ -843,9 +911,11 @@ const A={
  lens:v=>{S.lens=v;render()},quiz:v=>{S.quiz=v;render()},agree:()=>{A.ci();stack=['home']},
  unlock:()=>{if(route!='lock'&&S.first)S=returning(S.who);tab('home')},locknow:()=>go('lock','fade'),
  signout:()=>ask('Sign out?','Your skies and journal stay safe in your account.',[['signoutyes','Sign out',''],['cancel','Cancel']]),signoutyes:()=>{S=blank(S.who);stack=[];shut();route='welcome';render('fade',true)},
- ci:()=>{const d=tod();S.ci={step:0,v:d?.v??.5,e:d?.e??.5,words:d?[...d.words]:[],topics:d?[...d.topics]:[],more:false};go('ci','fade')},
- cinext:()=>{S.ci.step++;render('push',true)},ciback:()=>{S.ci.step--;render('pop',true)},cix:()=>A.cidone(),
- skylist:()=>open('skylist'),picksky:(v,e)=>{S.ci.v=+v;S.ci.e=+e;S.ci.words=[];shut();render();$('[data-a=cinext]').focus()},
+ ci:()=>{const d=tod();S.ci={step:0,pick:d?skyAt(d.v,d.e).name:null,hold:false,m:0,v:d?.v??MOODS[0][0],e:d?.e??MOODS[0][1],words:d?[...d.words]:[],topics:d?[...d.topics]:[],more:false};go('ci','fade')},
+ cinext:()=>{if(!S.ci.pick)return toast('Choose a sky first.');S.ci.step++;render('push',true)},ciback:()=>{S.ci.step--;render('pop',true)},cix:()=>A.cidone(),
+ picksky:n=>{const c=S.ci,[,v,e]=CARDS.find(x=>x[0]==n);if(c.pick==n)return;clearInterval(ctimer);hush();c.pick=n;c.hold=false;c.words=[];c.more=false;c.v=v;c.e=e;fadeTo(v,e);$$('#skies button').forEach((b,i)=>b.setAttribute('aria-pressed',CARDS[i][0]==n));$('#mysky').setAttribute('aria-disabled',false);
+   const p=$('#say'),h=$('#hold');p.innerHTML=saySky();p.classList.remove('in');void p.offsetWidth;p.classList.add('in');if(h)h.outerHTML='<div class="hold"></div>';deep();showCard()},
+ cihold:()=>{const c=S.ci;c.hold=!c.hold;$('#hold').setAttribute('aria-label',c.hold?'Let the sky change':'Pause the sky');toast(c.hold?'Paused. Tap the sky to carry on.':'The sky is changing again.')},
  word:w=>{const a=S.ci.words;a.includes(w)?a.splice(a.indexOf(w),1):a.push(w);render()},topic:w=>{const a=S.ci.topics;a.includes(w)?a.splice(a.indexOf(w),1):a.push(w);render()},morewords:()=>{S.ci.more=true;render()},
  cisave:()=>{saveDay();S.ci.step=3;render('push',true)},cidone:()=>{if(S.first){S.first=false;S.tour={skill:0,write:0,who:0}}tab('home')},
  qs:()=>go('qintro'),qstart:()=>{S.draft={i:0,a:{}};go('q','push',true)},resume:()=>{go(S.draft.rev?'review':'q')},
@@ -888,12 +958,13 @@ document.addEventListener('keydown',ev=>{
   if(ev.key=='Enter'&&ev.target.id=='code')A.checkcode();
   if(ev.key=='Tab'&&(sheet||alertBox)){const f=$$('button:not(:disabled),input,textarea',$('#layerbox')).filter(e=>e.offsetParent&&e.tabIndex>=0);if(ev.shiftKey?document.activeElement==f[0]:document.activeElement==f.at(-1)){ev.preventDefault();(ev.shiftKey?f.at(-1):f[0]).focus()}}
   if(ev.target.getAttribute?.('role')=='radio'&&/^Arrow/.test(ev.key)){const b=$$('[role=radio]',ev.target.closest('[role=radiogroup]')),i=b.indexOf(ev.target),n=b[(i+(/Down|Right/.test(ev.key)?1:-1)+b.length)%b.length],a=n.dataset.a;ev.preventDefault();n.focus();n.click();refocus(app,a)}
-  if(ev.target.id=='puck'){const d={ArrowLeft:[-.07,0],ArrowRight:[.07,0],ArrowUp:[0,.07],ArrowDown:[0,-.07]}[ev.key];if(d){const c=route=='open'?S.open:S.ci;ev.preventDefault();setPuck(c.v+d[0],c.e+d[1])}}});
+ });
 let drag=null;
-document.addEventListener('pointerdown',ev=>{const p=ev.target.closest('#pad');if(p){drag={p};p.setPointerCapture?.(ev.pointerId);move(ev)}const h=ev.target.closest('.sheet header');if(h&&!ev.target.closest('button'))drag={s:h.parentNode,y:ev.clientY}});
-const move=ev=>{if(drag?.p){const r=drag.p.getBoundingClientRect();setPuck(((ev.clientX-r.left)/r.width-.08)/.84,(.92-(ev.clientY-r.top)/r.height)/.84)}else if(drag?.s)drag.s.style.transform=`translateY(${Math.max(0,ev.clientY-drag.y)}px)`};
+document.addEventListener('pointerdown',ev=>{const k=ev.target.closest('.skies');if(k&&ev.pointerType=='mouse')drag={k,x:ev.clientX,l:k.scrollLeft};const h=ev.target.closest('.sheet header');if(h&&!ev.target.closest('button'))drag={s:h.parentNode,y:ev.clientY}});
+const move=ev=>{if(drag?.k){const d=ev.clientX-drag.x;if(Math.abs(d)>6)drag.k.classList.add('grab');if(drag.k.matches('.grab'))drag.k.scrollLeft=drag.l-d}else if(drag?.s)drag.s.style.transform=`translateY(${Math.max(0,ev.clientY-drag.y)}px)`};
 document.addEventListener('pointermove',ev=>drag&&move(ev));
-for(const n of['pointerup','pointercancel'])document.addEventListener(n,ev=>{if(drag?.s){const far=ev.clientY-drag.y>90;drag.s.style.transform='';if(far)sheet=='jr'?A.jclose():A.close()}drag=null});
+// a mouse can pull the cards along. Letting go after a pull must not choose the card underneath
+for(const n of['pointerup','pointercancel'])document.addEventListener(n,ev=>{if(drag?.k?.matches('.grab')){const k=drag.k,no=e=>{e.stopPropagation();e.preventDefault()};addEventListener('click',no,{capture:true,once:true});setTimeout(()=>{removeEventListener('click',no,true);k.classList.remove('grab')},0)}if(drag?.s){const far=ev.clientY-drag.y>90;drag.s.style.transform='';if(far)sheet=='jr'?A.jclose():A.close()}drag=null});
 
 /* ---------- reviewer panel ---------- */
 const PK=(a,o,v)=>`<div class="pick">${o.map(([k,t])=>`<button data-a="${a}:${k}" aria-pressed="${String(k)==String(v)}">${t}</button>`).join('')}</div>`;
