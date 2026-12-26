@@ -1,0 +1,14 @@
+{
+  "name": "calmcloud-teen-tests",
+  "private": true,
+  "description": "Checks for prototype.html: every pupil path, and every screen in five display settings",
+  "scripts": {
+    "test": "node paths.js && node screens.js",
+    "paths": "node paths.js",
+    "screens": "node screens.js"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.50.0"
+  }
+}
