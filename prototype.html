@@ -54,6 +54,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .fn{font-size:calc(13px*var(--k));line-height:1.4}
 .dim{color:var(--ink2)}
 .c{text-align:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .view{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column}
 .view.push{animation:push .34s cubic-bezier(.2,.8,.2,1)}
@@ -136,7 +137,7 @@ label.lb{display:block;font-size:calc(15px*var(--k));font-weight:600;margin-bott
 .err{color:var(--red);font-weight:500}
 
 /* welcome, sky picker, hero */
-.over{position:relative;z-index:2;color:#fff;text-shadow:0 1px 12px rgba(18,12,58,.45)}.over button,.over .card,.over .orb{text-shadow:none}
+.over{position:relative;z-index:2;color:#fff;text-shadow:0 1px 12px rgba(18,12,58,.45)}.over button,.over .card{text-shadow:none}
 .stage{position:absolute;inset:0;overflow:hidden;background:#2A66CF}
 .pick3{position:absolute;z-index:2;inset:calc(var(--top) + 62px) 0 calc(var(--bot) + 8px);display:flex;flex-direction:column;gap:clamp(18px,4%,44px);overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain}.pick3>*{flex-shrink:0}.pick3 .over{padding:0 20px}.pick3 .dock{position:sticky;left:0;right:0;bottom:0;margin-inline:20px;margin-top:clamp(0px,4%,40px)}
 .skies{display:flex;gap:10px;overflow:auto hidden;scroll-snap-type:x proximity;scroll-padding-inline:20px;padding:6px 20px 8px;margin:-6px 0 -14px;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -241,10 +242,6 @@ label.lb{display:block;font-size:calc(15px*var(--k));font-weight:600;margin-bott
 .mini{flex:none;width:44px;height:44px;border-radius:13px}
 
 /* player */
-.orb{position:relative;width:clamp(160px,30vh,250px);height:clamp(160px,30vh,250px);margin:auto;display:grid;place-items:center}
-.orb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.34) 40%,rgba(255,255,255,.13));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);transform:scale(var(--s,.55))}
-.orb i:nth-child(2){inset:10.4%;background:rgba(255,255,255,.3)}.orb i:nth-child(3){inset:21%;background:radial-gradient(circle at 36% 28%,#fff 30%,#E3E9FF);box-shadow:0 6px 26px rgba(20,12,70,.28)}
-.orb b{position:relative;color:#2A1D7A;font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
 .dots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .dots button{width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 3px #fff;display:grid;place-items:center;color:#17142E}
 .dots button[aria-pressed=true]{background:var(--sun);box-shadow:none}
@@ -253,6 +250,12 @@ label.lb{display:block;font-size:calc(15px*var(--k));font-weight:600;margin-bott
 .ctl .gl.big{width:72px;height:72px;border-radius:36px}.ctl .gl.big svg{width:30px;height:30px}
 .scrim{background:rgba(18,12,58,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);border-radius:24px;padding:14px 18px;color:#fff}
 .onsky .scroll{padding-top:calc(var(--top) + 66px)}
+
+/* messages, support card, data preview */
+.soft{background:var(--soft);color:var(--onsoft)}.soft .btn{margin-top:14px}.pair{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.pair .btn{flex:1 1 auto;margin:0}
+.chat{display:grid;gap:10px}.bub{max-width:84%;padding:11px 16px;border-radius:22px;background:var(--card);justify-self:start;overflow-wrap:anywhere;white-space:pre-line}.bub.me{justify-self:end;background:var(--act);color:var(--onact)}.bub+.when{margin-top:-4px}.when.me{justify-self:end}
+.hbs{display:flex;gap:8px}
+.play .bloom{margin:auto}.count{min-height:1.3em;font-variant-numeric:tabular-nums}
 
 /* sheets and alerts */
 #layer{position:absolute;inset:0;z-index:40;display:flex;align-items:flex-end;background:rgba(9,6,30,.46);animation:fade .2s}
@@ -292,8 +295,9 @@ label.lb{display:block;font-size:calc(15px*var(--k));font-weight:600;margin-bott
 /* turned sideways, or a very short window: everything scrolls instead of squashing */
 @media(max-width:380px){.houses{gap:7px;padding:0 16px}.houses button{padding-inline:8px}.houses .sh{font-size:calc(13.500px*min(var(--k),1.25));letter-spacing:-.01em}}
 @media(max-height:640px){.ask{font-size:calc(18px*var(--kt))}.houses button{min-height:104px;padding-block:62px 9px}.answer{padding:10px 16px}}
-@media(max-height:500px){.houses svg,.houses button::before{display:none}.houses button{min-height:44px;justify-content:center;padding:8px 38px 8px 12px}.houses .dot{top:calc(50% - 12px);right:8px}.answer{min-height:0;width:calc(100% - 40px);max-width:440px;margin-inline:auto}.pick3:has(.houses){gap:10px}.houses~.dock{margin-top:0}.splash{padding-top:20px}.pick3 .dock{grid-template-columns:repeat(2,minmax(0,1fr))}.pick3:has(.skies){gap:8px}.skies button::before{background:linear-gradient(rgba(14,9,48,0) 16%,rgba(14,9,48,.84) 48%,rgba(14,9,48,.95))}.skies button{width:172px;min-height:104px;padding:36px 12px 10px}.skies .dot{top:8px;right:8px}.pick3:has(.skies) .hold{flex-basis:8px}
- .stage~.dock{position:absolute;grid-template-columns:repeat(3,minmax(0,1fr))}.logo{width:168px;margin-bottom:0}.houses{max-width:480px;margin-inline:auto}.hero{min-height:300px}}
+@media(max-height:500px){.houses svg,.houses button::before{display:none}.houses button{min-height:44px;justify-content:center;padding:8px 38px 8px 12px}.houses .dot{top:calc(50% - 12px);right:8px}.answer{min-height:0;width:calc(100% - 40px);max-width:440px;margin-inline:auto}.pick3:has(.houses){gap:10px}.houses~.dock{margin-top:0}.splash{padding-top:20px}.pick3 .dock{grid-template-columns:repeat(2,minmax(0,1fr))}.pick3:has(.skies){gap:8px}.skies button::before{background:linear-gradient(rgba(14,9,48,0) 16%,rgba(14,9,48,.84) 48%,rgba(14,9,48,.95))}.skies button{width:172px;min-height:104px;padding:36px 12px 10px}.skies .dot{top:8px;right:8px}.pick3:has(.skies) .hold{flex:0 0 44px;margin-top:-44px}
+ .stage~.dock{position:absolute;grid-template-columns:repeat(3,minmax(0,1fr))}.logo{width:168px;margin-bottom:0}.houses{max-width:480px;margin-inline:auto}.hero{min-height:300px}
+ .play{grid-template:repeat(4,auto)/1fr 1fr!important;align-content:center}.play>*{grid-column:2}.play .cue{order:0}.play .bloom{grid-area:1/1/5/2;width:min(230px,58vh)}#cm{min-height:48px!important;padding-block:10px}}
 
 </style>
 </head>
@@ -378,9 +382,9 @@ function paintSky(g,w,h,{v,e},t=0,o={}){
   const low=+(o.low||0),cy=.4+.2*low,sx=w*.77,sy=h*(.33+.08*(1-v)+(.21-.08*(1-v))*low),sr=m*.105;
   glow(g,sx,h*.86,wide*.75,mix(bot,[255,226,150],.5*v),(.18+.4*v)*(1-n*.5));
   // rainbow for the in-between sky, where sun and rain meet
-  const bow=near(v,.5,.2)*near(e,.5,.2)*(1-n*.6);
+  const bow=o.bare?0:near(v,.5,.2)*near(e,.5,.2)*(1-n*.6);
   if(bow>.03){const R=wide*.62,cx=w*.34,y0=h*.93;g.lineWidth=R*.032;['255,120,120','255,184,92','255,232,120','134,220,160','122,180,255','186,150,255'].forEach((c,i)=>{const r=R-i*R*.031,q=g.createLinearGradient(0,y0-R,0,y0-R*.25);q.addColorStop(0,`rgba(${c},${.42*bow})`);q.addColorStop(1,`rgba(${c},0)`);g.strokeStyle=q;g.beginPath();g.arc(cx,y0,r,Math.PI,0);g.stroke()})}
-  disc(g,sx,sy,sr,v,n,top);
+  if(!o.nosun)disc(g,sx,sy,sr,v,n,top);
   // clouds in two depths
   const hi=mix(mix(mix(top,WHITE,.48),WHITE,clamp(v*1.5-.12)),top,n*.5),lo=mix(hi,mix(mid,top,.35),.5-.12*v),drift=.4+e*2.4;
   const far=3+Math.round((1-v)*3),nr=2+Math.round((1-v)*5);
@@ -419,8 +423,14 @@ const cell=x=>x<.36?0:x<.64?1:2;
 const skyAt=(v,e)=>{const s=SKIES[2-cell(e)][cell(v)];return{name:s[0],words:s[1]}};
 
 /* All content in one place. Check-in questions, trigger, alert wording and skills are placeholders for clinical review. */
-const PEOPLE={y8:{name:'Alex',cls:'Year 8, 8B',code:'LADY-8B-2026'},y12:{name:'Maya',cls:'Year 12, 12C',code:'LADY-12C-2026'}};
-const SCHOOL='Ladybridge High School',ADULT='Ms Shah',LEAD='Mr Bennett';
+// one code per pupil, used once. code: first time. recode: a new one from school, for a new phone. primary: used CalmCloud in primary school
+const PEOPLE={y8:{name:'Alex',cls:'Year 8, 8B',code:'HMS-4K7Q-29',recode:'HMS-6X3D-41',primary:true},y12:{name:'Maya',cls:'Year 12, 12C',code:'HMS-9T2W-63',recode:'HMS-8R5M-17'}};
+const CODES={cls:'HMS-8B-2026',used:'HMS-2F8N-17',old:'HMS-5C3D-88'};
+const SCHOOL='Harrowmere School',ADULT='Ms Shah',LEAD='Mr Bennett';
+const ADULTS=[['lead',LEAD,'Safeguarding lead'],['shah',ADULT,'Pastoral lead'],['nurse','Nurse Ahmed','School nurse']];
+// topics and questions that are never offered for sharing, because the wrong adult could read too much into them
+const PRIVATE=['Family','Relationships','My body','Body image','Work or money','Something else'];
+const PRIVQ=['people','cope'];
 const TOPICS={y8:['School','Tests','Friends','Family','Sleep','Online stuff','My body','Something else'],y12:['Exams','The future','Relationships','Family','Sleep','Work or money','Online life','Body image','Something else']};
 const QS=[
  {id:'worry',th:'Worry',t:['It’s been hard to stop worrying.','It’s been hard to switch off or stop worrying.'],neg:1},
@@ -447,7 +457,11 @@ const LINES=[
  {id:'childline',n:'Childline',num:'0800 1111',s:'Free call, day or night, under 19',i:'phone'},
  {id:'shout',n:'Shout',num:'85258',s:'Text SHOUT to 85258, day or night',i:'msg',text:1},
  {id:'sam',n:'Samaritans',num:'116 123',s:'Free call, day or night, any age',i:'phone'},
- {id:'n111',n:'NHS 111',num:'111',s:'Urgent health advice, day or night',i:'phone'}];
+ {id:'n111',n:'NHS 111',num:'111',s:'Choose the mental health option. Day or night',i:'phone'}];
+const MORE=[
+ {id:'chat',n:'Childline online chat',num:'childline.org.uk',s:'Type instead of talking, day or night',i:'msg',web:1},
+ {id:'bsl',n:'Childline in BSL',num:'childline.org.uk/deafzone',s:'With an interpreter. Monday to Friday 8 to 8, Saturday 8 to 1',i:'hand',web:1}];
+const MEAN={safeguarding:['Safeguarding lead','The person at your school whose job is to keep pupils safe. Every school has one.'],pastoral:['Pastoral lead','A member of staff who looks after how pupils are doing, not only their school work.'],theme:['Theme','One word about what’s been on your mind, like “sleep”. It never includes what you wrote or answered.']};
 const STARTERS=['Can I talk to you about something?','I’m not doing great. Can you check in with me?','I don’t know how to say it, but I’d like some help.'];
 const PROMPTS=['What’s on my mind','Something good today','Something I want to say but can’t'];
 
@@ -495,17 +509,20 @@ const ART={
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const app=$('#app'),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
-const today=()=>key(new Date()),list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+let shift=0,term='open',faceFail=false;const vault={};
+const now=()=>new Date(Date.now()+shift*864e5);
+const ago=n=>{const d=now();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+const today=()=>key(now()),list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):'',low=s=>s[0].toLowerCase()+s.slice(1);
 
 /* ---------- state ---------- */
 const settings={theme:'auto',size:1,calm:false,easy:false,caps:true,sound:false,contrast:false,solid:false};
 let S,sheet=null,alertBox=null,route='open',stack=[],lastFocus=null,offline=false;
-const blank=who=>({who,days:{},journal:[],log:[],fav:[],draft:null,ci:null,sum:null,rem:'off',sent:null,lens:'me',quiz:null,month:0,seg:'month',need:'all',q:'',skill:null,min:null,pl:null,help:{v:'home',msg:''},jr:null,alerted:false,code:'',codeErr:'',first:true,guest:false,tour:null,tips:{skills:1,mysky:1},open:{i:-1,v:.72,e:.3,who:'school'}});
+const blank=who=>({who,days:{},journal:[],log:[],fav:[],hist:[],worries:[],chat:[],alert:null,care:false,ask:null,under:null,park:null,notif:null,remAt:{week:'18:00',school:'16:00'},auto:1,joined:today(),draft:null,ci:null,sum:null,rem:'off',lens:'me',quiz:null,month:0,seg:'month',need:'all',q:'',skill:null,min:null,pl:null,help:{v:'home',msg:''},jr:null,code:'',codeErr:'',first:true,guest:false,tour:null,tips:{skills:1,mysky:1},open:{i:-1,v:.72,e:.3,who:'school'}});
 function returning(who){const s=blank(who);s.first=false;s.tips={};
   const v=[.2,.3,.5,.22,.7,.8,.45,.15,.28,.6,.85,.55,.3,.75,.66,.2,.4,.9,.5,.35,.7,.25],e=[.8,.5,.6,.3,.5,.3,.2,.85,.5,.7,.8,.1,.2,.5,.15,.6,.5,.3,.9,.45,.6,.15];
-  let n=1;v.forEach((x,i)=>{if(i%5==3)n++;if(i%7==6)n+=2;const T=TOPICS[who],h=x<.45;s.days[key(ago(n))]={v:x,e:e[i],words:skyAt(x,e[i]).words.slice(i%2,i%2+2),topics:h?[[T[4],T[0],T[4],T[2],T[4]][i%5]]:[T[2]]};n++});
+  let n=1;v.forEach((x,i)=>{if(i%5==3)n++;if(i%7==6)n+=2;const T=TOPICS[who],h=x<.45;s.days[key(ago(n))]={v:x,e:e[i],words:skyAt(x,e[i]).words.slice(i%2,i%2+2),topics:h?[[T[4],T[0],T[4],T[2],T[4]][i%5]]:[T[2]],share:[]};n++});s.joined=key(ago(n-1));
+  s.hist=[{id:1,d:key(ago(16)),sum:summary({worry:1,sleep:3,joy:1,focus:2,people:2,cope:1}),share:['sleep']}];
   s.log=[['breathe',2,'l'],['breathe',4,'l'],['worry',6,'s'],['breathe',9,'l'],['wind',12,'l'],['breathe',15,'s'],['ground',19,'l']].map(([id,d,a])=>({id,d:key(ago(d)),a}));
   s.fav=['breathe','wind'];
   s.journal=[{id:1,d:key(ago(2)),p:PROMPTS[0],t:who=='y8'?'Everyone was talking about the weekend and I just sat there.':'I keep comparing my predicted grades to everyone else’s.',to:'me'},{id:2,d:key(ago(9)),p:PROMPTS[1],t:who=='y8'?'Walked home the long way. It was actually sunny.':'Finished my personal statement draft. Finally.',to:'me'}];
@@ -536,22 +553,37 @@ const art=(id,cls,s)=>{const k=SKILLS[id];return`<button class="art ${cls}" data
 const H=(t,c='lt')=>`<h1 class="${c}" tabindex="-1">${t}</h1>`;
 const dayName=k=>{if(k==today())return'Today';if(k==key(ago(1)))return'Yesterday';return new Date(k+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})};
 const dayFull=k=>{const n=dayName(k);return/day$/.test(n)?`${n}, ${new Date(k+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})}`:n};
-const hello=()=>{const h=new Date().getHours();return h<5?'Hi':h<12?'Good morning':h<18?'Good afternoon':'Good evening'};
+const hello=()=>{const h=now().getHours();return h<5?'Hi':h<12?'Good morning':h<18?'Good afternoon':'Good evening'};
+
+/* ---------- themes: private until the pupil turns one on ---------- */
+const days=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const came=a=>a.length?`${cap(list(a.map(low)))} came up.`:'';
+const recent=()=>[...new Set([...Object.entries(S.days).filter(([k])=>days(k,today())<7).flatMap(x=>x[1].share||[]),...S.hist.filter(h=>days(h.d,today())<7).flatMap(h=>h.share)].map(low))];
+const shareCard=(a,can,on,priv)=>`<h2 class="cap">What others will see</h2><div class="card"><p class="bd" role="status">“${P().name} took part. ${came(on)||'No themes shared.'}”</p><p class="sh dim">This is all your school and parent see.</p></div>${can.length?`<div class="list">${can.map(t=>sw(a+':'+t,`Share “${low(t)}”`,on.includes(t))).join('')}</div>`:''}${priv?note(`${cap(list(priv.map(low)))} ${priv.length>1?'stay':'stays'} private. The app never shares ${priv.length>1?'these':'this'}.`):''}`;
+
+/* ---------- school hours: replies and alerts never promise a time school is closed ---------- */
+const closed=()=>term!='open',byWhen=()=>({open:'by the next school day',friday:'on Monday',holiday:'on Monday 4 January'})[term];
+const shut1=n=>closed()?`School is closed now, so ${n} may not see this until ${byWhen().slice(3)}.`:'';
+
+/* ---------- support beside a worrying answer ---------- */
+const care=(t,s)=>`<div class="card soft" role="status"><p class="hl">${t}</p><p class="sh">${s}</p><button class="btn" data-a="help">Talk to someone</button></div>`;
+const risky=a=>a.cope>=2;
+const means=k=>lnk('mean:'+k,'What does this mean?');
 
 /* ---------- who sees what: one source for every promise ---------- */
-function lens(){const L=S.lens,g=S.guest,d=tod()||{v:.3,e:.55,words:['sad'],topics:[Y('Friends','Exams')]},own=L=='me';
+function lens(){const L=S.lens,g=S.guest,d=tod()||{v:.3,e:.55,words:['sad']},own=L=='me',th=recent();
   const hid=(t,w)=>`<div class="item hid"><span class="ic">${IC.lock}</span><span style="flex:1"><span class="hl">${t}</span><br><span class="sh">Hidden</span></span><span class="bars" aria-hidden="true">${w.map(x=>`<i style="width:${x}px"></i>`).join('')}</span></div>`;
   const show=(i,t,s)=>`<div class="item">${i}<span style="flex:1"><span class="hl">${t}</span><br><span class="sh dim">${s}</span></span></div>`;
   const who={me:'You see everything.',school:`${g?'The pastoral lead':ADULT} and the staff your school has approved see this. 4 things stay hidden.`,parent:'A parent or carer linked to you sees this. 4 things stay hidden.'}[L];
   return seg('lens',[['me','Me'],['school','School'],['parent','Parent']],L,'See your information as')+
   `<div class="card lens"><p class="sh" role="status">${who}</p>
    ${show(`<span class="ic">${IC.tick}</span>`,'You took part','This week')}
-   ${show(`<span class="ic">${IC.data}</span>`,'A short summary',`Themes only, like “${esc(d.topics[0]||'sleep').toLowerCase()} came up”`)}
+   ${show(`<span class="ic">${IC.data}</span>`,'Themes you share',th.length?`“${esc(came(th))}”`:'None right now. Only ones you turn on, like “sleep came up”')}
    ${own?show(sky(d.v,d.e,'mini','data-mini'),'Your sky and words',esc(cap(d.words.join(', ')||skyAt(d.v,d.e).name))):hid('Sky and words',[34,20])}
    ${own?show(`<span class="ic">${IC.list}</span>`,'Your answers','Every answer you gave'):hid('Answers',[22,40])}
    ${own?show(`<span class="ic">${IC.pen}</span>`,'Your journal','Everything you wrote'):hid('Journal',[46,18])}
    ${own?show(`<span class="ic">${IC.skills}</span>`,'Skills you used','And whether they helped'):hid('Skills you used',[18,30])}</div>
-  <div class="card" style="display:flex;gap:13px"><span class="ic r">${IC.shield}</span><div style="margin:0"><p class="hl">The one exception</p><p class="sh dim">If an answer suggests you might not be safe or can’t cope, ${g?'your school’s safeguarding lead':LEAD+', the safeguarding lead,'} is told you may need support. Not your answers, and not your journal. We’ll tell you when it happens.</p></div></div>`}
+  <div class="card" style="display:flex;gap:13px"><span class="ic r">${IC.shield}</span><div style="margin:0"><p class="hl">The one exception</p><p class="sh dim">If an answer suggests you might not be safe or can’t cope, ${g?'your school’s safeguarding lead':LEAD+', the safeguarding lead,'} is told you may need support, and may decide to talk to your parent or carer. Not your answers, and not your journal. We’ll tell you when it happens.</p>${means('safeguarding')}</div></div>`}
 
 /* ---------- summary from the real answers ---------- */
 function summary(a){const lv=q=>a[q.id]==null?null:q.neg?a[q.id]:3-a[q.id];
@@ -559,10 +591,10 @@ function summary(a){const lv=q=>a[q.id]==null?null:q.neg?a[q.id]:3-a[q.id];
   const add=(id,why)=>{if(rec.length<3&&!rec.some(r=>r[0]==id))rec.push([id,why])};
   hard.sort((x,y)=>lv(y)-lv(x)).forEach(q=>({worry:()=>add('worry','Because worrying came up'),sleep:()=>add('wind','Because sleep came up'),focus:()=>add('ground','Because concentrating came up'),cope:()=>add('breathe','Because things have felt like a lot'),joy:()=>add('thought','Because things have been less fun'),people:()=>{}}[q.id])());
   if(!rec.length)add('breathe','A good one to know before you need it');
-  return{hard,fine,rec,alert:a.cope===3,near:a.cope===2||a.people===0||hard.length>=4,n:hard.length+fine.length}}
+  return{hard,fine,rec,alert:a.cope===3,near:a.cope===2||a.cope==null||a.people===0||hard.length>=4,n:hard.length+fine.length}}
 
 /* ---------- screens ---------- */
-const V={
+const LOCKS=['Straight away','After 1 minute','After 5 minutes'],plural=(n,a,b)=>`${n} ${n==1?a:b||a+'s'}`,V={
 open:()=>{const o=S.open,s=o.i<0;return{cls:'onsky',h:`<div class="stage">${sky(o.v,o.e,'sky',`data-live data-up=".2" id="live" ${o.i>0?'data-bare ':''}${s?`data-night="1" data-low="1" data-lit="${still()?1:0}"`:`data-night="${dark()?1:OSKY[o.i][2]}"`}`)}</div><div id="obody">${opening()}</div>`}},
 
 welcome:()=>({cls:'onsky',h:`<div class="stage">${sky(.72,.3,'sky','data-live data-up=".2" data-low')}</div>${bar('',mid(''))}
@@ -576,16 +608,16 @@ explore:()=>({cls:'home onhero',h:bar(ico('exback','back','Back to start'),mid('
    <h2 class="cap">Good to know</h2><div class="list">${row('go:who','eye','See who sees what','Your journal is only ever yours')}${row('help','phone','Ways to get help now','You don’t need an account')}</div></div></div>
    <div class="foot"><button class="btn" data-a="go:code">I have a school code</button></div>`}),
 
-code:()=>({h:bar(ico('back','back','Back'),prog(1,6))+`<div class="scroll">${H('Enter your school code')}<p class="bd dim">It’s on the card or email from your school. You can paste it in.</p>
+code:()=>({h:bar(ico('back','back','Back'),prog(1,6))+`<div class="scroll">${H('Enter your school code')}<p class="bd dim">Your own code is on the card or email from your school. It works once, and only for you.</p>
   <div><label class="lb" for="code">School code</label><input class="field" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" value="${esc(S.code)}" ${S.codeErr?'aria-invalid="true" aria-describedby="cerr"':''}>
   ${S.codeErr?`<p class="sh err" id="cerr" role="alert" style="margin-top:8px">${S.codeErr}</p>`:''}</div>
   <button class="btn two" data-a="scan">${IC.scan}Scan the card instead</button>
-  <p class="sh dim">For this prototype, use ${lnk('fillcode',P().code)}</p></div>
+  <p class="sh dim">For this prototype, use ${lnk('fillcode',vault[S.who]?P().recode:P().code)}</p></div>
   <div class="foot"><button class="btn" data-a="checkcode" data-off="Checking…">Continue</button><button class="btn plain" data-a="nocode">I don’t have a code</button></div>`}),
 
 confirm:()=>({h:bar(ico('back','back','Back'),prog(2,6))+`<div class="scroll">${H('Is this you?')}
   <div class="card c" style="padding:26px 18px"><p class="t1">${P().name}</p><p class="bd dim">${P().cls}</p><p class="bd dim" style="margin-top:0">${SCHOOL}</p></div>
-  <div class="card" style="display:flex;gap:13px"><span class="ic">${IC.heart}</span><div style="margin:0"><p class="hl">Your CalmCloud ID came with you</p><p class="sh dim">Two skills you saved in primary school are here. Your old answers and journal are not shown to your new school.</p></div></div></div>
+  ${S.back?`<div class="card" style="display:flex;gap:13px"><span class="ic">${IC.replay}</span><div style="margin:0"><p class="hl">Your skies come back with you</p><p class="sh dim">Everything you saved will be on this phone. Your old phone is signed out.</p></div></div>`:P().primary?`<div class="card" style="display:flex;gap:13px"><span class="ic">${IC.heart}</span><div style="margin:0"><p class="hl">Your CalmCloud ID came with you</p><p class="sh dim">Two skills you saved in primary school are here. Your old answers and journal are not shown to your new school.</p></div></div>`:''}</div>
   <div class="foot"><button class="btn" data-a="isme">Yes, that’s me</button><button class="btn plain" data-a="notme">That’s not me</button></div>`}),
 
 privacy:()=>({h:bar(ico('back','back','Back'),prog(3,6))+`<div class="scroll">${H('Who sees what')}<p class="bd dim">Tap each person to see your app through their eyes.</p>${lens()}
@@ -594,20 +626,23 @@ privacy:()=>({h:bar(ico('back','back','Back'),prog(3,6))+`<div class="scroll">${
   <div class="foot"><button class="btn" data-a="agree">Continue</button></div>`}),
 
 lock:()=>({cls:'onsky',h:`<div class="stage">${sky(.7,.2,'sky','data-live data-low data-up=".1"')}</div>${bar('',mid(''))}<div class="over c" style="padding:calc(var(--top) + 92px) 24px 0"><h1 class="wm" tabindex="-1">${logo('logo')}</h1><p class="bd" style="margin-top:6px">Locked to keep your space private</p></div>
-  <div class="dock"><button class="btn onsk" data-a="unlock">${IC.face}Unlock with Face ID</button></div>`}),
+  <div class="dock"><button class="btn onsk" data-a="unlock">${IC.face}Unlock with Face ID</button><button class="lnk" data-a="pass">Use passcode instead</button></div>`}),
+
+cover:()=>({cls:'onsky',h:`<div class="stage">${sky(.7,.2,'sky','data-live data-low data-up=".1"')}</div>${bar('',mid(''))}<div class="over c" style="padding:calc(var(--top) + 92px) 24px 0"><h1 class="wm" tabindex="-1">${logo('logo')}</h1><p class="bd" style="margin-top:6px">This is all the app switcher shows</p></div><div class="dock"><button class="btn onsk" data-a="tab:home">Back to the app</button></div>`}),
 
 home:()=>{const d=tod(),k=d&&skyAt(d.v,d.e),rec=recommend();
   return{tab:'home',cls:'home onhero',h:bar('',mid('Home'))+`<div class="scroll"><div class="hero onsky">${sky(d?d.v:.66,d?d.e:.3,'sky','data-live data-low')}<div class="over">
    ${d?`<p class="bd" style="font-weight:600">${hello()}, ${P().name}</p>${H(k.name)}<p class="bd" style="font-weight:500">${esc(cap(d.words.join(', ')))}</p></div><button class="btn onsk" data-a="ci" style="width:auto">Change today’s sky</button>`
      :`<p class="bd" style="font-weight:600">${hello()}, ${P().name}</p>${H('What’s your sky like today?')}</div><button class="btn sunny" data-a="ci" style="width:auto">Set today’s sky</button>`}</div>
    <div class="sheetish">${offline?`<div class="card" role="status">${note('You’re offline. Skills and check-ins still work, and save on this phone.','info')}</div>`:''}
-   ${S.draft?`<div class="card"><p class="hl">Your check-in is saved</p><p class="sh dim">You got to question ${S.draft.i+1} of ${QS.length}.</p><button class="btn" data-a="resume" style="margin-top:14px">Carry on</button></div>`:''}
-   ${S.sent?`<div class="list">${row('help','msg',offline?`Message to ${ADULT} is waiting`:`Message sent to ${ADULT}`,offline?'It sends when you’re back online':'Replies on school days, 8:30 to 4')}</div>`:''}
+   ${S.draft?`<div class="card"><p class="hl">Your check-in is saved</p><p class="sh dim">${S.draft.rev?'You’ve been through every question. Check your answers, then finish.':`You got to question ${S.draft.i+1} of ${QS.length}.`}</p><button class="btn" data-a="resume" style="margin-top:14px">Carry on</button></div>`:''}
+   ${S.care?`<div class="card soft"><p class="hl">Things sounded like a lot</p><p class="sh">Nobody has been told. You can still talk to someone, now or later.</p><div class="pair"><button class="btn" data-a="help">Talk to someone</button><button class="btn two" data-a="carex">Hide this</button></div></div>`:''}
+   ${followUps()}
    ${S.tour?tour():`<h2 class="cap" style="padding-top:2px">Try this</h2>${art(rec[0],'big',`${SKILLS[rec[0]].m[0]} min. ${rec[1]}`)}`}
    <h2 class="cap">Right now</h2><div class="quick">
     <button data-a="skill:breathe" class="q1">${IC.breath}Breathe</button><button data-a="skill:ground" class="q2">${IC.eye}Ground</button><button data-a="write" class="q3">${IC.pen}Write</button></div>
-   ${S.draft?'':`<h2 class="cap">Look a bit closer</h2><div class="list">${row('qs','list','Two-week check-in','Six questions. Stop any time.')}</div>`}
-   ${note(`Your ${older()?'answers, words and journal':'answers and journal'} are only for you. ${lnk('go:who','See who sees what')}`)}</div></div>`}},
+   ${S.draft?'':`<h2 class="cap">Look a bit closer</h2><div class="list">${ready()?row('qs','list','Two-week check-in','Six questions. Stop any time.'):row('lastsum','list','Your last two weeks',`Next check-in from ${nextCheck()}`)}</div>`}
+   ${note(`Your sky, words, answers and journal are only for you. ${lnk('go:who','See who sees what')}`)}</div></div>`}},
 
 skills:()=>{const q=S.q.trim().toLowerCase(),ids=Object.keys(SKILLS).filter(id=>{const k=SKILLS[id];return(S.need=='all'||(S.need=='saved'?S.fav.includes(id):k.need==S.need))&&(!q||(k.n+k.why+k.with+k.need).toLowerCase().includes(q))});
   return{tab:'skills',h:bar('',mid('Skills'))+`<div class="scroll">${H('Skills')}${tip('skills','Found one you like? Open it and tap the heart to keep it in Saved.')}<div><label class="lb" for="find">Search skills</label><input class="field" id="find" type="search" enterkeyhint="search" autocomplete="off" value="${esc(S.q)}"></div>
@@ -616,10 +651,15 @@ skills:()=>{const q=S.q.trim().toLowerCase(),ids=Object.keys(SKILLS).filter(id=>
 
 mysky:()=>({tab:'mysky',h:bar('',mid('My Sky'),(S.seg=='journal'?ico('write','pen','New journal entry'):'')+help())+`<div class="scroll">${H('My Sky')}${seg('seg',[['month','Month'],['journal','Journal']],S.seg,'My Sky section')}${S.seg=='month'&&Object.keys(S.days).length?tip('mysky','Each sky you set lands here. Tap a day to look back, or to delete it.'):''}${S.seg=='month'?month():journal()}</div>`}),
 
+chat:()=>{const o=S.chat;return{h:bar(ico('back','back','Back'),mid(''))+`<div class="scroll">${H(ADULT)}<p class="bd dim">Pastoral lead. Replies on school days, 8:30 to 4. ${shut1(ADULT)}</p>
+  <div class="chat" role="list" aria-label="Messages">${o.map(m=>`<div class="bub bd ${m.me?'me':''}" role="listitem"><span class="vh">${m.me?'You':ADULT}: </span>${esc(m.t)}</div><p class="fn dim when ${m.me?'me':''}" role="listitem">${dayName(m.d)}${m.me&&m.wait?'. Waiting to send':''}</p>`).join('')}</div>
+  ${o.at(-1)?.me?`<p class="sh dim">For this prototype, ${lnk('reply',`show a reply from ${ADULT}`)}</p>`:''}${note(`${ADULT} sees your name and these messages. Not your skies, answers or journal.`)}</div>
+  <div class="foot"><div><label class="lb" for="cm">Your message</label><textarea class="field" id="cm" style="min-height:76px">${esc(S.help.msg)}</textarea></div><button class="btn" id="csend" data-a="csend" ${S.help.msg.trim()?'':'disabled'}>Send</button></div>`}},
+
 me:()=>({tab:'me',h:bar('',mid('Me'))+`<div class="scroll">${H('Me')}<div class="card"><p class="t2">${P().name}</p><p class="sh dim" style="margin-top:2px">${P().cls}, ${SCHOOL}</p></div>
-  <h2 class="cap">Privacy</h2><div class="list">${row('go:who','eye','Who sees what','')}${row('go:data','data','My data','Download or delete')}${row('locknow','lock','Lock now','')}</div>
-  <h2 class="cap">Make it yours</h2><div class="list">${row('go:display','text','Display and sound','Text size, dark, motion')}${row('rem','bell','Reminders',{off:'Off',week:'Once a week',school:'School days'}[S.rem])}</div>
-  <div class="list">${row('replay','replay','See the intro again','')}${row('signout','','Sign out','')}</div>${note('CalmCloud Teen gives you skills and ways to reach people. It isn’t medical advice and it isn’t an emergency service.','info')}</div>`}),
+  <h2 class="cap">Privacy</h2><div class="list">${row('go:who','eye','Who sees what','')}${row('go:data','data','My data','Download or delete')}${row('autolock','lock','Lock by itself',LOCKS[S.auto])}${row('locknow','lock','Lock now','')}</div>
+  <h2 class="cap">Make it yours</h2><div class="list">${row('go:display','text','Display and sound','Text size, dark, motion')}${row('rem','bell','Reminders',{off:'Off',week:'Sundays, '+S.remAt.week,school:'School days, '+S.remAt.school}[S.rem])}</div>
+  <div class="list">${row('replay','replay','See the intro again','')}${row('report','pen','Tell us something’s not right','Goes to CalmCloud, not your school')}${row('signout','','Sign out','')}</div>${note('CalmCloud Teen gives you skills and ways to reach people. It isn’t medical advice and it isn’t an emergency service.','info')}</div>`}),
 
 who:()=>({h:bar(ico('back','back','Back'),mid('Who sees what'))+`<div class="scroll">${H('Who sees what')}<p class="bd dim">Tap each person to see your app through their eyes. Your parent and school are shown this same promise.</p>${lens()}</div>`}),
 
@@ -629,9 +669,9 @@ display:()=>({h:bar(ico('back','back','Back'),mid('Display and sound'))+`<div cl
   <div class="list">${sw('set:calm','Reduce motion',still(),'Skies stay still. Breathing uses words and numbers.')}${sw('set:easy','Easy-read font',settings.easy,'Clearer letter shapes')}</div>
   <h2 class="cap">In skills</h2><div class="list">${sw('set:caps','Show instructions as text',settings.caps)}${sw('set:sound','Soft wind sound',settings.sound,'Follows your breathing')}</div></div>`}),
 
-data:()=>({h:bar(ico('back','back','Back'),mid('My data'))+`<div class="scroll">${H('My data')}<p class="bd dim">You have ${Object.keys(S.days).length} skies, ${S.journal.length} journal ${S.journal.length==1?'entry':'entries'} and ${S.log.length} finished ${S.log.length==1?'skill':'skills'}.</p>
-  <div class="list">${row('export','data','Get a copy','Everything you’ve saved, in one file')}</div>
-  <div class="list">${row('wipe','','<span style="color:var(--red)">Delete my skies and journal</span>','')}</div>
+data:()=>({h:bar(ico('back','back','Back'),mid('My data'))+`<div class="scroll">${H('My data')}<p class="bd dim">You have ${plural(Object.keys(S.days).length,'sky','skies')}, ${plural(S.journal.length,'journal entry','journal entries')}, ${plural(S.hist.length,'check-in')} and ${plural(S.log.length,'finished skill')}.</p>
+  <div class="list">${row('copy','data','Get a copy','See everything first, then save it')}</div>
+  <div class="list">${row('wipe','','<span style="color:var(--red)">Delete everything I’ve made</span>','Your account stays open')}${row('closeacc','','<span style="color:var(--red)">Close my account</span>','Deletes everything and signs you out')}</div>
   ${note('If you share something with a member of staff, the school may need to keep its own copy. We can’t delete that one.','info')}</div>`}),
 
 ci:()=>{const c=S.ci;
@@ -644,41 +684,47 @@ ci:()=>{const c=S.ci;
   if(c.step==1)return{h:bar(ico('ciback','back','Back'),step(2))+`<div class="scroll">${H('Which words fit?')}<p class="bd dim">Pick as many as you like, or none.</p><div class="chips">${[...new Set([...k.words,...c.words])].map(w=>chip('word:'+w,cap(w),c.words.includes(w))).join('')}</div>
    ${c.more?`<h2 class="cap">Other words</h2><div class="chips">${SKIES.flat().flatMap(s=>s[1]).filter(w=>!k.words.includes(w)&&!c.words.includes(w)).filter((w,i,a)=>a.indexOf(w)==i).map(w=>chip('word:'+w,cap(w),false)).join('')}</div>`:`<button class="btn plain" data-a="morewords" style="width:auto;padding:0">Show other words</button>`}</div>
    <div class="foot"><button class="btn" data-a="cinext">Continue</button></div>`};
-  if(c.step==2)return{h:bar(ico('ciback','back','Back'),step(3))+`<div class="scroll">${H('What’s it about?')}<p class="bd dim">Pick any that fit. It’s fine not to know.</p><div class="chips">${TOPICS[S.who].map(w=>chip('topic:'+w,w,c.topics.includes(w))).join('')}</div>${note('Your school sees topics as a theme, like “sleep came up”. Never your sky or your words.')}</div>
+  if(c.step==2)return{h:bar(ico('ciback','back','Back'),step(3))+`<div class="scroll">${H('What’s it about?')}<p class="bd dim">Pick any that fit. It’s fine not to know.</p><div class="chips">${TOPICS[S.who].map(w=>chip('topic:'+w,w,c.topics.includes(w))).join('')}</div>${c.topics.length?shareCard('share',c.topics.filter(t=>!PRIVATE.includes(t)),c.share,c.topics.some(t=>PRIVATE.includes(t))&&c.topics.filter(t=>PRIVATE.includes(t))):note('Your school and parent see that you took part. Nothing else, unless you turn it on here.')}</div>
    <div class="foot"><button class="btn" data-a="cisave">Save my sky</button></div>`};
   const r=recommend();
   return{h:bar(ico('tab:home','x','Close'),mid(''))+`<div class="scroll"><div style="position:relative;height:210px;border-radius:28px;overflow:hidden">${sky(c.v,c.e,'sky','data-live')}</div>${H('Saved. '+(c.v<.36?Y('That sounds like a hard day.','That sounds heavy.'):c.v>.64?'Good to know.':'Thanks for noticing.'),'t1')}
-   ${note('Only you can see your sky and words.')}
+   ${note(c.share.length?`Only you can see your sky and words. You shared: ${esc(list(c.share.map(low)))}.`:'Only you can see this. You didn’t share a theme.')}
    ${art(r[0],'big',`${SKILLS[r[0]].m[0]} min. ${r[1]}`)}
    ${S.first&&S.rem=='off'?`<div class="list">${row('rem','bell','Want a reminder?','Off unless you turn it on')}</div>`:''}</div>
    <div class="foot"><button class="btn" data-a="cidone">Done</button>${c.v<.3?'<button class="btn two" data-a="help">Talk to someone</button>':''}</div>`}},
 
 qintro:()=>({h:bar(ico('back','x','Close'),mid(''))+`<div class="scroll">${H('Two-week check-in')}<p class="bd dim">Six questions about the last two weeks. There’s no score, and you can skip any of them.</p>
-  <div class="list"><div class="row"><span class="ic">${IC.lock}</span><span class="g"><span class="bd">Only you see your answers</span><span class="sh dim">Your school and parent see themes</span></span></div><div class="row"><span class="ic r">${IC.shield}</span><span class="g"><span class="bd">One exception</span><span class="sh dim">If you say you can’t cope most days, ${LEAD} is told you may need support. We’ll tell you when it happens.</span></span></div></div></div>
+  <div class="list"><div class="row"><span class="ic">${IC.lock}</span><span class="g"><span class="bd">Only you see your answers</span><span class="sh dim">Your school and parent see that you took part. You choose if they see a theme.</span></span></div><div class="row"><span class="ic r">${IC.shield}</span><span class="g"><span class="bd">One exception</span><span class="sh dim">If you say you can’t cope most days, ${LEAD} is told you may need support, and may talk to your parent or carer. We’ll tell you when it happens.</span></span></div></div>${means('safeguarding')}</div>
   <div class="foot"><button class="btn" data-a="qstart">Start</button></div>`}),
 
 q:()=>{const D=S.draft,q=QS[D.i];return{h:bar(ico(D.i||D.edit?'qback':'qx',D.i||D.edit?'back':'x',D.i||D.edit?'Previous question':'Close'),prog(D.i+1,QS.length))+`<div class="scroll"><p class="bd dim">Over the last two weeks</p>${H(q.t[Y(0,1)],'t1')}
-  <div class="list" role="radiogroup" aria-label="Your answer" style="margin-top:20px">${ANS.map((a,i)=>opt('ans:'+i,a,D.a[q.id]===i)).join('')}</div></div>
+  <div class="list" role="radiogroup" aria-label="Your answer" style="margin-top:20px">${ANS.map((a,i)=>opt('ans:'+i,a,D.a[q.id]===i)).join('')}</div>${q.id=='cope'&&risky(D.a)?care('That sounds like a lot to carry',D.a.cope==3?`Nobody has been told yet. When you finish, ${LEAD} is told you may need support. You can talk to someone now.`:'Nobody has been told. You can talk to someone now, if you’d like to.'):''}</div>
   <div class="foot">${note('Only you see your answers.')}<div style="display:flex;gap:10px"><button class="btn two" data-a="qx">Save for later</button>${D.a[q.id]==null?'<button class="btn two" data-a="qskip">Skip</button>':`<button class="btn" data-a="qnext">${D.edit||D.i==QS.length-1?'Check answers':'Next'}</button>`}</div></div>`}},
 
-review:()=>{const D=S.draft;return{h:bar(ico('qback','back','Back'),mid('Check your answers'))+`<div class="scroll">${H('Check your answers')}<p class="bd dim">Tap one to change it. Nothing counts until you finish.</p><div class="list">${QS.map((q,i)=>row('qedit:'+i,'',q.th,D.a[q.id]==null?'Skipped':ANS[D.a[q.id]])).join('')}</div></div>
-  <div class="foot"><button class="btn" data-a="qfinish" ${Object.keys(D.a).length?'':'disabled'}>Finish</button>${Object.keys(D.a).length?'':'<p class="sh c dim">Answer at least one question to finish.</p>'}</div>`}},
+review:()=>{const D=S.draft;return{h:bar(ico('qback','back','Back'),mid('Check your answers'))+`<div class="scroll">${H('Check your answers')}<p class="bd dim">Tap one to change it. Nothing counts until you finish.</p><div class="list">${QS.map((q,i)=>row('qedit:'+i,'',q.th,D.a[q.id]==null?'Skipped':ANS[D.a[q.id]])).join('')}</div>
+  ${D.a.cope==null?care('You skipped the question about coping','That’s fine, and nobody has been told. If things feel like too much, you can talk to someone now.'):risky(D.a)?care('That sounds like a lot to carry',D.a.cope==3?`When you finish, ${LEAD} is told you may need support.`:'Nobody has been told. Talking to someone is up to you.'):''}
+  ${shareCard('qshare',canShare(D.a),D.share||[],summary(D.a).hard.some(q=>PRIVQ.includes(q.id))&&['Coping','people to talk to'])}</div>
+  <div class="foot"><button class="btn" data-a="qfinish" ${Object.keys(D.a).length?'':'disabled'}>Finish</button>${Object.keys(D.a).length?'':'<p class="sh c dim">Answer at least one question to finish.</p>'}<button class="btn plain" data-a="qx">Save for later</button></div>`}},
 
-alerted:()=>({h:bar('',mid(''))+`<div class="scroll">${H('Thank you for telling us','t1')}<p class="bd">You said things have felt too much to cope with on most days. That’s a lot to carry. You’re not in trouble.</p>
-  <h2 class="cap">What happens now</h2><div class="list"><div class="row"><span class="ic">${IC.school}</span><span class="g"><span class="bd">${offline?`${LEAD} will be told when you’re back online`:`${LEAD} is told you may need support`}</span><span class="sh dim">${LEAD} is the safeguarding lead at your school${offline?". You’re offline, but calls and texts still work.":""}</span></span></div>
-  <div class="row"><span class="ic">${IC.lock}</span><span class="g"><span class="bd">Not told: your answers or journal</span><span class="sh dim">Only your name, and that a check-in raised a concern</span></span></div>
-  <div class="row"><span class="ic">${IC.family}</span><span class="g"><span class="bd">Someone will speak to you</span><span class="sh dim">Usually on the next school day. You don’t have to explain everything.</span></span></div></div>
-  <h2 class="cap">You don’t have to wait</h2><div class="list">${LINES.slice(0,2).map(l=>row('dial:'+l.id,l.i,l.n,l.s)).join('')}${row('dial:999','phone','999','If you or someone else is in danger now')}</div></div>
-  <div class="foot"><button class="btn" data-a="help">See all the ways to get help</button><button class="btn plain" data-a="go:summary">See my summary</button></div>`}),
+alerted:()=>{const A1=ADULTS.find(x=>x[0]==S.alert.who),n=A1[1];return{h:bar(ico('sumx','x','Close'),mid(''))+`<div class="scroll">${H('Thank you for telling us','t1')}<p class="bd">You said things have felt too much to cope with on most days. That’s a lot to carry. You’re not in trouble.</p>
+  ${closed()?`<div class="card soft"><p class="hl">School is closed right now</p><p class="sh">${LEAD} may not see this until ${byWhen().slice(3)}. If you need someone before then, call or text one of these. They’re there day and night.</p></div>`:''}
+  <h2 class="cap">What happens now</h2><div class="list"><div class="row"><span class="ic">${IC.school}</span><span class="g"><span class="bd">${offline?`${LEAD} will be told when you’re back online`:`${LEAD} is told you may need support`}</span><span class="sh dim">The safeguarding lead at your school${offline?". You’re offline, but calls and texts still work.":""}</span></span></div>
+  <div class="row"><span class="ic">${IC.msg}</span><span class="g"><span class="bd">${n} will speak to you</span><span class="sh dim">${cap(byWhen())}. You don’t have to explain everything.</span></span></div>
+  <div class="row"><span class="ic">${IC.family}</span><span class="g"><span class="bd">Home may be contacted</span><span class="sh dim">${LEAD} decides. If that could make things worse for you, say so, or tell Childline.</span></span></div>
+  <div class="row"><span class="ic">${IC.lock}</span><span class="g"><span class="bd">Not told: your answers or journal</span><span class="sh dim">Only your name, and that a check-in raised a concern</span></span></div></div>
+  <div class="list">${row('adult','me','Talk to someone different','Choose who speaks to you')}</div>${means('safeguarding')}
+  <h2 class="cap">You don’t have to wait</h2><div class="list">${LINES.slice(0,2).map(l=>row('dial:'+l.id,l.i,l.n,l.s)).join('')}${row('dial:999','phone','999','If you or someone else is in danger now')}</div>${note('You can open this page again from Home.','info')}</div>
+  <div class="foot"><button class="btn" data-a="help">See all the ways to get help</button><button class="btn plain" data-a="sum1">See my summary</button></div>`}},
 
-summary:()=>{const s=S.sum;return{h:bar(ico('tab:home','x','Close'),mid('Your two weeks'))+`<div class="scroll">${H(s.hard.length?'Here’s what you told us':'Things look fairly steady','t1')}
+summary:()=>{const e=S.hist.find(h=>h.id==S.sumid)||S.hist[0],s=e.sum;return{h:bar(ico('sumx','x','Close'),mid('Your two weeks'))+`<div class="scroll">${H(s.hard.length?'Here’s what you told us':'Things look fairly steady','t1')}
   ${s.hard.length?`<div class="card"><p class="hl">Harder lately</p><p class="bd">${list(s.hard.map((q,i)=>i?low(q.th):q.th))}</p></div>`:''}${s.fine.length?`<div class="card"><p class="hl">Going OK</p><p class="bd">${list(s.fine.map((q,i)=>i?low(q.th):q.th))}</p></div>`:''}
-  <p class="sh dim">This is your own two weeks in words. It isn’t a score or a diagnosis.</p>
+  <p class="sh dim">${dayName(e.d)}. This is your own two weeks in words. It isn’t a score or a diagnosis.</p>
   ${s.near&&!s.alert?`<div class="card" style="background:var(--soft);color:var(--onsoft)"><p class="hl">You don’t have to handle this on your own</p><p class="sh">Nobody has been told about this. Talking to someone is up to you.</p><button class="btn" data-a="help" style="margin-top:14px">Talk to someone</button></div>`:''}
   <h2 class="cap">Worth a try</h2>${s.rec.map((r,i)=>art(r[0],'big',`${SKILLS[r[0]].m[0]} min. ${r[1]}`)).slice(0,2).join('')}
-  <h2 class="cap">What others see from this</h2><div class="list"><div class="row"><span class="ic">${IC.school}</span><span class="g"><span class="bd">Your school</span><span class="sh dim">You took part. ${s.hard.length?'Themes: '+esc(list(s.hard.map(q=>low(q.th))))+'.':'No themes stood out.'}</span></span></div><div class="row"><span class="ic">${IC.family}</span><span class="g"><span class="bd">Your parent</span><span class="sh dim">The same summary. Never your answers.</span></span></div></div></div>`}},
+  <h2 class="cap">What others see from this</h2><div class="card"><p class="bd">“${P().name} took part. ${came(e.share)||'No themes shared.'}”</p><p class="sh dim">Your school and parent see the same line. Never your answers.</p></div>${note('You can open this again from My Sky.','info')}<button class="btn red" data-a="delsum">Delete this check-in</button></div>`}},
 
 player:()=>player(),
+sleepend:()=>({cls:'onsky',h:`<div class="stage">${sky(.5,.1,'sky','data-night="1" data-bare data-up=".2"')}<div style="position:absolute;inset:0;background:#07051A;opacity:.72"></div></div>${bar('',mid(''))}<div class="over c" style="padding:calc(var(--top) + 92px) 24px 0">${H('Sleep well','t1')}<p class="bd" style="margin-top:6px">Put your phone face down. Nothing else to do.</p></div><div class="dock"><button class="btn dusk" data-a="sleepdone">Done</button></div>`}),
 reflect:()=>{const r=S.pl.after;return{h:bar('',mid(''))+`<div class="scroll">${H('How’s your sky now?')}<p class="bd dim">Compared with before ${SKILLS[S.pl.id].n.toLowerCase()}. Just for you.</p>
   <div class="list" role="radiogroup" aria-label="Your sky now">${[['l','Lighter'],['s','About the same'],['h','Heavier']].map(([k,t])=>opt('after:'+k,t,r==k)).join('')}</div>
   ${r=='h'?`<div class="card" role="status"><p class="bd">Thanks for being honest. Not every skill fits every day, and that isn’t your fault.</p><button class="btn two" data-a="help" style="margin-top:14px">Talk to someone</button></div>`:r=='s'?'<p class="sh dim" role="status">That’s normal. Some skills take a few goes.</p>':r=='l'?'<p class="sh dim" role="status">Nice. We’ll remember this one helped.</p>':''}
@@ -695,7 +741,7 @@ function found(ids){if(ids.length)return`<div class="grid2">${ids.map(id=>art(id
   return`<div class="card c" style="padding:28px 18px"><p class="hl">${S.need=='saved'&&!S.q?'Nothing saved yet':'No skills match that'}</p><p class="sh dim">${S.need=='saved'&&!S.q?'Tap the heart on a skill to keep it here.':'Try a different word, or look at them all.'}</p><button class="btn plain" data-a="allskills">Show all skills</button></div>`}
 
 const WK=`<div class="cal" aria-hidden="true" style="margin:0 0 6px;font-size:13px;color:var(--ink2)">${['M','T','W','T','F','S','S'].map(x=>`<span>${x}</span>`).join('')}</div>`;
-function grid(days,off,example){const b=new Date();b.setDate(1);b.setMonth(b.getMonth()+off);const y=b.getFullYear(),m=b.getMonth(),pad=(b.getDay()+6)%7,n=new Date(y,m+1,0).getDate();let c='';
+function grid(days,off,example){const b=now();b.setDate(1);b.setMonth(b.getMonth()+off);const y=b.getFullYear(),m=b.getMonth(),pad=(b.getDay()+6)%7,n=new Date(y,m+1,0).getDate();let c='';
   if(example){const v=Object.values(days);days={};v.concat(v).forEach((d,i)=>{if(i%6!=4)days[key(new Date(y,m,i+1,12))]=d})}
   for(let i=0;i<pad;i++)c+='<span></span>';
   for(let i=1;i<=n;i++){const k=key(new Date(y,m,i,12)),d=days[k],now=k==today();
@@ -704,13 +750,22 @@ function grid(days,off,example){const b=new Date();b.setDate(1);b.setMonth(b.get
 function tour(){const t=S.tour,all=t.skill&&t.write&&t.who,it=(k,a,i,n,s)=>`<button class="row" data-a="${a}"><span class="ic ${t[k]?'ok':''}">${IC[t[k]?'tick':i]}</span><span class="g"><span class="bd">${n}</span><span class="sh dim">${t[k]?'Done':s}</span></span><span class="ch">${IC.ch}</span></button>`;
   return`<div class="capx"><h2 class="cap">Explore</h2><button class="lnk" data-a="tourx">Hide</button></div><p class="sh dim" style="margin-top:0">${all?'Those are the main parts. The rest can wait.':'Three things to try, in any order.'}</p><div class="list">${it('skill','skill:breathe','breath','Try a one-minute skill','Slow breathing')}${it('write','write','pen','Write one line','Only you can read it')}${it('who','go:who','eye','See what your school can’t see','And your parent')}</div>`}
 const tick1=k=>{if(S.tour)S.tour[k]=1};
-function month(){const b=new Date();b.setDate(1);b.setMonth(b.getMonth()+S.month);
-  const D=Object.values(S.days),hv=D.filter(d=>d.v<.45),cnt={};hv.forEach(d=>d.topics.forEach(t=>cnt[t]=(cnt[t]||0)+1));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
-  const by={};S.log.forEach(l=>{by[l.id]??=[0,0];by[l.id][1]++;if(l.a=='l')by[l.id][0]++});const best=Object.entries(by).filter(x=>x[1][1]>1).sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1])[0];
-  return`<div class="card cw"><div style="display:flex;align-items:center;margin:-6px 0 8px"><button class="gl" style="box-shadow:none;background:none" data-a="mon:-1" aria-label="Previous month">${IC.back}</button><h2 class="hl c" style="flex:1" aria-live="polite">${b.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2><button class="gl" style="box-shadow:none;background:none;${S.month<0?'':'visibility:hidden'}" data-a="mon:1" aria-label="Next month">${IC.ch}</button></div>
+function month(){const b=now();b.setDate(1);b.setMonth(b.getMonth()+S.month);const mk=key(b).slice(0,7),first=S.joined.slice(0,7)>=mk;
+  const D=Object.entries(S.days).filter(([k])=>k.startsWith(mk)).map(x=>x[1]),hv=D.filter(d=>d.v<.45),cnt={};hv.forEach(d=>d.topics.forEach(t=>cnt[t]=(cnt[t]||0)+1));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  const by={};S.log.filter(l=>l.d.startsWith(mk)&&l.a).forEach(l=>{by[l.id]??=[0,0];by[l.id][1]++;if(l.a=='l')by[l.id][0]++});const best=Object.entries(by).filter(x=>x[1][1]>1).sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1])[0];
+  return`<div class="card cw"><div style="display:flex;align-items:center;margin:-6px 0 8px"><button class="gl" style="box-shadow:none;background:none;${first?'visibility:hidden':''}" data-a="mon:-1" aria-label="Previous month">${IC.back}</button><h2 class="hl c" style="flex:1" aria-live="polite">${b.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2><button class="gl" style="box-shadow:none;background:none;${S.month<0?'':'visibility:hidden'}" data-a="mon:1" aria-label="Next month">${IC.ch}</button></div>
    ${grid(S.days,S.month)}</div>
-  <h2 class="cap">What you might notice</h2>${D.length<7?`<div class="card"><p class="bd">After about a week of skies, patterns show up here in plain words.</p></div>`:`<div class="list">${top?`<div class="row"><span class="ic">${IC.sky}</span><span class="g bd">${esc(top[0])} came up on ${top[1]} of your ${hv.length} heavier days.</span></div>`:''}${best?`<div class="row"><span class="ic">${IC.skills}</span><span class="g bd">You felt lighter ${best[1][0]} of the ${best[1][1]} times you used ${SKILLS[best[0]].n.toLowerCase()}.</span></div>`:''}</div>`}
-  <p class="sh dim">Gaps are fine. No sky is a wrong one.</p>`}
+  <h2 class="cap">What you might notice</h2>${D.length<7?`<div class="card"><p class="bd">After about a week of skies in a month, patterns show up here in plain words.</p></div>`:!top&&!best?'<div class="card"><p class="bd">Nothing stands out this month.</p></div>':`<div class="list">${top?`<div class="row"><span class="ic">${IC.sky}</span><span class="g bd">${esc(top[0])} came up on ${top[1]} of your ${hv.length} heavier days.</span></div>`:''}${best?`<div class="row"><span class="ic">${IC.skills}</span><span class="g bd">You felt lighter ${best[1][0]} of the ${best[1][1]} times you used ${SKILLS[best[0]].n.toLowerCase()}.</span></div>`:''}</div>`}
+  <p class="sh dim">Gaps are fine. No sky is a wrong one.</p>
+  ${S.hist.length?`<h2 class="cap">Two-week check-ins</h2><div class="list">${S.hist.map(h=>row('sum:'+h.id,'list',dayName(h.d),h.sum.hard.length?`Harder: ${list(h.sum.hard.map(q=>low(q.th)))}`:'Fairly steady')).join('')}</div>${note('Only you can see these.')}`:''}`}
+/* things that come back on Home: what happens after an alert, replies, a parked worry, last night's sleep skill */
+const nextCheck=()=>{const d=new Date(S.hist[0].d+'T12:00');d.setDate(d.getDate()+14);return d.toLocaleDateString('en-GB',{day:'numeric',month:'long'})};
+const ready=()=>!S.hist.length||days(S.hist[0].d,today())>=14;
+const canShare=a=>summary(a).hard.filter(q=>!PRIVQ.includes(q.id)).map(q=>q.th);
+function followUps(){const al=S.alert&&days(S.alert.d,today())<14,m=S.chat.at(-1),w=S.worries.find(x=>x.due<=+now()),k=S.ask&&today()>S.ask.d;
+  const rows=(al?row('go:alerted','info','What happens next','After your check-in'):'')+(m?row('go:chat','msg',S.unread?`${ADULT} replied`:m.me?(offline||m.wait?`Message to ${ADULT} is waiting`:`Message sent to ${ADULT}`):`Messages with ${ADULT}`,S.unread?'New message':m.me?(offline?'It sends when you’re back online':closed()?`School is closed. Back ${byWhen()}`:'Replies on school days, 8:30 to 4'):'Tap to read or write back'):'');
+  return(rows?`<div class="list">${rows}</div>`:'')+(w?`<div class="card"><p class="hl">You parked a worry</p><p class="sh dim">You said you’d come back to it. Is it still bothering you?</p><div class="pair"><button class="btn" data-a="wlook:${w.jid}">Look at it</button><button class="btn two" data-a="wgo:${w.jid}">Let it go</button></div><button class="btn plain" data-a="wlater:${w.jid}">Not today</button></div>`:'')
+  +(k?`<div class="card"><p class="hl">How was sleep wind-down?</p><p class="sh dim">From last time you used it. Just for you.</p><div class="chips" style="margin-top:12px">${[['l','It helped'],['s','About the same'],['h','Made it harder']].map(([a,t])=>chip('slept:'+a,t,false)).join('')}</div><button class="btn plain" data-a="slept:">Skip</button></div>`:'')}
 function journal(){return S.journal.length?`<div class="list">${S.journal.map(j=>`<button class="row" data-a="entry:${j.id}"><span class="g"><span class="hl">${esc(j.p)}</span><span class="bd" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(j.t)}</span><span class="sh dim">${dayName(j.d)}. ${j.to=='me'?'Just me':'Shared with '+ADULT}</span></span><span class="ch">${IC.ch}</span></button>`).join('')}</div>${note('Only you can read these, unless you share one.')}`
   :`<div class="card c" style="padding:30px 18px"><p class="hl">Nothing here yet</p><p class="sh dim">Write one line or a whole page. It stays with you.</p><button class="btn" data-a="write" style="margin-top:16px">Write something</button></div>`}
 
@@ -786,59 +841,73 @@ function openFrame(c,dt){if(c.fade>0)c.fade=Math.max(0,c.fade-dt/.9);const o=S.o
 let clock=null,audio=null;
 const later=[];
 function player(){const p=S.pl,k=SKILLS[p.id];
-  const dim=p.id=='wind'?Math.min(.62,p.t/(p.min*60)*.75):0,bg=`<div class="stage">${sky(p.v,p.e,'sky',`data-live data-up=".2" id="live" ${k.k=='tap'?'data-low':''}`)}<div id="dim" style="position:absolute;inset:0;background:#07051A;opacity:${dim}"></div></div>`;
+  const dim=p.id=='wind'?Math.min(.62,p.t/(p.min*60)*.75):0,bg=`<div class="stage">${sky(p.v,p.e,'sky',`data-live data-up=".2" id="live" ${k.k=='tap'?'data-low':'data-bare data-nosun'}`)}<div id="dim" style="position:absolute;inset:0;background:#07051A;opacity:${dim}"></div></div>`;
   const top=bar(ico('plx','x','End skill'),mid(''));
   const ctl=`<div class="ctl">${k.k=='breath'?ico('snd',settings.sound?'sound':'mute',settings.sound?'Turn sound off':'Turn sound on'):''}<button class="gl big" data-a="pp" aria-label="${p.on?'Pause':'Play'}">${IC[p.on?'pause':'play']}</button>${k.k=='breath'?`<button class="gl" data-a="set:caps" aria-pressed="${settings.caps}" aria-label="Show instructions as text">${IC.text}</button>`:''}</div>`;
   if(k.k=='breath'||k.k=='timed')return{cls:'onsky',h:bg+top+`<div class="over play" style="position:absolute;inset:calc(var(--top) + 60px) 0 calc(var(--bot) + 6px);padding:0 20px;display:grid;grid-template-rows:auto 1fr auto auto auto;gap:14px;align-items:center">
-    <h1 class="sh c" tabindex="-1" style="font-weight:600">${k.n}, <span id="left"></span> left</h1><div class="orb" id="orb"><i></i><i></i><i></i><b id="num"></b></div><p class="t2 c scrim" id="cue" aria-live="polite" style="justify-self:center;padding:10px 24px;min-height:52px"></p>${ctl}<button class="btn onsk" data-a="plend">Finish</button></div>`};
+    <h1 class="sh c" tabindex="-1" style="font-weight:600">${k.n}, <span id="left"></span> left</h1><span class="bloom" id="bloom" style="--b:0;--p:0"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="run" cx="50" cy="50" r="46" pathLength="1"/></svg><span class="glass" id="glass"></span></span><div class="cue" style="padding:0"><h2 class="t1" id="cue" aria-live="polite" style="min-height:1.2em"></h2><p class="t2 count" id="num" aria-hidden="true"></p></div>${ctl}<button class="btn onsk" data-a="plend">Finish</button></div>`};
   if(k.k=='tap'){const [n,w]=SENSES[p.i];return{cls:'onsky',h:bg+bar(ico('plx','x','End skill'),prog(p.i+1,5))+`<div class="over" style="position:absolute;inset:calc(var(--top) + 66px) 20px calc(var(--bot) + 6px);display:flex;flex-direction:column;gap:18px;overflow:auto;scrollbar-width:none">${H(`Find ${n} ${w}`)}<p class="bd" style="font-weight:500">Tap a circle each time you notice one. Take your time.</p><div class="dots" style="margin:auto 0">${Array.from({length:n},(_,i)=>`<button data-a="dot:${i}" aria-pressed="${p.dots.includes(i)}" aria-label="${i+1} of ${n}">${p.dots.includes(i)?IC.tick:''}</button>`).join('')}</div><button class="btn onsk" style="flex:none" data-a="sense">${p.i<4?(p.dots.length==n?'Next sense':'Move on'):'Finish'}</button></div>`}}
   const W=WRITE[p.id],i=p.i,f=p.txt;
   let body,btn;
   if(p.id=='worry'&&i==1){body=H('Can you do anything about it?')+`<div class="card"><p class="bd">${esc(f[0]||'')}</p></div><div class="list" role="radiogroup" aria-label="Can you do anything about it">${opt('can:yes','Yes, maybe something small',p.can=='yes')}${opt('can:no','Not right now',p.can=='no')}</div>`;btn=[`Continue`,!p.can]}
-  else if(p.id=='worry'&&i==2){body=p.can=='yes'?H('What’s one small step?')+`<div><label class="lb" for="w2">Your step</label><textarea class="field" id="w2" data-w="2">${esc(f[2]||'')}</textarea></div>`:H('Then it can wait')+`<p class="bd">You’ve written it down, so you don’t have to keep holding it. Pick a time to come back to it.</p><div class="chips">${['After school','Tomorrow','This weekend'].map(t=>chip('when:'+t,t,p.when==t)).join('')}</div>`;btn=['Save and finish',false]}
+  else if(p.id=='worry'&&i==2){body=p.can=='yes'?H('What’s one small step?')+`<div><label class="lb" for="w2">Your step</label><textarea class="field" id="w2" data-w="2">${esc(f[2]||'')}</textarea></div>`:H('Then it can wait')+`<p class="bd">You’ve written it down, so you don’t have to keep holding it. Pick a time and it’ll be on your Home page then.</p><div class="chips">${['After school','Tomorrow','This weekend'].map(t=>chip('when:'+t,t,p.when==t)).join('')}</div>`;btn=['Save and finish',false]}
   else{body=H(W[i][0])+`<div><label class="lb" for="w${i}">Your words</label><textarea class="field" id="w${i}" data-w="${i}" ${W[i][1]?`aria-describedby="hint"`:''}>${esc(f[i]||'')}</textarea>${W[i][1]?`<p class="sh dim" id="hint" style="margin-top:8px">${W[i][1]}</p>`:''}</div>`;btn=[i<2?'Continue':'Save and finish',i==0&&!(f[0]||'').trim()]}
-  return{h:bar(ico(i?'wback':'plx',i?'back':'x',i?'Back':'End skill'),prog(i+1,3))+`<div class="scroll">${body}${note('This saves to your journal. Only you can read it.')}</div><div class="foot"><button class="btn" id="wnext" data-a="wnext" ${btn[1]?'disabled':''}>${btn[0]}</button></div>`}}
+  return{h:bar(ico(i?'wback':'plx',i?'back':'x',i?'Back':'End skill'),prog(i+1,3))+`<div class="scroll">${body}${note(`This saves to your journal. Nobody checks it, so if you’re not safe, ${lnk('help','get help')}.`)}</div><div class="foot"><button class="btn" id="wnext" data-a="wnext" ${btn[1]?'disabled':''}>${btn[0]}</button></div>`}}
 
 function startSkill(){const id=S.skill,k=SKILLS[id],d=tod();S.pl={id,min:S.min||k.m[0],t:0,on:k.k=='breath'||k.k=='timed',i:0,dots:[],txt:[],v:d?.v??.45,e:d?.e??.5,v0:d?.v??.45,e0:d?.e??.5};go('player','fade');if(S.pl.on)run()}
-function phase(p,k){if(k.k=='breath'){const [a,b,c]=k.pat,T=a+b+c,x=p.t%T;return x<a?['Breathe in',Math.ceil(a-x),.55+.45*ease(x/a)]:x<a+b?['Hold',Math.ceil(a+b-x),1]:['Breathe out',Math.ceil(T-x),1-.45*ease((x-a-b)/c)]}
-  const T=70;let x=p.t%T,i=0;while(x>=MUSCLES[i][2]){x-=MUSCLES[i][2];i++}const m=MUSCLES[i];return[`${m[0]}: ${m[1].toLowerCase()}`,Math.ceil(m[2]-x),m[1]=='Squeeze'?.62:1-.12*x/m[2]]}
+// words, countdown, size of the ball (0 to 1), how full the ring is (0 to 1)
+function phase(p,k){if(k.k=='breath'){const [a,b,c]=k.pat,T=a+b+c,x=p.t%T;return x<a?['Breathe in',Math.ceil(a-x),ease(x/a),x/a]:x<a+b?['Hold',Math.ceil(a+b-x),1,1]:['Breathe out',Math.ceil(T-x),1-ease((x-a-b)/c),1-(x-a-b)/c]}
+  let x=p.t%ROUND,i=0;while(x>=MUSCLES[i][2]){x-=MUSCLES[i][2];i++}const m=MUSCLES[i],q=m[1]=='Squeeze';return[`${m[0]}: ${m[1].toLowerCase()}`,Math.ceil(m[2]-x),q?1-ease(x/1.2):ease(x/2.5),q?x/m[2]:1-x/m[2]]}
+const ROUND=MUSCLES.reduce((n,m)=>n+m[2],0);
+// a session always ends on a full breath, or a full round
+const lasts=(p,k)=>{const c=k.k=='breath'?k.pat.reduce((a,b)=>a+b):ROUND;return(k.k=='breath'?Math.ceil(p.min*60/c):Math.round(p.min*60/c))*c};
 const ease=x=>.5-Math.cos(Math.PI*clamp(x))/2;
-function tick(dt){const p=S.pl;if(!p||route!='player')return stop();if(p.on)p.t+=dt;const k=SKILLS[p.id],T=p.min*60;if(p.t>=T)return endSkill();
-  const [w,n,s]=phase(p,k),L=Math.ceil(T-p.t),q=p.t/T;
-  if($('#orb')){$('#orb').style.setProperty('--s',still()?.8:s);$('#num').textContent=n;const c=$('#cue'),x=p.on?w:'Paused';if(c.dataset.w!=x+settings.caps){c.dataset.w=x+settings.caps;c.textContent=settings.caps||!p.on?x:''}
+function tick(dt){const p=S.pl;if(!p||route!='player')return stop();if(p.on)p.t+=dt;const k=SKILLS[p.id],T=lasts(p,k);if(p.t>=T)return endSkill();
+  const [w,n,s,ring]=phase(p,k),L=Math.ceil(T-p.t),q=p.t/T;
+  const orb=$('#bloom');if(orb){if(!$('#glass').firstChild){glassUp();glassDraw(.7)}orb.style.setProperty('--b',still()?.7:s.toFixed(4));orb.style.setProperty('--p',still()?1:ring.toFixed(4));if(!still()&&p.on){if(glass)glass.s+=dt*1.5;glassDraw(s)}$('#num').textContent=p.on?n:'';const c=$('#cue'),x=p.on?w:'Paused';if(c.dataset.w!=x+settings.caps){c.dataset.w=x+settings.caps;c.textContent=settings.caps||!p.on?x:'';c.classList.remove('in');void c.offsetWidth;c.classList.add('in')}
    $('#left').textContent=`${Math.floor(L/60)}:${String(L%60).padStart(2,'0')}`;
    if(p.id!='wind'){p.v=p.v0+(.8-p.v0)*q*.8;p.e=p.e0+(.25-p.e0)*q*.8}else{p.e=p.e0+(.08-p.e0)*q;$('#dim').style.opacity=Math.min(.62,q*.75)}
    const L2=$('#live');if(L2){L2.dataset.v=p.v;L2.dataset.e=p.e}}
-  if(audio)audio.g.gain.setTargetAtTime(settings.sound&&p.on?.015+.075*(s-.5):0,audio.c.currentTime,.25)}
-function run(){stop();let last=performance.now();clock=setInterval(()=>{const n=performance.now();tick(Math.min(1.5,(n-last)/1000));last=n},50);if(settings.sound)wind()}
+  if(audio)audio.g.gain.setTargetAtTime(settings.sound&&p.on?.015+.034*s:0,audio.c.currentTime,.25)}
+function run(){stop();let last=performance.now();clock=setInterval(()=>{const n=performance.now();tick(Math.min(1.5,(n-last)/1000));last=n},33);if(settings.sound)wind()}
 function stop(){clearInterval(clock);clock=null;if(audio)audio.g.gain.value=0}
 function wind(){if(audio)return;try{const c=new (window.AudioContext||webkitAudioContext)(),b=c.createBuffer(1,c.sampleRate*4,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}const s=c.createBufferSource();s.buffer=b;s.loop=true;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=620;const g=c.createGain();g.gain.value=0;s.connect(f).connect(g).connect(c.destination);s.start();audio={c,g}}catch{settings.sound=false;toast('Sound isn’t available here')}}
-function endSkill(){stop();S.pl.on=false;go('reflect','push',true)}
+function endSkill(){stop();S.pl.on=false;if(S.pl.id=='wind'&&!S.guest&&!S.park){const l={id:'wind',d:today(),a:null};S.log.unshift(l);S.ask=l;tick1('skill');return go('sleepend','fade',true)}go('reflect','push',true)}
 
 /* ---------- sheets ---------- */
-const head=(t,l=ico('close','x','Close'),r='<span class="sp"></span>')=>`<header>${l}${t?`<h2 id="sht">${t}</h2>`:'<span style="flex:1"></span>'}${r}</header>`;
+const SP='<span class="sp"></span>',HB=()=>ico('help','help','Get help');
+const head=(t,l=ico('close','x','Close'),r=HB())=>`<header>${l}${t?`<h2 id="sht">${t}</h2>`:'<span style="flex:1"></span>'}${r}</header>`;
 const SH={
-nocode:()=>head('No code?')+`<div class="in"><div class="list"><div class="row"><span class="ic">${IC.school}</span><span class="g"><span class="bd">Ask your form tutor or the school office</span><span class="sh dim">They can give you a new one. You don’t have to say why.</span></span></div><div class="row"><span class="ic">${IC.family}</span><span class="g"><span class="bd">Not at a CalmCloud school?</span><span class="sh dim">A parent or carer can look at CalmCloud Connect for home.</span></span></div></div>
+nocode:()=>head('No code?')+`<div class="in"><div class="list"><div class="row"><span class="ic">${IC.school}</span><span class="g"><span class="bd">Ask your form tutor or the school office</span><span class="sh dim">They can give you your own new code. You don’t have to say why.</span></span></div><div class="row"><span class="ic">${IC.family}</span><span class="g"><span class="bd">Not at a CalmCloud school?</span><span class="sh dim">A parent or carer can look at CalmCloud Connect for home.</span></span></div></div>
   <h3 class="cap">Need to talk to someone now?</h3><p class="sh dim">You don’t need an account for these.</p><div class="list">${LINES.slice(0,2).map(l=>row('dial:'+l.id,l.i,l.n,l.s)).join('')}${row('dial:999','phone','999','If you or someone else is in danger now')}</div><p class="sh dim">School staff sign in on the web.</p></div>`,
 scan:()=>head('Scan your card')+`<div class="in"><div class="cam" role="img" aria-label="Camera view with a school card in the frame"><svg viewBox="0 0 300 190" aria-hidden="true"><g transform="rotate(-5 150 95)"><rect x="52" y="34" width="196" height="122" rx="14" fill="#fff"/><g transform="translate(66 52) scale(.225)" fill="#201C50">${WORD}</g><path d="M70 104h72M70 118h52M70 132h60" stroke="#C9C6DA" stroke-width="7" stroke-linecap="round"/><g fill="#17142E">${[...Array(49)].map((_,i)=>{const x=i%7,y=i/7|0,f=(x<3&&y<3)||(x>3&&y<3)||(x<3&&y>3);return(f?!((x%4==1)&&(y%4==1)):(i*7%5<2))?`<rect x="${168+x*9}" y="${66+y*9}" width="8.600" height="8.600"/>`:''}).join('')}</g></g><path d="M22 52V34a14 14 0 0 1 14-14h18M246 20h18a14 14 0 0 1 14 14v18M278 138v18a14 14 0 0 1-14 14h-18M54 170H36a14 14 0 0 1-14-14v-18" fill="none" stroke="#FFD84D" stroke-width="5" stroke-linecap="round"/></svg></div>
   <p class="bd">Point your camera at the square on your card. The picture isn’t kept.</p><button class="btn" data-a="scanned">Use the sample card</button><button class="btn plain" data-a="close">Type the code instead</button></div>`,
-signin:()=>head('Sign in')+`<div class="in"><p class="bd">Use Face ID on this phone. There’s no password to remember.</p><button class="btn" data-a="unlock">${IC.face}Sign in with Face ID</button><button class="btn two" data-a="usecode">Use my school code</button></div>`,
+signin:()=>head('Sign in')+`<div class="in"><p class="bd">Use Face ID on this phone. There’s no password to remember.</p><button class="btn" data-a="unlock">${IC.face}Sign in with Face ID</button><button class="btn two" data-a="pass">Use passcode instead</button><div class="list">${row('newphone','phone','I have a new phone','Get your skies back')}${row('usecode','scan','I have a school code','First time here')}</div></div>`,
+pass:()=>head('Passcode')+`<div class="in"><div><label class="lb" for="pc">Your iPhone passcode</label><input class="field" id="pc" type="password" inputmode="numeric" autocomplete="off" maxlength="6" enterkeyhint="go" aria-describedby="pch"><p class="sh dim" id="pch" style="margin-top:8px">The one you use to unlock this phone. CalmCloud never sees it. For this prototype, type any six numbers.</p></div><button class="btn" id="pcgo" data-a="passok" disabled>Unlock</button>${row('newphone','phone','That’s not working','Get a new code from school').replace('class="row"','class="row" style="border-radius:24px;background:var(--card)"')}</div>`,
+newphone:()=>head('New or lost phone')+`<div class="in"><div class="list"><div class="row"><span class="ic">${IC.school}</span><span class="g"><span class="bd">Ask your school office for a new code</span><span class="sh dim">You don’t have to say why. They can’t see what’s in your app.</span></span></div><div class="row"><span class="ic">${IC.replay}</span><span class="g"><span class="bd">Your skies and journal come back</span><span class="sh dim">Your old phone is signed out as soon as you use the new code.</span></span></div></div><button class="btn" data-a="recode">I have my new code</button></div>`,
+autolock:()=>head('Lock by itself')+`<div class="in"><div class="list" role="radiogroup" aria-label="Lock by itself">${LOCKS.map((t,i)=>opt('setlock:'+i,t,S.auto==i)).join('')}</div><p class="sh dim">Counted from when you leave the app. Your pages are always hidden in the app switcher.</p></div>`,
+adult:()=>head('Who speaks to you?')+`<div class="in"><div class="list" role="radiogroup" aria-label="Who speaks to you">${ADULTS.map(([k,n,w])=>opt('setadult:'+k,n,S.alert.who==k,w)).join('')}</div><p class="sh dim">${LEAD} still knows, because keeping you safe is the safeguarding lead’s job. The person you pick is the one who talks to you.</p><button class="btn" data-a="close">Done</button></div>`,
+report:()=>head('Tell us')+`<div class="in"><h3 class="t1">What’s not right?</h3><div class="list" role="radiogroup" aria-label="What’s not right">${['Something upset me','I don’t understand it','It’s wrong or out of date','Something’s broken'].map((t,i)=>opt('setrep:'+i,t,S.rep===i)).join('')}</div>${S.rep===0?care('Sorry that happened','If it brought up something hard, you can talk to someone now.'):''}<p class="sh dim">This goes to the CalmCloud team, not your school. We get your choice and the page name, not who you are.</p><button class="btn" data-a="sendrep" ${S.rep==null?'disabled':''}>Send</button></div>`,
+copy:()=>({full:1,h:head('Your copy')+`<div class="in"><p class="bd dim">This is everything you’ve saved. Only you can see it, until you put the file somewhere else.</p>
+  ${[['Skies',Object.entries(S.days).sort((a,b)=>a[0]<b[0]?1:-1).map(([k,d])=>`${dayName(k)}: ${skyAt(d.v,d.e).name}. ${cap(d.words.join(', '))}`)],['Journal',S.journal.map(j=>`${dayName(j.d)}: ${j.t}`)],['Two-week check-ins',S.hist.map(h=>`${dayName(h.d)}: ${h.sum.hard.length?'harder: '+list(h.sum.hard.map(q=>low(q.th))):'fairly steady'}`)],['Skills',S.log.map(l=>`${dayName(l.d)}: ${SKILLS[l.id].n}${l.a?', '+{l:'lighter',s:'about the same',h:'heavier'}[l.a]:''}`)],['Messages',S.chat.map(m=>`${dayName(m.d)}, ${m.me?'you':ADULT}: ${m.t}`)]].map(([t,a])=>`<h3 class="cap">${t}</h3><div class="card">${a.length?a.slice(0,5).map(x=>`<p class="sh">${esc(x)}</p>`).join('')+(a.length>5?`<p class="sh dim">And ${a.length-5} more in the file</p>`:''):'<p class="sh dim">Nothing yet</p>'}</div>`).join('')}<button class="btn" data-a="export">Save the file</button></div>`}),
+closeacc:()=>head('Close my account')+`<div class="in"><h3 class="t1">What happens if you close it</h3><div class="list"><div class="row"><span class="ic">${IC.x}</span><span class="g"><span class="bd">Deleted for good</span><span class="sh dim">Your skies, journal, check-ins, skills and settings</span></span></div><div class="row"><span class="ic">${IC.school}</span><span class="g"><span class="bd">Kept by your school</span><span class="sh dim">Messages you sent, entries you shared, and any safeguarding record</span></span></div><div class="row"><span class="ic">${IC.family}</span><span class="g"><span class="bd">What they’re told</span><span class="sh dim">Only that your account closed. Not why.</span></span></div></div><p class="sh dim">You might want to get a copy first. You can join again later with a new code, but nothing comes back.</p><button class="btn two" data-a="copy">Get a copy first</button><button class="btn red" data-a="closeask">Close my account</button></div>`,
 
-skill:()=>{const id=S.skill,k=SKILLS[id],f=S.fav.includes(id);return head('',ico('close','x','Close'),S.guest?'<span class="sp"></span>':`<button class="gl" data-a="fav:${id}" aria-pressed="${f}" aria-label="${f?'Remove from Saved':'Save this skill'}" ${f?'style="color:var(--act)"':''}>${IC[f?'heartf':'heart']}</button>`)+`<div class="in"><div style="height:176px;border-radius:24px;overflow:hidden;background:${k.bg}"><svg viewBox="0 0 200 92" width="100%" height="100%" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${ART[id]}</svg></div>
-  <h2 class="t1" id="sht">${k.n}</h2><p class="bd">${k.why}</p><p class="bd dim">${k.with}</p>${k.m.length>1?seg('min',k.m.map(m=>[m,m+' min']),S.min||k.m[0],'How long'):`<p class="sh dim">About ${k.m[0]} minutes</p>`}<button class="btn" data-a="startskill">Start</button></div>`},
+skill:()=>{const id=S.skill,k=SKILLS[id],f=S.fav.includes(id);return head('',ico('close','x','Close'),S.guest?HB():`<span class="hbs"><button class="gl" data-a="fav:${id}" aria-pressed="${f}" aria-label="${f?'Remove from Saved':'Save this skill'}" ${f?'style="color:var(--act)"':''}>${IC[f?'heartf':'heart']}</button>${HB()}</span>`)+`<div class="in"><div style="height:176px;border-radius:24px;overflow:hidden;background:${k.bg}"><svg viewBox="0 0 200 92" width="100%" height="100%" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${ART[id]}</svg></div>
+  <h2 class="t1" id="sht">${k.n}</h2><p class="bd">${k.why}</p><p class="bd dim">${k.with}</p>${k.m.length>1?seg('min',k.m.map(m=>[m,m+' min']),S.min||k.m[0],'How long'):`<p class="sh dim">About ${k.m[0]} minutes</p>`}<button class="btn" data-a="startskill">Start</button><p class="c">${lnk('report','Something not right here?')}</p></div>`},
 day:()=>{const d=S.days[S.dayk],k=skyAt(d.v,d.e);return head(dayName(S.dayk))+`<div class="in"><div style="position:relative;height:180px;border-radius:24px;overflow:hidden">${sky(d.v,d.e,'sky')}</div><h3 class="t1">${k.name}</h3>${d.words.length?`<p class="bd">${esc(cap(d.words.join(', ')))}</p>`:''}${d.topics.length?`<p class="bd dim">About ${esc(list(d.topics.map(low)))}</p>`:''}<button class="btn red" data-a="delday">Delete this day</button></div>`},
-jr:()=>{const j=S.jr;return{full:1,h:head(j.id?dayName(j.d):'New entry',ico('jclose','x','Cancel'),`<button class="gl go" data-a="jsave" id="jsave" ${j.t.trim()?'':'disabled'}>Save</button>`)+`<div class="in">${j.id?'':`<div class="chips" role="group" aria-label="Prompt">${PROMPTS.map((p,i)=>chip('prompt:'+i,p,j.p==p)).join('')}</div>`}<div><label class="lb" for="jt">${esc(j.p)}</label><textarea class="field" id="jt" style="min-height:190px">${esc(j.t)}</textarea></div>
+jr:()=>{const j=S.jr;return{full:1,h:head(j.id?dayName(j.d):'New entry',ico('jclose','x','Cancel'),`<span class="hbs">${HB()}<button class="gl go" data-a="jsave" id="jsave" ${j.t.trim()?'':'disabled'}>Save</button></span>`)+`<div class="in">${j.id?'':`<div class="chips" role="group" aria-label="Prompt">${PROMPTS.map((p,i)=>chip('prompt:'+i,p,j.p==p)).join('')}</div>`}<div><label class="lb" for="jt">${esc(j.p)}</label><textarea class="field" id="jt" style="min-height:190px">${esc(j.t)}</textarea></div>${note(j.to=='adult'?`${ADULT} may not read this today. If you’re not safe, ${lnk('help','get help now')}.`:`Nobody checks what you write here. If you’re not safe, ${lnk('help','get help')}.`,'info')}
   <p class="hl">Who can read this?</p><div class="list" role="radiogroup" aria-label="Who can read this">${opt('to:me','Just me',j.to=='me')}${opt('to:adult',`Me and ${ADULT}`,j.to=='adult','Your pastoral lead')}</div>
   ${j.to=='adult'?`<p class="sh">${ADULT} will see your name and this entry. Nothing else from your journal. Once it’s read, it can’t be unread.</p>`:''}${j.id?'<button class="btn red" data-a="jdel">Delete entry</button>':''}</div>`}},
-rem:()=>head('Reminders')+`<div class="in"><div class="list" role="radiogroup" aria-label="Reminders">${opt('setrem:off','Off',S.rem=='off')}${opt('setrem:week','Once a week',S.rem=='week','Sunday, 6 pm')}${opt('setrem:school','School days',S.rem=='school','4 pm')}</div><p class="sh dim">The notification only says “You have a reminder”. We won’t mention days you missed.</p></div>`,
+rem:()=>head('Reminders')+`<div class="in"><div class="list" role="radiogroup" aria-label="Reminders">${opt('setrem:off','Off',S.rem=='off')}${opt('setrem:week','Once a week',S.rem=='week','Sundays')}${opt('setrem:school','School days',S.rem=='school','Monday to Friday')}</div>${S.rem!='off'?`<div><label class="lb" for="remat">Time</label><input class="field" id="remat" type="time" value="${S.remAt[S.rem]}"></div>`:''}${S.notif=='no'?`<div class="card" role="status"><p class="hl">Notifications are off for CalmCloud</p><p class="sh dim">That’s fine, everything else works. To change it, open iPhone Settings, then Notifications.</p>${lnk('notifagain','For this prototype, ask again')}</div>`:''}<p class="sh dim">The notification only says “You have a reminder”. We won’t mention days you missed.</p></div>`,
 help:()=>{const h=S.help;
-  if(h.v=='msg')return{full:1,h:head(`Message ${ADULT}`,ico('helpv:home','back','Back'))+`<div class="in"><p class="bd">${ADULT} is the pastoral lead at your school. Replies come on school days, 8:30 to 4.</p><div><p class="lb sh" style="font-weight:600;margin-bottom:8px">Not sure how to start?</p><div class="chips">${STARTERS.map((s,i)=>chip('starter:'+i,s,h.msg==s)).join('')}</div></div><div><label class="lb" for="msg">Your message</label><textarea class="field" id="msg">${esc(h.msg)}</textarea></div>${note(`${ADULT} sees your name and this message. Not your skies, answers or journal.`)}<button class="btn" id="send" data-a="send" ${h.msg.trim()?'':'disabled'}>Send</button><p class="sh dim">Need someone sooner? Childline is there day and night on 0800 1111.</p></div>`};
-  if(h.v=='sent')return{full:1,h:head(offline?'Waiting to send':'Sent')+`<div class="in"><h3 class="t1" tabindex="-1">${offline?'It’ll send when you’re back online':`${ADULT} has your message`}</h3><p class="bd">${ADULT} may reply here or ask to see you. If ${ADULT} is worried about your safety, the school’s safeguarding steps come next, and that can mean telling ${LEAD}.</p><h3 class="cap">If you need someone before then</h3><div class="list">${LINES.slice(0,3).map(l=>row('dial:'+l.id,l.i,l.n,l.s)).join('')}${row('dial:999','phone','999','If you or someone else is in danger now')}</div><button class="btn" data-a="close">Done</button></div>`};
+  if(h.v=='msg')return{full:1,h:head(`Message ${ADULT}`,ico('helpv:home','back','Back'),SP)+`<div class="in"><p class="bd">${ADULT} is the pastoral lead at your school. Replies come on school days, 8:30 to 4. ${shut1(ADULT)}</p>${means('pastoral')}<div><p class="lb sh" style="font-weight:600;margin-bottom:8px">Not sure how to start?</p><div class="chips">${STARTERS.map((s,i)=>chip('starter:'+i,s,h.msg==s)).join('')}</div></div><div><label class="lb" for="msg">Your message</label><textarea class="field" id="msg">${esc(h.msg)}</textarea></div>${note(`${ADULT} sees your name and this message. Not your skies, answers or journal.`)}<button class="btn" id="send" data-a="send" ${h.msg.trim()?'':'disabled'}>Send</button><p class="sh dim">Need someone sooner? Childline is there day and night on 0800 1111.</p></div>`};
+  if(h.v=='sent')return{full:1,h:head(offline?'Waiting to send':'Sent',undefined,SP)+`<div class="in"><h3 class="t1" tabindex="-1">${offline?'It’ll send when you’re back online':`${ADULT} has your message`}</h3><p class="bd">${ADULT} may write back or ask to see you. ${shut1(ADULT)} If ${ADULT} is worried about your safety, the school’s safeguarding steps come next, and that can mean telling ${LEAD}.</p><h3 class="cap">If you need someone before then</h3><div class="list">${LINES.slice(0,3).map(l=>row('dial:'+l.id,l.i,l.n,l.s)).join('')}${row('dial:999','phone','999','If you or someone else is in danger now')}</div><button class="btn two" data-a="go:chat">See your messages</button><button class="btn" data-a="close">Done</button></div>`};
+  if(h.v=='childline')return{full:1,h:head('Childline',ico('helpv:home','back','Back'),SP)+`<div class="in"><h3 class="t1">Pick how you’d like to talk</h3><div class="list">${[LINES[0],...MORE].map(l=>row('dial:'+l.id,l.i,l.n==='Childline'?'Call 0800 1111':l.n,l.s)).join('')}</div><p class="sh dim">Free and confidential. You don’t have to give your name. They’d only tell someone if they thought your life, or someone else’s, was in danger.</p></div>`};
   const inApp=!S.guest&&!S.replay&&!['open','welcome','code','confirm','privacy','lock'].includes(route);
-  return{full:1,h:head('Help')+`<div class="in"><h3 class="t1">Pick whatever feels easiest</h3>
+  return{full:1,h:head('Help',undefined,SP)+`<div class="in"><h3 class="t1">Pick whatever feels easiest</h3>
   <button class="row" data-a="dial:999" style="border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 2px var(--red)"><span class="ic r">${IC.phone}</span><span class="g"><span class="hl" style="color:var(--red)">In danger right now? Call 999</span><span class="sh dim">For you or someone else</span></span></button>
-  <h3 class="cap">Someone who doesn’t know you</h3><div class="list">${LINES.map(l=>row('dial:'+l.id,l.i,l.n,l.s)).join('')}</div>
-  ${inApp?`<h3 class="cap">Someone at school</h3><div class="list">${row('helpv:msg','msg',`Message ${ADULT}`,S.sent?'You sent a message today':'Pastoral lead. Replies on school days.')}</div><h3 class="cap">Just a minute to yourself</h3><div class="list">${row('helpbreathe','breath','Breathe slowly','1 minute')}</div>`:''}
+  <h3 class="cap">Someone who doesn’t know you</h3><div class="list">${LINES.map(l=>row('dial:'+l.id,l.i,l.n,l.s)+(l.id=='childline'?row('helpv:childline','msg','Childline by chat or BSL','Online, if you’d rather not call'):'')).join('')}</div>
+  ${inApp?`<h3 class="cap">Someone at school</h3><div class="list">${row(S.chat.length?'go:chat':'helpv:msg','msg',`Message ${ADULT}`,S.chat.length?'See your messages':'Pastoral lead. Replies on school days.')}</div><h3 class="cap">Just a minute to yourself</h3><div class="list">${row('helpbreathe','breath','Breathe slowly','1 minute')}</div>`:''}
   <p class="sh dim">Opening this page doesn’t tell anyone.</p></div>`}}
 };
 
@@ -850,7 +919,7 @@ function render(anim,focus){apply();const v=V[route](),old=$('.view',app),sc=old
   app.querySelector('#main').replaceChildren(el);
   const t=$('#tabs');t.hidden=!v.tab;t.style.display=v.tab?'':'none';$$('button',t).forEach(b=>b.dataset.a=='tab:'+v.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   const s=$('.scroll',el),edge=()=>{const on=s&&s.scrollTop>(['home','explore'].includes(route)?230:24);el.classList.toggle('scrolled',!!on);app.classList.toggle('onsky',(v.cls||'').includes('onsky')||(['home','explore'].includes(route)&&!on))};
-  if(s){if(!anim&&sc)s.scrollTop=sc;s.addEventListener('scroll',edge,{passive:true})}edge();
+  if(s){if(!anim&&sc)s.scrollTop=sc;else if(route=='chat')s.scrollTop=s.scrollHeight;s.addEventListener('scroll',edge,{passive:true})}edge();
   if(!sheet&&!alertBox){if(anim||focus)$('h1',el)?.focus({preventScroll:true});else refocus(el,fa,fid)}
   if(route=='player'&&clock)tick(0);rove(el);deep();paint(true);side();if(route=='ci'&&S.ci.step==0){showCard(true);cycle()}}
 // if larger or wider-spaced text reaches down to the clouds, shade the sky behind it
@@ -873,25 +942,29 @@ const mark=()=>{if(!sheet&&!alertBox){const f=document.activeElement;lastFocus={
 function open(s){hush();mark();alertBox=null;sheet=s;layer()}
 function ask(t,s,b){mark();alertBox={t,s,b};layer()}
 function shut(){sheet=null;alertBox=null;layer()}
-function go(r,anim='push',replace){hush();if(r!='player')stop();if(r=='who')tick1('who');if(!replace)stack.push(route);route=r;if(sheet||alertBox){sheet=alertBox=null;lastFocus=null;layer()}render(anim,true)}
-function tab(t){hush();stop();stack=[];if(S.guest){t='explore';stack=['welcome']}route=t;if(sheet||alertBox){sheet=alertBox=null;lastFocus=null;layer()}render('fade',true)}
+function go(r,anim='push',replace){hush();if(r!='player')stop();S.under=null;if(r=='chat')S.unread=false;if(r=='who')tick1('who');if(!replace)stack.push(route);route=r;if(sheet||alertBox){sheet=alertBox=null;lastFocus=null;layer()}render(anim,true)}
+function tab(t){hush();stop();S.under=S.park=null;stack=[];if(S.guest){t='explore';stack=['welcome']}route=t;if(sheet||alertBox){sheet=alertBox=null;lastFocus=null;layer()}render('fade',true)}
 const hush=()=>{clearTimeout(tt);$('#toast').innerHTML=''};
 let tt;function toast(m){clearTimeout(tt);$('#toast').className=route=='open'?'high':route=='ci'&&S.ci.step==0?'over':route=='home'||V[route]().tab?'up':'';$('#toast').innerHTML=`<div>${esc(m)}</div>`;tt=setTimeout(()=>$('#toast').innerHTML='',6000)}
 
 /* ---------- painting ---------- */
 let T=0,lastP=0,Q=2,cost=8; // Q drops on slower phones so the sky stays smooth
 
-function draw(c){const w=c.clientWidth,h=c.clientHeight;if(!w)return;const r=Math.min('live'in c.dataset?Q:2,devicePixelRatio||1),W=Math.round(w*r),HH=Math.round(h*r);if(c.width!=W||c.height!=HH){c.width=W;c.height=HH}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);paintSky(g,w,h,{v:+c.dataset.v,e:+c.dataset.e},'live'in c.dataset?T:4,{night:c.dataset.night??(dark()?1:0),lit:c.dataset.lit,mini:'mini'in c.dataset,bare:'bare'in c.dataset,up:+c.dataset.up||0,low:'low'in c.dataset?+(c.dataset.low||1):0});
+function draw(c){const w=c.clientWidth,h=c.clientHeight;if(!w)return;const r=Math.min('live'in c.dataset?Q:2,devicePixelRatio||1),W=Math.round(w*r),HH=Math.round(h*r);if(c.width!=W||c.height!=HH){c.width=W;c.height=HH}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);paintSky(g,w,h,{v:+c.dataset.v,e:+c.dataset.e},'live'in c.dataset?T:4,{night:c.dataset.night??(dark()?1:0),lit:c.dataset.lit,mini:'mini'in c.dataset,bare:'bare'in c.dataset,nosun:'nosun'in c.dataset,up:+c.dataset.up||0,low:'low'in c.dataset?+(c.dataset.low||1):0});
   if(c.fade>0){g.globalAlpha=ease(c.fade);g.drawImage(c.old,0,0,w,h);g.globalAlpha=1}}
 function paint(all){$$('canvas',app).forEach(c=>(all||'live'in c.dataset)&&draw(c))}
 (function loop(n){requestAnimationFrame(loop);if(n-lastP<33||document.hidden)return;const dt=Math.min(.1,(n-lastP)/1000);lastP=n;if(still()||(route=='open'&&S.open.hold)||(route=='ci'&&S.ci.hold))return;T+=dt;const c=$('canvas[data-live]',$('#main'));if(c)openFrame(c,dt);if(c&&!(route=='home'&&($('.scroll')?.scrollTop||0)>400)){const t0=performance.now();draw(c);cost+=(performance.now()-t0-cost)*.1;if(cost>16&&Q>1){Q-=.5;cost=8}}})(0);
 
 /* ---------- actions ---------- */
 const need=()=>S.ci;
-const saveDay=()=>{const c=S.ci;S.days[today()]={v:c.v,e:c.e,words:[...c.words],topics:[...c.topics]}};
+const saveDay=()=>{const c=S.ci;S.days[today()]={v:c.v,e:c.e,words:[...c.words],topics:[...c.topics],share:c.share.filter(t=>c.topics.includes(t))}};
 
-const nextQ=()=>{const D=S.draft;if(D.edit||D.i==QS.length-1){D.edit=false;go('review','push',true)}else{D.i++;render('push',true)}};
-const writeSave=()=>{const p=S.pl,f=p.txt.map(x=>(x||'').trim());let t;if(p.id=='worry')t=f[0]+(p.can=='yes'?(f[2]?`\n\nOne small step: ${f[2]}`:''):p.when?`\n\nComing back to it: ${p.when.toLowerCase()}`:'');else t=f[0]+(f[1]?`\n\nWhat else could be true: ${f[1]}`:'')+(f[2]?`\n\nWhat I’d tell a friend: ${f[2]}`:'');S.journal.unshift({id:Date.now(),d:today(),p:SKILLS[p.id].n,t,to:'me'})};
+const nextQ=()=>{const D=S.draft;if(D.edit||D.i==QS.length-1){D.edit=false;D.rev=true;go('review','push',true)}else{D.i++;render('push',true)}};
+// when a parked worry comes back to Home
+const dueAt=w=>{const d=now(),at=(n,h)=>{d.setDate(d.getDate()+n);d.setHours(h,w=='After school'?30:0,0,0);return+d};if(w=='After school'){const late=d.getHours()*60+d.getMinutes()>=930;return at(late?1:0,15)}if(w=='Tomorrow')return at(1,0);return at(d.getDay()==6?1:6-d.getDay(),0)};
+// a minute of breathing from Help never costs the page you were on
+function unpark(){const p=S.park;S.park=null;hush();stop();stack=p.stack;S.pl=p.pl;S.from=p.from;if(S.pl)S.pl.on=false;route=p.route;render('pop',!p.under);if(p.under){sheet=p.under;layer()}toast('Back where you left off')}
+const writeSave=()=>{const p=S.pl,f=p.txt.map(x=>(x||'').trim());let t;if(p.id=='worry')t=f[0]+(p.can=='yes'?(f[2]?`\n\nOne small step: ${f[2]}`:''):p.when?`\n\nComing back to it: ${p.when.toLowerCase()}`:'');else t=f[0]+(f[1]?`\n\nWhat else could be true: ${f[1]}`:'')+(f[2]?`\n\nWhat I’d tell a friend: ${f[2]}`:'');const id=Date.now();S.journal.unshift({id,d:today(),p:SKILLS[p.id].n,t,to:'me'});if(p.id=='worry'&&p.can=='no'&&p.when)S.worries.push({jid:id,due:dueAt(p.when)})};
 const A={
  ohold:()=>{const o=S.open;if(o.i==0&&still())return nextMood();o.hold=!o.hold;$('#hold').setAttribute('aria-label',holdLabel());o.i?toast(o.hold?'Paused. Tap to carry on.':'Carrying on.'):toast(o.hold?'Paused. Tap the sky to carry on.':'The sky is changing again.')},
  onext:()=>{hush();const i=S.open.i;i<2?openTo(i+1):A.oskip()},oback:()=>openTo(S.open.i-1),oskip:()=>{if(S.replay){S.replay=false;return tab('me')}stack=[];route='welcome';render('fade',true)},
@@ -900,62 +973,73 @@ const A={
  explore:()=>{S.guest=true;go('explore')},exback:()=>{S.guest=false;stack=[];route='welcome';render('pop',true)},
  tourx:()=>{S.tour=null;render('',true)},tipx:k=>{delete S.tips[k];render('',true)},
  scan:()=>open('scan'),scanned:()=>{shut();S.code=P().code;render();A.checkcode()},
- go:r=>go(r),tab:t=>tab(t),back:()=>{route=stack.pop()||'home';render('pop',true)},close:()=>{if(sheet=='help')S.help.v='home';shut();render()},cancel:()=>{alertBox=null;layer()},
- help:()=>{S.help.v='home';if(S.pl&&route=='player')S.pl.on=false;open('help')},helpv:v=>{S.help.v=v;layer()},
+ go:r=>go(r),tab:t=>tab(t),back:()=>{route=stack.pop()||'home';render('pop',true)},close:()=>{if(sheet=='help')S.help.v='home';if(S.under&&S.under!=sheet){sheet=S.under;S.under=null;alertBox=null;return layer()}S.under=null;shut();render()},cancel:()=>{alertBox=null;layer()},
+ help:()=>{S.help.v='home';if(sheet&&sheet!='help')S.under=sheet;if(S.pl&&route=='player')S.pl.on=false;open('help')},helpv:v=>{S.help.v=v;layer()},
  nocode:()=>open('nocode'),signin:()=>open('signin'),usecode:()=>{shut();go('code')},
- fillcode:()=>{S.code=P().code;S.codeErr='';render();$('#code').focus()},
+ fillcode:()=>{S.code=vault[S.who]?P().recode:P().code;S.codeErr='';render();$('#code').focus()},
  checkcode:(_,b)=>{const c=$('#code').value.trim().toUpperCase().replace(/\s+/g,'');S.code=$('#code').value;
-   if(!c)S.codeErr='Type the code from your card or email.';else if(Object.values(PEOPLE).some(p=>p.code==c)){S.who=c==PEOPLE.y12.code?'y12':'y8';S.codeErr='';return go('confirm')}
-   else S.codeErr=/20(1\d|2[0-5])$/.test(c)?'That code has run out. Your school office can give you a new one.':'We don’t recognise that code. Check it against your card and try again.';render();$('#code').focus()},
- isme:()=>{S.guest=false;S.fav=['breathe','wind'];go('privacy')},notme:()=>ask('Not you?','Don’t carry on with this code. Tell your school office, and they’ll give you the right one.',[['wrongme','OK','']]),wrongme:()=>{S.code='';shut();route='code';stack=['welcome'];render('pop',true)},
+   if(!c)S.codeErr='Type the code from your card or email.';else{const w=Object.keys(PEOPLE).find(k=>c==PEOPLE[k].recode||c==PEOPLE[k].code&&!vault[k]);if(w){S.who=w;S.back=c==PEOPLE[w].recode;S.codeErr='';return go('confirm')}}
+   if(!c);
+   else S.codeErr=c==CODES.cls||/^HMS-\d+[A-Z]-20\d\d$/.test(c)?'That code is for a whole class, on a shared school screen. Yours is on your own card, and only works for you.':c==CODES.used||Object.entries(PEOPLE).some(([w,p])=>p.code==c&&vault[w])?'That code has been used. If it wasn’t you, tell your school office and they’ll give you a new one.':c==CODES.old?'That code has run out. Your school office can give you a new one.':'We don’t recognise that code. Check it against your card and try again.';render();$('#code').focus()},
+ isme:()=>{if(S.back){S=vault[S.who]||returning(S.who);delete vault[S.who];tab('home');return toast('Welcome back. Your skies are here.')}S.guest=false;S.fav=P().primary?['breathe','wind']:[];go('privacy')},notme:()=>ask('Not you?','Don’t carry on with this code. Tell your school office, and they’ll give you the right one.',[['wrongme','OK','']]),wrongme:()=>{S.code='';shut();route='code';stack=['welcome'];render('pop',true)},
  lens:v=>{S.lens=v;render()},quiz:v=>{S.quiz=v;render()},agree:()=>{A.ci();stack=['home']},
- unlock:()=>{if(route!='lock'&&S.first)S=returning(S.who);tab('home')},locknow:()=>go('lock','fade'),
- signout:()=>ask('Sign out?','Your skies and journal stay safe in your account.',[['signoutyes','Sign out',''],['cancel','Cancel']]),signoutyes:()=>{S=blank(S.who);stack=[];shut();route='welcome';render('fade',true)},
- ci:()=>{const d=tod();S.ci={step:0,pick:d?skyAt(d.v,d.e).name:null,hold:false,m:0,v:d?.v??MOODS[0][0],e:d?.e??MOODS[0][1],words:d?[...d.words]:[],topics:d?[...d.topics]:[],more:false};go('ci','fade')},
+ unlock:()=>{if(faceFail)return ask('Face ID didn’t recognise you','Try again, or use your passcode.',[['unlock','Try again',''],['pass','Use passcode'],['cancel','Cancel']]);A.enter()},enter:()=>{if(route!='lock'&&S.first){const w=S.who;S=vault[w]||returning(w);delete vault[w]}tab('home')},pass:()=>open('pass'),passok:()=>A.enter(),newphone:()=>open('newphone'),recode:()=>{shut();if(route=='lock'){vault[S.who]=S;S=blank(S.who);stack=['welcome']}else if(!vault[S.who])vault[S.who]=returning(S.who);S.code='';go('code')},
+ autolock:()=>open('autolock'),setlock:i=>{S.auto=+i;layer();render()},locknow:()=>go('lock','fade'),
+ signout:()=>ask('Sign out?','Your skies and journal stay safe in your account.',[['signoutyes','Sign out',''],['cancel','Cancel']]),signoutyes:()=>{vault[S.who]=S;S=blank(S.who);stack=[];shut();route='welcome';render('fade',true)},
+ ci:()=>{const d=tod();S.ci={step:0,pick:d?skyAt(d.v,d.e).name:null,hold:false,m:0,v:d?.v??MOODS[0][0],e:d?.e??MOODS[0][1],words:d?[...d.words]:[],topics:d?[...d.topics]:[],share:d?[...d.share||[]]:[],more:false};go('ci','fade')},
  cinext:()=>{if(!S.ci.pick)return toast('Choose a sky first.');S.ci.step++;render('push',true)},ciback:()=>{S.ci.step--;render('pop',true)},cix:()=>A.cidone(),
  picksky:n=>{const c=S.ci,[,v,e]=CARDS.find(x=>x[0]==n);if(c.pick==n)return;clearInterval(ctimer);hush();c.pick=n;c.hold=false;c.words=[];c.more=false;c.v=v;c.e=e;fadeTo(v,e);$$('#skies button').forEach((b,i)=>b.setAttribute('aria-pressed',CARDS[i][0]==n));$('#mysky').setAttribute('aria-disabled',false);
    const p=$('#say'),h=$('#hold');p.innerHTML=saySky();p.classList.remove('in');void p.offsetWidth;p.classList.add('in');if(h)h.outerHTML='<div class="hold"></div>';deep();showCard()},
  cihold:()=>{const c=S.ci;c.hold=!c.hold;$('#hold').setAttribute('aria-label',c.hold?'Let the sky change':'Pause the sky');toast(c.hold?'Paused. Tap the sky to carry on.':'The sky is changing again.')},
  word:w=>{const a=S.ci.words;a.includes(w)?a.splice(a.indexOf(w),1):a.push(w);render()},topic:w=>{const a=S.ci.topics;a.includes(w)?a.splice(a.indexOf(w),1):a.push(w);render()},morewords:()=>{S.ci.more=true;render()},
- cisave:()=>{saveDay();S.ci.step=3;render('push',true)},cidone:()=>{if(S.first){S.first=false;S.tour={skill:0,write:0,who:0}}tab('home')},
- qs:()=>go('qintro'),qstart:()=>{S.draft={i:0,a:{}};go('q','push',true)},resume:()=>{go(S.draft.rev?'review':'q')},
+ share:t=>{const a=S.ci.share;a.includes(t)?a.splice(a.indexOf(t),1):a.push(t);render()},qshare:t=>{const a=S.draft.share??=[];a.includes(t)?a.splice(a.indexOf(t),1):a.push(t);render()},
+ cisave:()=>{S.ci.share=S.ci.share.filter(t=>S.ci.topics.includes(t));saveDay();S.ci.step=3;render('push',true)},cidone:()=>{if(S.first){S.first=false;S.tour={skill:0,write:0,who:0}}tab('home')},
+ qs:()=>go('qintro'),qstart:()=>{S.draft={i:0,a:{}};go('q','push',true)},resume:()=>{const D=S.draft;if(D.rev)D.edit=false;go(D.rev?'review':'q')},
  ans:i=>{S.draft.a[QS[S.draft.i].id]=+i;render()},qnext:()=>nextQ(),
  qskip:()=>{delete S.draft.a[QS[S.draft.i].id];nextQ()},qback:()=>{const D=S.draft;if(route=='review'){D.i=QS.length-1;return go('q','pop',true)}if(D.edit){D.edit=false;return go('review','pop',true)}D.i--;render('pop',true)},
- qedit:i=>{S.draft.i=+i;S.draft.edit=true;go('q','push',true)},qx:()=>{if(!Object.keys(S.draft.a).length&&!S.draft.i){S.draft=null;return tab('home')}ask('Finish this later?','Your answers are saved on this phone. Nobody is told anything until you finish.',[['qlater','Save for later',''],['qbin','Delete answers','red'],['cancel','Keep going']])},qlater:()=>{tab('home');toast('Saved for later')},qbin:()=>{S.draft=null;tab('home')},
- qfinish:()=>{S.sum=summary(S.draft.a);S.draft=null;S.alerted=S.sum.alert;stack=[];go(S.sum.alert?'alerted':'summary','push',true)},
+ qedit:i=>{S.draft.i=+i;S.draft.edit=true;go('q','push',true)},qx:()=>{if(!Object.keys(S.draft.a).length&&!S.draft.i){S.draft=null;return tab('home')}const k=risky(S.draft.a);ask('Finish this later?',k?`Your answers stay on this phone, so nobody will know how hard things are. You can talk to someone now.`:'Your answers are saved on this phone. Nobody is told anything until you finish.',[...k?[['qhelp','Talk to someone','main']]:[],['qlater','Save for later',k?'two':''],['qbin','Delete answers','red'],['cancel','Keep going']])},qhelp:()=>{alertBox=null;A.help()},carex:()=>{S.care=false;render()},qlater:()=>{S.care=risky(S.draft.a);tab('home');toast('Saved for later')},qbin:()=>{S.care=risky(S.draft.a);S.draft=null;tab('home')},
+ qfinish:()=>{const D=S.draft,can=canShare(D.a);S.sum=summary(D.a);S.sumid=Date.now();S.hist.unshift({id:S.sumid,d:today(),sum:S.sum,share:(D.share||[]).filter(t=>can.includes(t))});S.draft=null;S.care=false;if(S.sum.alert)S.alert={d:today(),who:'lead'};stack=[];go(S.sum.alert?'alerted':'summary','push',true)},
+ sumx:()=>stack.length?A.back():tab('home'),sum1:()=>{S.sumid=S.hist[0].id;go('summary')},lastsum:()=>A.sum1(),sum:id=>{S.sumid=+id;go('summary')},delsum:()=>ask('Delete this check-in?','It’s removed for good.'+(S.alert?` ${LEAD} still knows you may need support.`:''),[['delsumyes','Delete','red'],['cancel','Keep it','two']]),delsumyes:()=>{S.hist=S.hist.filter(h=>h.id!=S.sumid);S.sum=S.hist[0]?.sum||null;shut();A.sumx();toast('Deleted')},
+ adult:()=>open('adult'),setadult:k=>{S.alert.who=k;layer();render()},mean:k=>ask(...MEAN[k],[['cancel','OK','']]),report:()=>{S.rep=null;if(sheet&&sheet!='report')S.under=sheet;open('report')},setrep:i=>{S.rep=+i;layer()},sendrep:()=>{A.close();toast('Thanks. The CalmCloud team will look at it.')},
  need:k=>{S.need=k;render()},allskills:()=>{S.need='all';S.q='';render()},
  skill:id=>{S.skill=id;S.min=null;open('skill')},min:m=>{S.min=+m;layer()},fav:id=>{const f=S.fav;f.includes(id)?f.splice(f.indexOf(id),1):f.push(id);sheet?layer():render()},startskill:()=>{if(route=='ci'&&S.first){S.first=false;S.tour={skill:0,write:0,who:0}}stack=[];startSkill()},
  pp:()=>{S.pl.on=!S.pl.on;const b=$('[data-a=pp]');b.innerHTML=IC[S.pl.on?'pause':'play'];b.setAttribute('aria-label',S.pl.on?'Pause':'Play');clock||run()},snd:()=>{settings.sound=!settings.sound;if(settings.sound)wind();render()},
- plx:()=>{const w=S.pl.on;S.pl.on=false;if(SKILLS[S.pl.id].k=='write'&&S.pl.txt.some(x=>x?.trim()))return ask('Stop here?','What you wrote will be deleted.',[['cancel','Keep writing',''],['plquit','Delete and stop','red']]);A.plquit()},plquit:()=>tab(S.from||'home'),
+ plx:()=>{const w=S.pl.on;S.pl.on=false;if(SKILLS[S.pl.id].k=='write'&&S.pl.txt.some(x=>x?.trim()))return ask('Stop here?','What you wrote will be deleted.',[['cancel','Keep writing',''],['plquit','Delete and stop','red']]);A.plquit()},plquit:()=>S.park?unpark():tab(S.from||'home'),
  plend:()=>endSkill(),dot:i=>{const d=S.pl.dots;i=+i;d.includes(i)?d.splice(d.indexOf(i),1):d.push(i);render()},sense:()=>{const p=S.pl;if(p.i==4)return endSkill();p.i++;p.dots=[];p.v=p.v0+(.75-p.v0)*p.i/6;p.e=p.e0*(1-p.i/8);render('push',true)},
  can:v=>{S.pl.can=v;render()},when:v=>{S.pl.when=v;render()},wback:()=>{S.pl.i--;render('pop',true)},wnext:()=>{if(S.pl.i<2){S.pl.i++;render('push',true)}else{writeSave();endSkill();toast('Saved to your journal')}},
- after:k=>{S.pl.after=k;render()},refdone:()=>{const p=S.pl;if(!S.guest)S.log.unshift({id:p.id,d:today(),a:p.after||null});tick1('skill');tab('home')},
+ after:k=>{S.pl.after=k;render()},refdone:()=>{const p=S.pl;if(!S.guest)S.log.unshift({id:p.id,d:today(),a:p.after||null});tick1('skill');S.park?unpark():tab('home')},sleepdone:()=>tab('home'),slept:a=>{if(a)S.ask.a=a;S.ask=null;render();if(a)toast(a=='h'?'Thanks for being honest. It doesn’t suit everyone.':'Thanks. That helps My Sky show what works.')},
  seg:k=>{S.seg=k;render()},mon:n=>{S.month+=+n;render()},day:k=>{S.dayk=k;open('day')},delday:()=>{ask('Delete this day?','It’s removed for good, and from your patterns too.',[['deldayyes','Delete','red'],['cancel','Keep it','two']])},deldayyes:()=>{delete S.days[S.dayk];shut();render();toast('Deleted')},
  write:()=>{S.jr={p:PROMPTS[0],t:'',to:'me'};open('jr')},entry:id=>{S.jr={...S.journal.find(j=>j.id==id)};open('jr')},prompt:i=>{S.jr.p=PROMPTS[i];layer()},to:v=>{S.jr.to=v;layer()},
  jclose:()=>{const j=S.jr,o=S.journal.find(x=>x.id==j.id);if(j.t.trim()&&(!o||o.t!=j.t||o.to!=j.to))return ask('Leave without saving?','Your changes will be lost.',[['cancel','Keep writing',''],['jdrop','Leave','red']]);A.jdrop()},jdrop:()=>{S.jr=null;shut();render()},
  jsave:()=>{const j=S.jr;if(j.id)Object.assign(S.journal.find(x=>x.id==j.id),j);else S.journal.unshift({...j,id:Date.now(),d:today()});S.jr=null;S.seg='journal';tick1('write');shut();if(route=='mysky'||route=='home')render();toast(j.to=='me'?'Saved. Only you can read it.':`Saved and shared with ${ADULT}`)},
- jdel:()=>ask('Delete this entry?','It’s removed for good.'+(S.jr.to=='me'?'':` ${ADULT} may already have read it.`),[['jdelyes','Delete','red'],['cancel','Keep it','two']]),jdelyes:()=>{S.journal=S.journal.filter(j=>j.id!=S.jr.id);S.jr=null;shut();render();toast('Deleted')},
- rem:()=>open('rem'),setrem:v=>{S.rem=v;layer()},theme:t=>{settings.theme=t;render()},set:k=>{settings[k]=k=='calm'?!still():!settings[k];if(k=='sound'&&settings.sound&&route=='player')wind();render()},
- export:()=>toast('In the real app, this sends you a copy'),wipe:()=>ask('Delete your skies and journal?','They’re removed for good. Your account stays open.',[['wipeyes','Delete everything','red'],['cancel','Keep them','two']]),wipeyes:()=>{S.days={};S.journal=[];S.log=[];S.sum=null;shut();render();toast('Deleted')},
- starter:i=>{S.help.msg=STARTERS[i];layer()},send:()=>{S.sent=S.help.msg;S.help.msg='';S.help.v='sent';layer()},helpbreathe:()=>{S.skill='breathe';S.min=1;stack=[];startSkill()},
- dial:id=>{const l=LINES.find(x=>x.id==id)||{n:'999',num:'999'};S.dial=l;ask(l.text?'Text SHOUT to 85258?':l.num==l.n||l.id=='n111'?`Call ${l.num}?`:`Call ${l.n}?`,l.text?'Free and confidential, day or night.':l.num==l.n?'For emergencies, when someone is in danger now.':l.num,[['dialyes',l.text?'Open Messages':'Call',''],['cancel','Cancel']])},
- dialyes:()=>{alertBox={t:'Nobody was contacted',s:`This is a prototype. In the real app your phone opens ${S.dial.text?'Messages':'the call'} here. The real number is ${S.dial.num}.`,b:[['cancel','OK','']]};layer()},
- persona:k=>{const [w,m]=k.split('-');S=m=='new'?blank(w):returning(w);side.p=k;stack=[];sheet=alertBox=null;lastFocus=null;layer();route=m=='new'?'open':'home';stop();if(route=='open')startOpen();render('fade')},
+ jdel:()=>ask('Delete this entry?','It’s removed for good.'+(S.jr.to=='me'?'':` ${ADULT} may already have read it.`),[['jdelyes','Delete','red'],['cancel','Keep it','two']]),jdelyes:()=>{S.journal=S.journal.filter(j=>j.id!=S.jr.id);S.worries=S.worries.filter(w=>w.jid!=S.jr.id);S.jr=null;shut();render();toast('Deleted')},
+ rem:()=>open('rem'),setrem:v=>{if(v!='off'&&S.notif!='yes'){if(S.notif=='no')return layer();S.want=v;return ask('“CalmCloud” would like to send you notifications','Yours will only ever say “You have a reminder”.',[['notif:yes','Allow',''],['notif:no','Don’t allow']])}S.rem=v;layer();render()},notif:v=>{S.notif=v;S.rem=v=='yes'?S.want:'off';alertBox=null;layer();render()},notifagain:()=>{S.notif=null;layer()},
+ wlook:id=>{S.worries=S.worries.filter(w=>w.jid!=id);A.entry(id)},wgo:id=>{S.worries=S.worries.filter(w=>w.jid!=id);render();toast('Let go. It’s still in your journal if you want it.')},wlater:id=>{S.worries.find(w=>w.jid==id).due=+now()+864e5;render();toast('It’ll be back tomorrow')},
+ csend:()=>{const t=S.help.msg.trim();if(!t)return;S.chat.push({me:1,t,d:today(),wait:offline});S.help.msg='';render();const e=$('.scroll');e.scrollTop=e.scrollHeight;toast(offline?'It’ll send when you’re back online':'Sent')},
+ reply:()=>{if(!S.chat.length)S.chat.push({me:1,t:STARTERS[0],d:today()});S.chat.push({t:`Hi ${P().name}, thanks for telling me. That took courage. I’m free at break, or you can write back here. Which is easier?`,d:today()});S.unread=route!='chat';render();if(route=='chat'){const e=$('.scroll');e.scrollTop=e.scrollHeight}},theme:t=>{settings.theme=t;render()},set:k=>{settings[k]=k=='calm'?!still():!settings[k];if(k=='sound'&&settings.sound&&route=='player')wind();render()},
+ copy:()=>open('copy'),closeacc:()=>open('closeacc'),closeask:()=>ask('Close your account?','Everything you’ve made is deleted for good.',[['closeyes','Close it','red'],['cancel','Keep my account','two']]),closeyes:()=>{delete vault[S.who];S=blank(S.who);stack=[];shut();route='welcome';render('fade',true);toast('Your account is closed')},export:()=>{A.close();toast('In the real app, this saves to Files')},wipe:()=>ask('Delete everything you’ve made?',`Your skies, journal, check-ins, including any unfinished one, parked worries and skill history go for good. Messages with ${ADULT} stay, because the school keeps those.`,[['wipeyes','Delete everything','red'],['cancel','Keep them','two']]),wipeyes:()=>{S.days={};S.journal=[];S.log=[];S.hist=[];S.worries=[];S.fav=[];S.sum=S.draft=S.ask=null;S.care=false;shut();render();toast('Deleted')},
+ starter:i=>{S.help.msg=STARTERS[i];layer()},send:()=>{S.chat.push({me:1,t:S.help.msg.trim(),d:today(),wait:offline});S.help.msg='';S.help.v='sent';layer()},helpbreathe:()=>{S.park??={route,stack:[...stack],pl:S.pl,under:S.under,from:S.from};S.skill='breathe';S.min=1;stack=[];startSkill()},
+ dial:id=>{const l=[...LINES,...MORE].find(x=>x.id==id)||{n:'999',num:'999'};S.dial=l;ask(l.web?`Open ${l.num}?`:l.text?'Text SHOUT to 85258?':l.num==l.n||l.id=='n111'?`Call ${l.num}?`:`Call ${l.n}?`,l.web?'This opens in your browser, outside CalmCloud.':l.id=='n111'?'Choose the mental health option when you hear the menu.':l.text?'Free and confidential, day or night.':l.num==l.n?'For emergencies, when someone is in danger now.':l.num,[['dialyes',l.web?'Open':l.text?'Open Messages':'Call',''],['cancel','Cancel']])},
+ dialyes:()=>{alertBox={t:'Nobody was contacted',s:`This is a prototype. In the real app your phone opens ${S.dial.web?'the website':S.dial.text?'Messages':'the call'} here. The real ${S.dial.web?'address':'number'} is ${S.dial.num}.`,b:[['cancel','OK','']]};layer()},
+ term:k=>{term=k;render();if(sheet)layer()},face:()=>{faceFail=!faceFail;side()},later:n=>{shift+=+n;if(S.pl&&route=='player')S.pl.on=false;sheet=alertBox=null;layer();tab(S.first?route:'home')},
+ trycode:c=>{sheet=alertBox=null;layer();S=blank(S.who);stop();stack=['welcome'];route='code';S.code=c;render('fade');A.checkcode()},
+ persona:k=>{const [w,m]=k.split('-');delete vault[w];S=m=='new'?blank(w):returning(w);side.p=k;stack=[];sheet=alertBox=null;lastFocus=null;layer();route=m=='new'?'open':'home';stop();if(route=='open')startOpen();render('fade')},
  off:()=>{offline=!offline;render();if(sheet)layer()},size:k=>{settings.size=+k;render();if(sheet)layer()},
- jump:k=>{if(S.first&&!['welcome','privacy','open','explore'].includes(k)){S=returning(S.who);side.p=S.who+'-back'}sheet=alertBox=null;lastFocus=null;S.guest=S.replay=false;layer();stack=['home'];stop();
-   ({open:()=>{S=blank(S.who);side.p=S.who+'-new';stack=[];route='open';startOpen();render('fade')},explore:()=>{S=blank(S.who);side.p=S.who+'-new';stack=['welcome'];S.guest=true;route='explore';render('fade')},lock:()=>{route='lock';render('fade')},welcome:()=>{S=blank(S.who);side.p=S.who+'-new';stack=[];route='welcome';render('fade')},privacy:()=>{S.lens='school';route=S.first?'privacy':'who';render('fade')},sky:()=>{A.ci()},questions:()=>{A.qstart()},alert:()=>{S.draft={i:5,a:{worry:3,sleep:2,joy:1,focus:2,people:1,cope:3}};A.qfinish()},player:()=>{S.skill='breathe';S.min=2;startSkill()},help:()=>{tab('home');A.help()},journal:()=>{S.seg='journal';tab('mysky')},month:()=>{S.seg='month';tab('mysky')},home:()=>tab('home')})[k]()}
+ jump:k=>{if(S.first&&!['welcome','privacy','open','explore'].includes(k)){S=returning(S.who);side.p=S.who+'-back'}sheet=alertBox=null;lastFocus=null;S.guest=S.replay=false;S.under=S.park=null;layer();stack=['home'];stop();
+   ({open:()=>{S=blank(S.who);side.p=S.who+'-new';stack=[];route='open';startOpen();render('fade')},explore:()=>{S=blank(S.who);side.p=S.who+'-new';stack=['welcome'];S.guest=true;route='explore';render('fade')},lock:()=>{route='lock';render('fade')},switcher:()=>{route='cover';render('fade')},reply:()=>{A.reply();S.unread=true;tab('home')},welcome:()=>{S=blank(S.who);side.p=S.who+'-new';stack=[];route='welcome';render('fade')},privacy:()=>{S.lens='school';route=S.first?'privacy':'who';render('fade')},sky:()=>{A.ci()},questions:()=>{A.qstart()},alert:()=>{S.draft={i:5,a:{worry:3,sleep:2,joy:1,focus:2,people:1,cope:3}};A.qfinish()},player:()=>{S.skill='breathe';S.min=2;startSkill()},help:()=>{tab('home');A.help()},journal:()=>{S.seg='journal';tab('mysky')},month:()=>{S.seg='month';tab('mysky')},home:()=>tab('home')})[k]()}
 };
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b){if(ev.target.id=='layer'&&!alertBox)(sheet=='jr'?A.jclose:A.close)();return}
-  if(b.disabled)return;const [n,...x]=b.dataset.a.split(':');if(n=='skill'||n=='startskill')S.from=['home','skills'].includes(route)?route:S.from||'home';A[n](...(n=='word'||n=='topic'||n=='when'?[x.join(':')]:x),b)});
+  if(b.disabled)return;const [n,...x]=b.dataset.a.split(':');if(n=='skill'||n=='startskill')S.from=['home','skills'].includes(route)?route:S.from||'home';A[n](...(['word','topic','when','share','qshare'].includes(n)?[x.join(':')]:x),b)});
 document.addEventListener('input',ev=>{const e=ev.target;
   if(e.id=='code'){S.code=e.value;if(S.codeErr){S.codeErr='';e.removeAttribute('aria-invalid');$('#cerr')?.remove()}}
   if(e.id=='find'){S.q=e.value;const t=document.createElement('div');t.innerHTML=V.skills().h;$('#found').innerHTML=$('#found',t).innerHTML}
-  if(e.id=='jt'){S.jr.t=e.value;$('#jsave').disabled=!e.value.trim()}if(e.id=='msg'){S.help.msg=e.value;$('#send').disabled=!e.value.trim()}
+  if(e.id=='jt'){S.jr.t=e.value;$('#jsave').disabled=!e.value.trim()}if(e.id=='msg'){S.help.msg=e.value;$('#send').disabled=!e.value.trim()}if(e.id=='cm'){S.help.msg=e.value;$('#csend').disabled=!e.value.trim()}
+  if(e.id=='pc'){e.value=e.value.replace(/\D/g,'');$('#pcgo').disabled=e.value.length<6}if(e.id=='remat'&&e.value)S.remAt[S.rem]=e.value;
   if(e.dataset.w!=null){S.pl.txt[e.dataset.w]=e.value;if(e.dataset.w=='0')$('#wnext').disabled=!e.value.trim()}
   if(e.id=='size'){settings.size=SIZES[e.value];apply();e.setAttribute('aria-valuetext',pct(settings.size));side()}});
 document.addEventListener('keydown',ev=>{
   if(ev.key=='Escape'){if(alertBox)A.cancel();else if(sheet=='jr')A.jclose();else if(sheet)A.close()}
-  if(ev.key=='Enter'&&ev.target.id=='code')A.checkcode();
+  if(ev.key=='Enter'&&ev.target.id=='code')A.checkcode();if(ev.key=='Enter'&&ev.target.id=='pc'&&ev.target.value.length==6)A.passok();
   if(ev.key=='Tab'&&(sheet||alertBox)){const f=$$('button:not(:disabled),input,textarea',$('#layerbox')).filter(e=>e.offsetParent&&e.tabIndex>=0);if(ev.shiftKey?document.activeElement==f[0]:document.activeElement==f.at(-1)){ev.preventDefault();(ev.shiftKey?f.at(-1):f[0]).focus()}}
   if(ev.target.getAttribute?.('role')=='radio'&&/^Arrow/.test(ev.key)){const b=$$('[role=radio]',ev.target.closest('[role=radiogroup]')),i=b.indexOf(ev.target),n=b[(i+(/Down|Right/.test(ev.key)?1:-1)+b.length)%b.length],a=n.dataset.a;ev.preventDefault();n.focus();n.click();refocus(app,a)}
  });
@@ -971,6 +1055,9 @@ const PK=(a,o,v)=>`<div class="pick">${o.map(([k,t])=>`<button data-a="${a}:${k}
 function side(){const el=$('#side'),f=el.contains(document.activeElement)&&document.activeElement.dataset.a;el.innerHTML=`<h2>Open the app</h2><div class="pick">${[['open','For the first time'],['explore','Look around, no account'],['lock','Coming back']].map(([k,t])=>`<button data-a="jump:${k}">${t}</button>`).join('')}</div>
   <h2>Who is using it</h2>${PK('persona',[['y8-new','Alex, Year 8, new'],['y8-back','Alex, three weeks in'],['y12-new','Maya, Year 12, new'],['y12-back','Maya, three weeks in']],side.p||'y8-new')}
   <h2>Jump to</h2><div class="pick">${[['home','Home'],['sky','Set a sky'],['questions','Two-week check-in'],['alert','Concerning answer'],['player','Breathing'],['month','Month of skies'],['journal','Journal'],['privacy','Who sees what'],['help','Help']].map(([k,t])=>`<button data-a="jump:${k}">${t}</button>`).join('')}</div>
+  <h2>School is</h2>${PK('term',[['open','Open'],['friday','Shut, Friday night'],['holiday','Shut, holidays']],term)}
+  <h2>Make something happen</h2><div class="pick">${[['later:1','Next day'],['later:14','Two weeks later'],['jump:reply','Ms Shah replies'],['jump:switcher','App switcher']].map(([k,t])=>`<button data-a="${k}">${t}</button>`).join('')}<button data-a="face" aria-pressed="${faceFail}">Face ID fails</button></div>
+  <h2>Try a school code</h2><div class="pick">${[[CODES.cls,'Whole class'],[CODES.used,'Already used'],[CODES.old,'Run out']].map(([k,t])=>`<button data-a="trycode:${k}">${t}</button>`).join('')}</div>
   <h2>Appearance</h2>${PK('theme',[['auto','Automatic'],['light','Light'],['dark','Dark']],settings.theme)}<h2>Text size</h2>${PK('size',SIZES.map(s=>[s,pct(s)]),settings.size)}
   <h2>iPhone settings</h2><div class="pick">${[['set:calm','Reduce Motion',settings.calm],['set:contrast','Increase Contrast',settings.contrast],['set:solid','Reduce Transparency',settings.solid],['off','Offline',offline]].map(([k,t,on])=>`<button data-a="${k}" aria-pressed="${on}">${t}</button>`).join('')}</div>`;if(f)$(`[data-a="${CSS.escape(f)}"]`,el)?.focus({preventScroll:true})}
 const fit=()=>{const n=innerWidth>820;$('#phone').style.zoom=n?Math.max(.62,Math.min(1,(innerHeight-32)/880)):'';paint(true)};
@@ -978,7 +1065,7 @@ addEventListener('resize',fit);for(const q of ['(prefers-color-scheme:dark)','(p
 new MutationObserver(()=>{if(settings.theme=='auto')render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.pl?.on&&route=='player')A.pp()});
 $('#tabs').innerHTML=[['home','home','Home'],['skills','skills','Skills'],['mysky','sky','My Sky'],['me','me','Me']].map(([k,i,t])=>`<button data-a="tab:${k}"><span class="i0">${IC[i+'o']}</span><span class="i1">${IC[i]}</span><span>${t}</span></button>`).join('');
-const jumpTo=()=>{const h=location.hash.slice(1);if(['open','explore','welcome','home','sky','questions','alert','player','month','journal','privacy','help'].includes(h)){A.jump(h);return true}};
+const jumpTo=()=>{const h=location.hash.slice(1);if(['open','explore','lock','switcher','reply','welcome','home','sky','questions','alert','player','month','journal','privacy','help'].includes(h)){A.jump(h);return true}};
 $('#picon').innerHTML=appIcon();$('#pword').innerHTML=logo('');if(!jumpTo()){startOpen();render()}fit();addEventListener('hashchange',jumpTo);
 document.fonts?.ready.then(()=>{deep();paint(true)});
 }
